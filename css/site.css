@@ -951,3 +951,34 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
   .rev-list { grid-template-columns: 1fr; }
   .colour-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
 }
+
+/* ---------------------------------------------- phone pass (2026-12-06)
+   The header keeps the mark and three icons; every page fits 390 wide. */
+@media (max-width: 640px) {
+  header.site .wrap { padding-inline: 1rem; }
+  .header-cta { gap: 0.45rem; }
+  .header-cta .btn.small { display: none; }
+  .brand .lockup b, .brand .lockup > span { font-size: 0.88rem; }
+  .brand .mark { width: 30px; height: 30px; }
+
+  .hero { padding-block: 1.3rem 1.8rem; }
+  .hero h1 { font-size: clamp(2rem, 9.5vw, 2.7rem); }
+  .lede { font-size: 0.98rem; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.35rem; scrollbar-width: none; max-width: 100%; }
+  .hero-grid > *, .player { min-width: 0; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .chip { flex: none; }
+
+  .band { padding-block: 2.2rem; }
+  .section-head { margin-bottom: 1.4rem; gap: 0.6rem; }
+  .section-head h2 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
+  .proof { grid-template-columns: 1fr 1fr; gap: 1rem; padding-block: 1.4rem; }
+  .lessons { grid-template-columns: 1fr; gap: 0.9rem; }
+  .lessons .lesson { padding: 1rem 0 0; border-top: 1px solid var(--line); }
+  .lessons .lesson:first-child { border-top: 0; padding-top: 0; }
+  .box-grid, .pdp, .foot-grid { grid-template-columns: 1fr; }
+  .gallery, .pdp > * { min-width: 0; }
+  .hero .pan { max-width: min(100%, 22rem); }
+  .footer .wrap, footer.site .wrap { padding-inline: 1rem; }
+  html, body { overflow-x: hidden; }
+}
