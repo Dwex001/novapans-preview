@@ -102,23 +102,17 @@
         </div>
       </div>
 
-      <div class="reveal" style="--i:2">
-        <a class="pan-link" href="product.html?model=g7&amp;colour=Gold%20(polished)" aria-label="See the polished gold Premium Handpan">
-          <div class="pan" id="heroPan">
-            <img src="assets/cut/g7-gold-polished.webp" alt="A polished gold Premium Handpan photographed from above" width="1200" height="1200">
-          </div>
-          <div class="pan-note"><span>Premium Handpan · polished gold</span><span>57 cm</span></div>
-        </a>
-      </div>
     </div>
   </section>
 
   <section class="band wrap" id="finder">
-    <div class="section-head">
-      <h2>Which Pan Is Yours?</h2>
-      <p>Three questions. Handpans are not one instrument at different prices — the number of notes decides what you can play.</p>
-    </div>
+    <button class="finder-toggle" id="finderToggle" type="button" aria-expanded="false" aria-controls="finderBody">
+      <span class="finder-title">Which Pan Is For You?</span>
+      <span class="finder-sub">Three questions — the notes decide the pan</span>
+      <span class="finder-chev" aria-hidden="true"></span>
+    </button>
 
+    <div class="finder-body" id="finderBody" hidden>
     <div class="finder-grid">
       <div>
         <div class="q-meta"><span id="qCount">Question 1 of 3</span><span class="bar"><i id="qBar"></i></span></div>
@@ -168,6 +162,7 @@
           <img src="assets/cut/g7-silver-polished.webp" alt="" width="1200" height="1200" loading="lazy">
         </div>
       </a>
+    </div>
     </div>
   </section>
 

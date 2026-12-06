@@ -982,3 +982,15 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
   .footer .wrap, footer.site .wrap { padding-inline: 1rem; }
   html, body { overflow-x: hidden; }
 }
+
+/* the pan finder folds into one dropdown under the hero */
+.finder-toggle{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;width:100%;text-align:left;
+  background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.1rem 0;cursor:pointer;color:var(--ink)}
+.finder-title{font-family:var(--display);font-size:clamp(1.45rem,4vw,2.1rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.finder-sub{font-size:.9rem;color:var(--muted);margin-right:auto}
+.finder-chev{width:12px;height:12px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .22s;margin-bottom:.35rem}
+.finder-toggle[aria-expanded="true"] .finder-chev{transform:rotate(-135deg)}
+.finder-toggle:hover .finder-title{color:var(--accent)}
+.finder-body{padding-top:1.6rem}
+.finder-body[hidden]{display:none}
+@media (max-width:640px){ .finder-sub{display:none} .finder-toggle{padding:.9rem 0} }

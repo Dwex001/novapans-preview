@@ -55,6 +55,18 @@
     });
   }
 
+  /* the pan finder is a dropdown now */
+  var finderToggle = document.getElementById("finderToggle");
+  var finderBody = document.getElementById("finderBody");
+  if (finderToggle && finderBody) {
+    finderToggle.addEventListener("click", function () {
+      var open = finderToggle.getAttribute("aria-expanded") === "true";
+      finderToggle.setAttribute("aria-expanded", open ? "false" : "true");
+      if (open) finderBody.setAttribute("hidden", "");
+      else finderBody.removeAttribute("hidden");
+    });
+  }
+
   /* ---------- build stamp ---------- */
   var stamp = document.getElementById("buildStamp");
   if (stamp) {
