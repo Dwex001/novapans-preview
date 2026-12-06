@@ -404,6 +404,14 @@ details.acc:last-of-type { border-bottom: 1px solid var(--line); }
 /* caption under a displayed pan */
 .pan-note { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.9rem; font-size: 0.82rem; color: var(--muted); }
 
+/* a pan you can click through to its listing */
+.pan-link { display: block; color: inherit; text-decoration: none; border-radius: var(--radius); }
+.pan-link .pan img { transition: transform 0.4s var(--ease), filter 0.4s var(--ease); }
+.pan-link:hover .pan img { transform: translateY(-5px); filter: drop-shadow(0 32px 40px rgba(0, 0, 0, 0.42)); }
+.pan-link:hover .pan-note span:first-child { color: var(--accent); }
+.pan-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; }
+.pan-link .pan-note span:first-child { transition: color 0.2s var(--ease); }
+
 /* lessons / app */
 .lessons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 0.4rem + 2vw, 2.2rem); }
 .lesson {

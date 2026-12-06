@@ -5,15 +5,15 @@
   /* ---------- the pans and their own films ---------- */
   var PANS = {
     "d-hijaz":  { label: "D Hijaz",           notes: ["D3","A3","Bb3","C#4","D4","E4","F4","G4","A4"],
-                  video: "6DO9wxjF3Sk", title: "D3 Hijaz, nine notes, Generation 7" },
+                  video: "6DO9wxjF3Sk", title: "D3 Hijaz, nine notes, Premium Handpan" },
     "c-sabye":  { label: "C Sabye",           notes: ["C3","G3","Bb3","C4","D4","Eb4","F4","G4","Bb4"],
-                  video: "QAXilEGWlRA", title: "C3 Sabye, nine notes, Generation 7" },
+                  video: "QAXilEGWlRA", title: "C3 Sabye, nine notes, Premium Handpan" },
     "d-sabye":  { label: "D Sabye",           notes: ["D3","A3","Bb3","C4","D4","Eb4","F4","G4","Bb4"],
-                  video: "Qn29xl4oXq0", title: "D3 Sabye, nine notes, Generation 7" },
+                  video: "Qn29xl4oXq0", title: "D3 Sabye, nine notes, Premium Handpan" },
     "g-lake":   { label: "G Lake",            notes: ["G3","D4","E4","F#4","G4","A4","B4","C5","D5"],
-                  video: "5JO_WXY4LBg", title: "G3 Lake, nine notes, Generation 7" },
+                  video: "5JO_WXY4LBg", title: "G3 Lake, nine notes, Premium Handpan" },
     "b-minor":  { label: "B Natural Minor",   notes: ["B2","F#3","G3","A3","B3","C#4","D4","E4","F#4"],
-                  video: "Yoro3nHLF5s", title: "B2 Natural Minor, nine notes, Generation 7" }
+                  video: "Yoro3nHLF5s", title: "B2 Natural Minor, nine notes, Premium Handpan" }
   };
 
   function down(name) {
@@ -161,9 +161,9 @@
         why: "The extra octave is the upgrade people notice most, and it costs $90 more."
       },
       g7: {
-        title: "The Generation 7",
+        title: "The Premium Handpan",
         body: "Deeper, more overtones, tuned for longer sustain — the pan people record with. From $1,419, up to 21 notes.",
-        cta: "See the Generation 7", href: "product.html?model=g7",
+        cta: "See the Premium Handpan", href: "product.html?model=g7",
         why: "At this budget you are paying for tuning work, not size."
       }
     };
@@ -217,7 +217,7 @@
         colours: ["Silver + golden dimples","Gold","Silver","Blue + golden dimples + mandala","Purple + golden dimples","Black + golden dimples","Black + golden dimples + mandala","Gold + silver dimples + mandala","Purple","Caramel","White","Pink","Saphire","Turquoise","Red","Neptune (blue + silver floral)","Aztek (crimson)","Blue spiralled","Silver + silver scute scaled","Gold goidelic","Iridescent","Botanic (blue + golden floral)","Crimson + silver long scaled","Gold murmured","Dark blue spiralled","Silver long scaled + golden dimples","Gold mayan","Crimson long scaled"]
       },
       g7: {
-        crumb: "Generation 7", title: "Generation 7 Handpan", price: "$1,419",
+        crumb: "Premium Handpan", title: "Premium Handpan", price: "$1,419",
         priceNote: "9 to 25 notes, free worldwide shipping",
         intro: "The premium tuning. More overtones, longer sustain, a deeper voice — the pan people record with.",
         notes: [9, 13, 15, 17, 18, 21, 25],
@@ -230,7 +230,7 @@
     var state = {
       model: params.get("model") === "g7" ? "g7" : "g4",
       scale: params.get("scale") && PANS[params.get("scale")] ? params.get("scale") : "d-hijaz",
-      notes: 9, tune: 440, colour: "Gold"
+      notes: 9, tune: 440, colour: params.get("colour") || ""
     };
 
     var svg = document.getElementById("noteMap");
@@ -325,15 +325,16 @@
       var sel = document.getElementById("colourSelect");
       if (!sel) return;
       var list = models[state.model].colours;
+      var pick = list.indexOf(state.colour) !== -1 ? state.colour : list[0];
       sel.innerHTML = "";
-      list.forEach(function (name, i) {
+      list.forEach(function (name) {
         var o = document.createElement("option");
         o.value = name; o.textContent = name;
-        if (i === 0) o.selected = true;
+        if (name === pick) o.selected = true;
         sel.appendChild(o);
       });
-      state.colour = list[0];
-      applyColour(list[0]);
+      state.colour = pick;
+      applyColour(pick);
       sel.onchange = function () { state.colour = sel.value; applyColour(sel.value); };
     }
 
@@ -350,6 +351,7 @@
 
     function paintModel() {
       var m = models[state.model];
+      document.title = m.title + " — NovaPans";
       document.getElementById("pdpTitle").textContent = m.title;
       document.getElementById("pdpPrice").innerHTML = m.price + ' <small>' + m.priceNote + "</small>";
       document.getElementById("pdpIntro").textContent = m.intro;
