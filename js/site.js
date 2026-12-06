@@ -4,8 +4,6 @@
 
   /* ---------- the pans and their own films ---------- */
   var PANS = {
-    "d-kurd":   { label: "D Kurd",            notes: ["D3","A3","Bb3","C4","D4","E4","F4","G4","A4"],
-                  video: "XnYPjwyBpQI", title: "D Kurd, played by NovaPans" },
     "d-hijaz":  { label: "D Hijaz",           notes: ["D3","A3","Bb3","C#4","D4","E4","F4","G4","A4"],
                   video: "6DO9wxjF3Sk", title: "D3 Hijaz, nine notes, Generation 7" },
     "c-sabye":  { label: "C Sabye",           notes: ["C3","G3","Bb3","C4","D4","Eb4","F4","G4","Bb4"],
@@ -23,7 +21,7 @@
     return m ? m[1] + (parseInt(m[2], 10) - 1) : name;
   }
   function notesFor(scaleId, count) {
-    var base = (PANS[scaleId] || PANS["d-kurd"]).notes.slice();
+    var base = (PANS[scaleId] || PANS["d-hijaz"]).notes.slice();
     var out = base.slice(0, Math.min(count, base.length));
     var i = 1;
     while (out.length < count) { out.push(down(base[i % base.length])); i++; }
@@ -117,7 +115,7 @@
   /* ---------- homepage ---------- */
   var heroPoster = document.getElementById("heroPoster");
   if (heroPoster) {
-    var heroScale = "d-kurd";
+    var heroScale = "d-hijaz";
     var heroTitle = document.getElementById("heroVideoTitle");
     var heroLink = document.getElementById("heroVideoLink");
     var chips = document.querySelectorAll(".chip[data-scale]");
@@ -215,7 +213,7 @@
         priceNote: "9 notes, free worldwide shipping",
         intro: "The pan most people start on. Bright, forgiving, and the one the free lessons are written for.",
         notes: [9, 12],
-        scales: ["d-kurd", "d-hijaz"],
+        scales: ["d-hijaz", "c-sabye"],
         colours: ["Silver + golden dimples","Gold","Silver","Blue + golden dimples + mandala","Purple + golden dimples","Black + golden dimples","Black + golden dimples + mandala","Gold + silver dimples + mandala","Purple","Caramel","White","Pink","Saphire","Turquoise","Red","Neptune (blue + silver floral)","Aztek (crimson)","Blue spiralled","Silver + silver scute scaled","Gold goidelic","Iridescent","Botanic (blue + golden floral)","Crimson + silver long scaled","Gold murmured","Dark blue spiralled","Silver long scaled + golden dimples","Gold mayan","Crimson long scaled"]
       },
       g7: {
@@ -223,7 +221,7 @@
         priceNote: "9 to 25 notes, free worldwide shipping",
         intro: "The premium tuning. More overtones, longer sustain, a deeper voice — the pan people record with.",
         notes: [9, 13, 15, 17, 18, 21, 25],
-        scales: ["d-hijaz", "c-sabye", "d-sabye", "g-lake", "b-minor", "d-kurd"],
+        scales: ["d-hijaz", "c-sabye", "d-sabye", "g-lake", "b-minor"],
         colours: ["Gold (polished)","Gold","Gold (striped)","Silver (polished)","Silver","Silver + golden dimples","Bronze (polished)","Bronze","Crimson gold","Deep blue","Turquoise","Kaleidoscope","Prismatic"]
       },
     };
@@ -231,7 +229,7 @@
     var params = new URLSearchParams(location.search);
     var state = {
       model: params.get("model") === "g7" ? "g7" : "g4",
-      scale: params.get("scale") && PANS[params.get("scale")] ? params.get("scale") : "d-kurd",
+      scale: params.get("scale") && PANS[params.get("scale")] ? params.get("scale") : "d-hijaz",
       notes: 9, tune: 440, colour: "Gold"
     };
 
@@ -247,6 +245,8 @@
       document.getElementById("nmLabel").textContent = PANS[state.scale].label + " · " + state.notes + " notes";
       var cap = document.getElementById("noteMapCaption");
       if (cap) cap.textContent = state.notes + " notes, the centre note first.";
+      var body = document.getElementById("notesBody");
+      if (body) body.textContent = pNotes().join(", ") + " — the centre note first.";
     }
 
     function paintVideo() {
