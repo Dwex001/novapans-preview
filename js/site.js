@@ -149,15 +149,15 @@
 
     var outcomes = {
       g4n: {
-        title: "Start with the Generation 4, nine notes",
+        title: "Start With The Generation 4, Nine Notes",
         body: "It is the pan the free lessons are written for, and the one most people keep even after they upgrade. From $859.",
-        cta: "See the 9-note pan", href: "product.html",
+        cta: "See The 9-Note Pan", href: "product.html",
         why: "Nine notes is enough for a first year of playing, and it is the same scale every lesson uses."
       },
       g4t: {
-        title: "The Generation 4 with twelve notes",
+        title: "The Generation 4 With Twelve Notes",
         body: "Three extra notes an octave down, so you can hold a bass note under a melody. From $949.",
-        cta: "See the 12-note pan", href: "product.html",
+        cta: "See The 12-Note Pan", href: "product.html",
         why: "The extra octave is the upgrade people notice most, and it costs $90 more."
       },
       g7: {
@@ -387,8 +387,8 @@
     function added() {
       var label = document.getElementById("cartLabel");
       if (!label) return;
-      label.textContent = "Added — this is a mock";
-      setTimeout(function () { label.textContent = "Add to cart"; }, 2200);
+      label.textContent = "Added — This Is A Mock";
+      setTimeout(function () { label.textContent = "Add To Cart"; }, 2200);
     }
     document.getElementById("addToCart").addEventListener("click", added);
     document.getElementById("stickyAdd").addEventListener("click", added);
@@ -396,4 +396,21 @@
     mountVideo(poster, function () { return state.scale; });
     paintModel();
   }
+/* ---------- film galleries (videos page + learn page) ---------- */
+  function playDirect(poster, id) {
+    if (!poster || poster.dataset.playing) return;
+    poster.innerHTML =
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" ' +
+      'title="A NovaPans handpan film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+      'allowfullscreen loading="lazy"></iframe>';
+    poster.dataset.playing = "1";
+  }
+  document.querySelectorAll(".video-poster[data-video]").forEach(function (p) {
+    p.addEventListener("click", function () { playDirect(p, p.dataset.video); });
+  });
+  var learnPoster = document.getElementById("learnPoster");
+  if (learnPoster) {
+    learnPoster.addEventListener("click", function () { playDirect(learnPoster, "btuzkq9ziwI"); });
+  }
+
 })();

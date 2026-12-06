@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generation 4 Handpan — NovaPans</title>
 <meta name="description" content="The Generation 4 handpan, from $859. Nine or twelve notes, 432 or 440 Hz. Hear every scale before you choose.">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,12 +16,14 @@
 
 <header class="site">
   <div class="wrap header-in">
-    <a class="brand" href="index.html"><b>NovaPans</b><span>Handpans</span></a>
+    <a class="brand" href="index.html"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><b>NovaPans</b><span>Handpans</span></a>
     <nav class="main" aria-label="Main">
       <a href="product.html" aria-current="page">Handpans</a>
       <a href="index.html#compare">Compare</a>
-      <a href="index.html#finder">Find yours</a>
-      <a href="https://www.novapans.com/pages/learn-the-handpan">Learn</a>
+      <a href="learn.html">Learn</a>
+      <a href="videos.html">Videos</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <div class="header-cta">
       <a class="cart" href="#">Cart (0)</a>
@@ -28,7 +31,7 @@
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="btn small" href="index.html#finder">Find your pan</a>
+      <a class="btn small" href="index.html#finder">Find Your Pan</a>
     </div>
   </div>
 </header>
@@ -105,8 +108,8 @@
       </div>
 
       <div class="buy-actions">
-        <button class="btn" id="addToCart"><span id="cartLabel">Add to cart</span> · <span id="btnPrice">$859</span></button>
-        <a class="btn ghost" href="https://www.novapans.com/pages/contact">Ask a question about this tuning</a>
+        <button class="btn" id="addToCart"><span id="cartLabel">Add To Cart</span> · <span id="btnPrice">$859</span></button>
+        <a class="btn ghost" href="contact.html">Ask A Question About This Tuning</a>
       </div>
 
       <div class="assure">
@@ -117,15 +120,15 @@
 
       <div style="margin-top:1.8rem">
         <details class="acc" open>
-          <summary>The nine notes, in order</summary>
+          <summary>The Nine Notes, In Order</summary>
           <div class="acc-body" id="notesBody">D3 as the centre note, then A3, Bb3, C4, D4, E4, F4, G4 and A4 around it. Twelve-note pans add the same scale an octave down.</div>
         </details>
         <details class="acc">
-          <summary>Shipping, duties and returns</summary>
+          <summary>Shipping, Duties And Returns</summary>
           <div class="acc-body">Production takes 2–3 weeks, then free shipping worldwide. Returns are accepted on unplayed pans within the window on the <a href="https://www.novapans.com/policies/refund-policy">returns page</a>.</div>
         </details>
         <details class="acc">
-          <summary>How it is made</summary>
+          <summary>How It Is Made</summary>
           <div class="acc-body">Nitrided steel, 24 × 57 cm, hand-tuned to 432 or 440 Hz before it is packed. Each pan is played through its full scale by the tuner.</div>
         </details>
       </div>
@@ -149,10 +152,10 @@
         <div class="lv-links">
           <h3>Lessons</h3>
           <ul class="lv-list">
-            <li><a href="https://www.youtube.com/watch?v=btuzkq9ziwI">The touch technique — Lesson 0.1</a></li>
-            <li><a href="https://www.youtube.com/watch?v=0Idd6CSJFtI">The handpan scale — Lesson 0.2</a></li>
-            <li><a href="https://www.youtube.com/@NovaPansHandpans">The full lesson series</a></li>
-            <li><a href="https://www.novapans.com/pages/the-novapans-handpans-app">The NovaPans app</a></li>
+            <li><a href="https://www.youtube.com/watch?v=btuzkq9ziwI">The Touch Technique — Lesson 0.1</a></li>
+            <li><a href="https://www.youtube.com/watch?v=0Idd6CSJFtI">The Handpan Scale — Lesson 0.2</a></li>
+            <li><a href="learn.html">The Full Lesson Course</a></li>
+            <li><a href="learn.html#app">The NovaPans App</a></li>
           </ul>
         </div>
       </div>
@@ -161,7 +164,7 @@
 
   <div class="reviews-band">
     <p><strong>4.99 out of 5</strong> from 209 verified owners, collected by Judge.me on the live store. This mock links out rather than inventing quotes.</p>
-    <a class="btn ghost" href="https://www.novapans.com/pages/reviews">Read all 209 reviews</a>
+    <a class="btn ghost" href="reviews.html">Read All 209 Reviews</a>
   </div>
 
 <p class="sr-only" role="status" id="cartStatus"></p>
@@ -173,7 +176,7 @@
     <b id="stickyPrice">$859</b>
     <span id="stickyMeta">Generation 4 · D Hijaz · 9 notes</span>
   </div>
-  <button class="btn small" id="stickyAdd">Add to cart</button>
+  <button class="btn small" id="stickyAdd">Add To Cart</button>
 </div>
 
 <footer class="site">

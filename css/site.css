@@ -3,13 +3,21 @@
    [data-theme="light"] re-derives every token. */
 :root {
   color-scheme: dark;
-  --ground: #0e0c0b;
-  --raised: #171413;
-  --ink: #f3ece2;
-  --muted: #a79d91;
-  --line: #2b2522;
-  --accent: #d9a25a;
-  --accent-ink: #1a1208;
+  --ground: #121110;
+  --raised: #1a1715;
+  --ink: #f7f1e8;
+  --muted: #aa9e91;
+  --line: #2e2823;
+  --accent: #e2aa63;
+  --accent-ink: #241708;
+  --sage: #9dc0ae;
+  --sky: #a6bccd;
+  --rose: #dda9a3;
+  --wash: #1a1714;
+  --wash-sage: #16201c;
+  --wash-sand: #221b13;
+  --glow-a: rgba(157, 192, 174, 0.13);
+  --glow-b: rgba(226, 170, 99, 0.13);
   --paper-bg: #f4eee5;
   --paper-ink: #15110d;
   --paper-muted: #5c544a;
@@ -28,7 +36,7 @@
   --step-3: clamp(2.1rem, 1.35rem + 2.6vw, 3.5rem);
   --space: clamp(1.4rem, 1rem + 2vw, 3rem);
   --pad: clamp(1.1rem, 0.6rem + 3vw, 4.5rem);
-  --radius: 3px;
+  --radius: 12px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -36,16 +44,24 @@
   color-scheme: light;
   --ground: #ffffff;
   --raised: #ffffff;
-  --ink: #111111;
-  --muted: #5c5c5c;
-  --line: #e3e3e3;
-  --accent: #a4652a;
+  --ink: #16120f;
+  --muted: #625b53;
+  --line: #e8e3dc;
+  --accent: #a8621a;
   --accent-ink: #ffffff;
-  --paper-bg: #171310;
-  --paper-ink: #f4eee5;
-  --paper-muted: #a79d91;
-  --paper-line: rgba(244, 238, 229, 0.14);
-  --paper-num: #d9a25a;
+  --sage: #4b7d68;
+  --sky: #4a7089;
+  --rose: #a4574f;
+  --wash: #fbf8f3;
+  --wash-sage: #f2f8f4;
+  --wash-sand: #fdf7ee;
+  --glow-a: rgba(75, 125, 104, 0.10);
+  --glow-b: rgba(200, 137, 53, 0.12);
+  --paper-bg: #f7efe2;
+  --paper-ink: #16120f;
+  --paper-muted: #5f574c;
+  --paper-line: rgba(22, 18, 15, 0.12);
+  --paper-num: #a8621a;
   --nm-bg: #1a1a1a;
   --nm-ink: #f0f0f0;
 }
@@ -100,9 +116,10 @@ nav.main a:hover, nav.main a[aria-current="page"] { color: var(--ink); }
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
   min-height: 48px; padding: 0.75rem 1.35rem;
   background: var(--accent); color: var(--accent-ink);
-  border: 1px solid var(--accent); border-radius: var(--radius);
+  border: 1px solid var(--accent); border-radius: 100px;
   font-weight: 700; font-size: 0.95rem; text-decoration: none; letter-spacing: 0.01em;
-  transition: transform 0.18s var(--ease), filter 0.18s var(--ease);
+  transition: transform 0.18s var(--ease), filter 0.18s var(--ease), box-shadow 0.2s var(--ease);
+  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.5);
 }
 .btn:hover { filter: brightness(1.07); }
 .btn:active { transform: translateY(1px); }
@@ -485,3 +502,138 @@ details.acc:last-of-type { border-bottom: 1px solid var(--line); }
 /* lessons links sit beside the film */
 .lv-links h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
 .lv-links .lv-list a { font-size: 0.92rem; }
+
+/* ============================================================
+   Friendly pass (2026-12-06): softer surfaces, a little colour
+   ============================================================ */
+.btn.ghost { box-shadow: none; }
+
+/* the real NovaPans mark in the header */
+.brand { align-items: center; gap: 0.6rem; }
+.brand .mark { width: 38px; height: 38px; flex: none; opacity: 0.92; }
+:root[data-theme="light"] .brand .mark { filter: invert(1); }
+.brand b { font-size: 1.2rem; }
+.brand span { display: none; }
+
+/* a warm/cool aura behind the hero pan, never a wash over the page */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  right: -6%; top: -8%; width: 58%; aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--glow-b), transparent 70%),
+    radial-gradient(closest-side at 30% 70%, var(--glow-a), transparent 72%);
+  filter: blur(6px);
+}
+
+.eyebrow { display: flex; align-items: center; gap: 0.55rem; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sage); flex: none; }
+
+/* proof strip reads as a soft panel, not a grid */
+.proof { background: var(--wash-sand); border-block: 1px solid var(--line); gap: 0; }
+.proof div { background: transparent; }
+.proof div + div { box-shadow: inset 1px 0 0 var(--line); }
+
+/* an editorial "learn" band in sage */
+.band.tint { background: var(--wash-sage); }
+
+/* ---------- interior pages ---------- */
+.page-head { padding-block: clamp(2.2rem, 1.6rem + 2vw, 3.6rem) clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); }
+.page-head .eyebrow { margin-bottom: 1rem; }
+.page-head h1 { max-width: 18ch; }
+.page-head .lede { margin-top: 1.1rem; max-width: 54ch; }
+.page-head .head-meta { display: flex; gap: 1.4rem; flex-wrap: wrap; margin-top: 1.4rem; font-size: 0.88rem; color: var(--muted); }
+.page-head .head-meta b { color: var(--ink); font-weight: 600; }
+
+.crumbs { padding-bottom: 0.2rem; }
+
+.prose { display: grid; gap: 1.1rem; max-width: 68ch; }
+.prose h2 { margin-top: 0.6rem; }
+.prose h3 { margin-top: 0.4rem; font-size: 1.1rem; }
+.prose p { color: var(--muted); }
+.prose a { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.prose a:hover { border-bottom-color: var(--accent); }
+.prose ul { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: 0.45rem; }
+
+/* cards */
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.9rem, 0.5rem + 1.4vw, 1.6rem); }
+.card-soft {
+  background: var(--wash); border: 1px solid var(--line); border-radius: 18px;
+  padding: clamp(1.1rem, 0.8rem + 1.2vw, 1.6rem);
+  display: flex; flex-direction: column; gap: 0.55rem;
+  transition: transform 0.25s var(--ease), border-color 0.2s, box-shadow 0.25s var(--ease);
+}
+.card-soft:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--sage) 55%, var(--line)); box-shadow: 0 18px 40px -28px rgba(0,0,0,0.5); }
+.card-soft h3 { font-size: 1.12rem; }
+.card-soft p { font-size: 0.92rem; color: var(--muted); }
+.card-soft .tag { align-self: flex-start; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--sage); background: var(--wash-sage); border-radius: 100px; padding: 0.2rem 0.6rem; }
+.card-soft a.more { margin-top: auto; color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+
+/* the free course */
+.course { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.4rem, 1rem + 3vw, 3.2rem); align-items: start; }
+.course-group h3 { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); font-weight: 700; margin-bottom: 0.7rem; }
+.lesson-list { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 0.1rem; }
+.lesson-list li { border-top: 1px solid var(--line); }
+.lesson-list li:last-child { border-bottom: 1px solid var(--line); }
+.lesson-list a { display: flex; gap: 0.85rem; align-items: baseline; padding: 0.62rem 0; text-decoration: none; font-size: 0.95rem; color: var(--ink); }
+.lesson-list a:hover { color: var(--accent); }
+.lesson-list .no { font-variant-numeric: tabular-nums; font-size: 0.78rem; color: var(--sage); font-weight: 700; width: 2.6rem; flex: none; }
+.lesson-list .len { margin-left: auto; font-size: 0.76rem; color: var(--muted); }
+
+/* film gallery */
+.film-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 0.6rem + 1.6vw, 1.8rem); }
+.film { margin: 0; }
+.film .video-poster { border-radius: 16px; }
+.film figcaption { display: flex; justify-content: space-between; gap: 0.8rem; align-items: baseline; margin-top: 0.7rem; }
+.film figcaption b { font-size: 0.95rem; font-weight: 600; }
+.film figcaption span { font-size: 0.78rem; color: var(--muted); }
+
+/* faq */
+.faq { max-width: 78ch; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { padding: 1.05rem 0; cursor: pointer; font-weight: 600; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--sage); font-weight: 400; flex: none; }
+.faq details[open] summary::after { content: "\2013"; }
+.faq .a { padding: 0 0 1.1rem; color: var(--muted); font-size: 0.94rem; max-width: 64ch; }
+
+/* contact */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.6rem, 1rem + 3vw, 3.4rem); align-items: start; }
+.form { display: grid; gap: 0.9rem; }
+.form label { display: block; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 0.35rem; }
+.form input, .form textarea {
+  width: 100%; font: inherit; font-size: 0.95rem; color: var(--ink);
+  background: var(--ground); border: 1px solid var(--line); border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+}
+.form textarea { min-height: 150px; resize: vertical; }
+.form input:focus, .form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.form .note { font-size: 0.82rem; color: var(--muted); }
+.contact-aside { display: grid; gap: 1rem; }
+.contact-aside .card-soft { gap: 0.4rem; }
+.contact-aside a { color: var(--accent); text-decoration: none; }
+
+/* quiet logo strip */
+.logo-strip { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; padding-block: 1.4rem; }
+.logo-strip img { width: 56px; height: 56px; opacity: 0.9; }
+:root[data-theme="light"] .logo-strip img { filter: invert(1); }
+.logo-strip .wordmark { font-family: var(--display); font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em; }
+.logo-strip .wordmark span { display: block; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--muted); font-weight: 600; }
+
+/* section spacing for the new pages */
+.section { padding-block: clamp(2rem, 1.4rem + 3vw, 3.8rem); }
+.section + .section { border-top: 1px solid var(--line); }
+
+@media (max-width: 960px) {
+  .card-grid, .film-grid { grid-template-columns: 1fr 1fr; }
+  .course, .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .card-grid, .film-grid { grid-template-columns: 1fr; }
+  .brand .mark { width: 32px; height: 32px; }
+}
+
+/* page-head rhythm */
+.page-head .crumbs { margin-bottom: 1rem; }
+.page-head + .section { padding-top: clamp(1.2rem, 1rem + 1.4vw, 2.2rem); }
