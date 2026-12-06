@@ -26,8 +26,8 @@
   --nm-bg: rgba(14, 12, 11, 0.72);
   --nm-ink: #b6ac9f;
 
-  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
-  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --body: "Manrope", "Segoe UI", system-ui, sans-serif;
 
   --step-00: clamp(0.8rem, 0.77rem + 0.12vw, 0.88rem);
   --step-0: clamp(1.04rem, 0.99rem + 0.22vw, 1.12rem);
@@ -78,10 +78,10 @@ body {
   overflow-x: hidden;
 }
 img { max-width: 100%; display: block; }
-h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.012em; line-height: 1.08; margin: 0; text-wrap: balance; font-variation-settings: "SOFT" 30, "WONK" 0; }
-h1 { font-size: var(--step-3); letter-spacing: -0.018em; line-height: 1.03; font-weight: 500; }
-h2 { font-size: var(--step-2); font-weight: 500; }
-h3 { font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.008em; font-weight: 500; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 { font-size: var(--step-3); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); line-height: 1.22; letter-spacing: -0.02em; }
 p { margin: 0; max-width: 62ch; text-wrap: pretty; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -637,29 +637,3 @@ details.acc:last-of-type { border-bottom: 1px solid var(--line); }
 /* page-head rhythm */
 .page-head .crumbs { margin-bottom: 1rem; }
 .page-head + .section { padding-top: clamp(1.2rem, 1rem + 1.4vw, 2.2rem); }
-
-/* ---------- type pairing pass (2026-12-06) ---------- */
-.brand b { font-family: var(--display); font-weight: 600; font-size: 1.22rem; letter-spacing: 0.005em; }
-nav.main { font-size: 0.94rem; }
-
-/* numerals and prices carry the serif's character too */
-.price, .cmp-price, .proof b, .sticky-buy b { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; }
-.cmp-col h3 { font-weight: 500; }
-.lesson b { font-weight: 500; }
-.lv-links h3 { font-weight: 500; }
-.card-soft h3 { line-height: 1.2; }
-.result h3 { line-height: 1.2; }
-
-/* the serif needs a hair more air */
-h1 { line-height: 1.05; }
-.hero h1 { max-width: 14ch; }
-.page-head h1 { max-width: 20ch; }
-
-@media (max-width: 640px) {
-  .brand b { font-size: 1.04rem; }
-  .brand .mark { width: 30px; height: 30px; }
-  .header-in { gap: 0.45rem; }
-  .header-cta { gap: 0.5rem; }
-  .header-cta .btn.small { min-height: 40px; padding: 0.5rem 0.85rem; font-size: 0.82rem; }
-  .theme-btn { width: 40px; height: 40px; }
-}
