@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaPans — hear the handpan before you buy it</title>
+<meta name="description" content="Handpans from $859. Listen to the scale, then choose the pan. Free worldwide shipping, built in 2–3 weeks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>(function(){try{var t=localStorage.getItem("np-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html"><b>NovaPans</b><span>Handpans</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="product.html">Handpans</a>
+      <a href="#compare">Compare</a>
+      <a href="#finder">Find yours</a>
+      <a href="#lessons">Learn</a>
+    </nav>
+    <div class="header-cta">
+      <a class="cart" href="#finder">Cart (0)</a>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to light mode">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="btn small" href="#finder">Find your pan</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow reveal" style="--i:0">Handpans since 2016</p>
+        <h1 class="reveal" style="--i:1">Hear it before you buy it.</h1>
+        <p class="lede reveal" style="--i:2">A handpan is the one instrument you can’t judge from a photo. Press play, listen to the nine notes, then choose the scale you want to own.</p>
+
+        <div class="player reveal" style="--i:3">
+          <div class="player-row">
+            <button class="play" id="heroPlay" aria-label="Play the D Kurd scale">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>
+            </button>
+            <div class="player-label">
+              <b id="heroLabel">Play the pan</b>
+              <span id="heroSub">D Kurd · 9 notes · 440 Hz</span>
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="Choose a scale to hear">
+            <button class="chip" data-scale="d-kurd" aria-pressed="true">D Kurd</button>
+            <button class="chip" data-scale="d-hijaz" aria-pressed="false">D Hijaz</button>
+            <button class="chip" data-scale="c-sabye" aria-pressed="false">C Sabye</button>
+          </div>
+          <p class="small" style="margin-top:0.9rem">Synthesised tones for this mock — the pan’s own recordings go here on the live page. <a href="product.html" style="color:var(--accent)">See the note map</a></p>
+        </div>
+      </div>
+
+      <div class="reveal" style="--i:2">
+        <div class="pan" id="heroPan">
+          <img src="assets/G7GoldPollished_front_a93c92da-03a3-4634-af9b-d3eb6191304c.jpg" alt="A polished gold Generation 7 handpan photographed from above" width="1000" height="1000">
+          <span class="burst" id="heroBurst" aria-hidden="true"></span>
+        </div>
+        <div class="pan-note"><span>Generation 7 · polished gold</span><span>57 cm</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap" id="finder">
+    <div class="section-head">
+      <h2>Which pan is yours?</h2>
+      <p>Three questions. Handpans are not one instrument at different prices — the number of notes decides what you can play.</p>
+    </div>
+
+    <div class="finder-grid">
+      <div>
+        <div class="q-meta"><span id="qCount">Question 1 of 3</span><span class="bar"><i id="qBar"></i></span></div>
+
+        <div class="q active" data-q="0">
+          <h3>How much playing have you done?</h3>
+          <div class="opts">
+            <button class="opt" data-v="0">Never played an instrument</button>
+            <button class="opt" data-v="1">I play a bit, never a handpan</button>
+            <button class="opt" data-v="2">I play regularly</button>
+          </div>
+        </div>
+
+        <div class="q" data-q="1">
+          <h3>What are you after?</h3>
+          <div class="opts">
+            <button class="opt" data-v="0">A first instrument to learn on</button>
+            <button class="opt" data-v="0">Something to unwind with at the end of a day</button>
+            <button class="opt" data-v="3">The best sound I can afford</button>
+          </div>
+        </div>
+
+        <div class="q" data-q="2">
+          <h3>What are you comfortable spending?</h3>
+          <div class="opts">
+            <button class="opt" data-v="0">Under $1,000</button>
+            <button class="opt" data-v="1">Around $1,000</button>
+            <button class="opt" data-v="3">$1,400 and up</button>
+          </div>
+        </div>
+
+        <div class="result" id="finderResult">
+          <div class="card">
+            <h3 id="resTitle">—</h3>
+            <p id="resBody">—</p>
+            <a class="btn" href="product.html" id="resCta">See this pan</a>
+            <p class="why" id="resWhy">—</p>
+            <button class="chip" id="resetFinder" style="margin-top:1rem">Start again</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pan editorial" aria-hidden="true" style="opacity:.9">
+        <img src="assets/G7SilverPollished_front.jpg" alt="" width="1000" height="1000" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap" id="compare">
+    <div class="section-head">
+      <h2>Two generations, one decision</h2>
+      <p>Both are nitrided steel and ship free worldwide in 2–3 weeks. The difference is how many notes you get and how far the tuning is taken.</p>
+    </div>
+
+    <div class="cmp">
+      <article class="cmp-col">
+        <h3>Generation 4<span>9 notes</span></h3>
+        <p class="cmp-price">From $859</p>
+        <dl>
+          <dt>Character</dt><dd>Bright, forgiving, the classic first pan</dd>
+          <dt>Best for</dt><dd>Learning in the first year</dd>
+          <dt>Tuning</dt><dd>432 or 440 Hz, chosen at checkout</dd>
+        </dl>
+        <a class="btn ghost small" href="product.html">See the 9-note pan</a>
+      </article>
+
+      <article class="cmp-col hi">
+        <h3>Generation 4<span>12 notes</span></h3>
+        <p class="cmp-price">From $949</p>
+        <dl>
+          <dt>Character</dt><dd>The same voice, with room for chords and melody</dd>
+          <dt>Best for</dt><dd>Players who know they will keep going</dd>
+          <dt>Tuning</dt><dd>Three extra notes an octave down</dd>
+        </dl>
+        <a class="btn small" href="product.html">See the 12-note pan</a>
+      </article>
+
+      <article class="cmp-col">
+        <h3>Generation 7<span>premium</span></h3>
+        <p class="cmp-price">From $1,419</p>
+        <dl>
+          <dt>Character</dt><dd>Deeper sustain, more overtones, meditative</dd>
+          <dt>Best for</dt><dd>Recording, performing, a lifetime instrument</dd>
+          <dt>Tuning</dt><dd>Up to 21 notes, tuned for longer sustain</dd>
+        </dl>
+        <a class="btn ghost small" href="product.html?model=g7">See the Generation 7</a>
+      </article>
+    </div>
+    <p class="small" style="margin-top:1.6rem">All three: nitrided steel, 24 × 57 cm, softcase and stand included, free worldwide shipping in 2–3 weeks.</p>
+  </section>
+
+  <div class="proof">
+    <div><b>4.99<span style="font-size:0.5em; margin-left:0.25rem">★</span></b><span>209 verified reviews on Judge.me</span></div>
+    <div><b>5,000+</b><span>players since 2016</span></div>
+    <div><b>2–3 weeks</b><span>built and shipped free, worldwide</span></div>
+    <div><b>432 / 440</b><span>tuning, your choice at checkout</span></div>
+  </div>
+
+  <section class="band wrap" id="lessons">
+    <div class="section-head">
+      <h2>Learn it for free</h2>
+      <p>Every pan comes with the whole teaching library — the app, the video series and the sheet music. Thousands of players have learned to play on them.</p>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <b>The NovaPans app</b>
+        <p>Lessons, songs and patterns for every model, on iOS and Android. Free to use, with or without a pan of your own.</p>
+        <a href="https://www.novapans.com/pages/the-novapans-handpans-app">iPhone and Android</a>
+      </div>
+      <div class="lesson">
+        <b>Tutorials on YouTube</b>
+        <p>The full lesson series, filmed on the pans in the shop. Start with a scale and work through the patterns.</p>
+        <a href="https://www.youtube.com/@NovaPansHandpans">Watch the series</a>
+      </div>
+      <div class="lesson">
+        <b>Songs and sheet music</b>
+        <p>Song breakdowns and sheet music for the pans you can buy here, so you always know what to play next.</p>
+        <a href="https://www.novapans.com/pages/learn-the-handpan">See the lessons</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper">
+   <div class="wrap">
+    <div class="box-grid">
+      <div>
+        <h2 style="margin-bottom:1rem">Everything arrives in the case</h2>
+        <p style="color:var(--muted)">No accessories to buy afterwards. The pan ships with what you need to play it the day it lands.</p>
+      </div>
+      <ul class="include">
+        <li><b>01</b><span>Padded softcase with backpack straps</span></li>
+        <li><b>02</b><span>Folding stool at playing height</span></li>
+        <li><b>03</b><span>Handpan stand for table or floor</span></li>
+        <li><b>04</b><span>Cleaning cloth and care notes</span></li>
+        <li><b>05</b><span>Busking and recording microphone</span></li>
+        <li><b>06</b><span>Five entries in the NovaPans raffle</span></li>
+      </ul>
+    </div>
+   </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:0.8rem"><b>NovaPans</b></a>
+        <p class="small" style="max-width:30ch">Handpans made playable for 5,000 people since 2016.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="https://www.novapans.com/collections/all-starter-handpans">Starter handpans</a></li>
+          <li><a href="https://www.novapans.com/collections/all-premium-handpans">Premium handpans</a></li>
+          <li><a href="https://www.novapans.com/collections/all-handpan-accessories">Accessories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="https://www.novapans.com/pages/learn-the-handpan">Free lessons</a></li>
+          <li><a href="https://www.novapans.com/pages/how-to-choose-your-handpan">How to choose</a></li>
+          <li><a href="https://www.novapans.com/pages/all-handpan-videos">Videos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://www.novapans.com/pages/reviews">Reviews</a></li>
+          <li><a href="https://www.novapans.com/pages/contact">Contact</a></li>
+          <li><a href="https://www.novapans.com/policies/refund-policy">Returns</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Design proposal for novapans.com — not the live store.</span>
+      <span id="buildStamp">Live preview</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/tone.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
