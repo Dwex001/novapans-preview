@@ -994,3 +994,12 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 .finder-body{padding-top:1.6rem}
 .finder-body[hidden]{display:none}
 @media (max-width:640px){ .finder-sub{display:none} .finder-toggle{padding:.9rem 0} }
+
+/* one pan image per compare column */
+.cmp-pan{display:block;width:min(100%,11rem);height:auto;margin:0 auto 1rem;filter:drop-shadow(0 18px 26px rgba(0,0,0,.28))}
+@media (max-width:640px){ .cmp-pan{width:8.5rem;margin-bottom:.7rem} }
+
+/* the review count in the proof strip goes straight to the reviews page */
+.proof-link{display:flex;flex-direction:column;gap:.15rem;text-decoration:none;color:inherit;transition:opacity .18s}
+.proof-link:hover{opacity:.72}
+.proof-link span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
