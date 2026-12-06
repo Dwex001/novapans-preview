@@ -300,6 +300,34 @@ def learn_body():
     </div>
   </section>
 
+  <section class="section wrap" id="pros">
+    <div class="section-head">
+      <h2>Learn With Pros</h2>
+      <p>Players who teach for a living — three different roads into the instrument, all of them played on a NovaPans.</p>
+    </div>
+    <div class="card-grid">
+      <article class="card-soft">
+        <span class="tag">Italy · Rhythm And Groove</span>
+        <h3>Gabriele Pollina</h3>
+        <p>Busks, tours and teaches a masterclass on rhythm and style. “Exploration” and “Clessidra” were both played on a NovaPans.</p>
+        <a class="more" href="https://www.corsohandpan.com/en/masterclass-ritmi" target="_blank" rel="noopener">His Masterclass</a>
+      </article>
+      <article class="card-soft">
+        <span class="tag">Romania · Tone And Silence</span>
+        <h3>Nadayana</h3>
+        <p>Handpan and gong, albums and retreats. If you play slowly and want the sustain to carry, start here.</p>
+        <a class="more" href="https://www.nadayana.com/" target="_blank" rel="noopener">His Retreats And Albums</a>
+      </article>
+      <article class="card-soft">
+        <span class="tag">Reviews And First Steps</span>
+        <h3>Musical Molly Khan</h3>
+        <p>Buys the pans with her own money, opens them on camera and says what a beginner needs to hear first.</p>
+        <a class="more" href="https://www.youtube.com/watch?v=y2FpYmQuGT0" target="_blank" rel="noopener">Her First-Pan Film</a>
+      </article>
+    </div>
+    <p class="small" style="margin-top:1.6rem">Want names to watch rather than lessons to follow? <a href="index.html#players">Those Who Play NovaPans</a> is the wall.</p>
+  </section>
+
   <section class="section band tint">
     <div class="wrap" style="display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap">
       <div>
@@ -353,7 +381,73 @@ def videos_body():
     <div class="film-grid">
 {films}
     </div>
-    <p class="small" style="margin-top:2rem; max-width:60ch">Every film here is NovaPans' own, published on their YouTube channel. Scales and finishes follow what is in the shop this month.</p>
+    <p class="small" style="margin-top:2rem; max-width:60ch">Every film above is NovaPans' own, published on their YouTube channel. Scales and finishes follow what is in the shop this month.</p>
+  </section>
+
+  <section class="section wrap" id="community">
+    <div class="section-head">
+      <h2>Played By Everyone Else</h2>
+      <p>Independent players and reviewers, most-watched first. None of these are our films, and none of them were paid for — they are what people made after the box arrived.</p>
+    </div>
+    <div class="film-grid">
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play NovaPan DKurd by Marcel Hutter" data-video="RMF6sp6tWHM">
+          <img src="https://i.ytimg.com/vi/RMF6sp6tWHM/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Marcel Hutter</b><span>29K views · NovaPan DKurd</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play $600 vs $1,400 by Musical Molly Khan" data-video="v4bnb7UlLOU">
+          <img src="https://i.ytimg.com/vi/v4bnb7UlLOU/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Molly Khan</b><span>22K views · $600 vs $1,400</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play $600 vs $1,100 NovaPan by Musical Molly Khan" data-video="a2obxggmcac">
+          <img src="https://i.ytimg.com/vi/a2obxggmcac/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Molly Khan</b><span>16K views · $600 vs $1,100</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play Her First Handpan, Gen 4 by Musical Molly Khan" data-video="y2FpYmQuGT0">
+          <img src="https://i.ytimg.com/vi/y2FpYmQuGT0/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Molly Khan</b><span>6.1K views · First Handpan</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play Gen 7 Unboxing by Musical Molly Khan" data-video="OxR7sB4RWvo">
+          <img src="https://i.ytimg.com/vi/OxR7sB4RWvo/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Molly Khan</b><span>3.6K views · Gen 7 Unboxing</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play Handpan Solo by Mayiia" data-video="XJXa1qnUS3w">
+          <img src="https://i.ytimg.com/vi/XJXa1qnUS3w/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Mayiia</b><span>3K views · Handpan Solo</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play Exploration by Gabriele Pollina" data-video="fsMpoG-MO1s">
+          <img src="https://i.ytimg.com/vi/fsMpoG-MO1s/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Gabriele Pollina</b><span>2.4K views · Exploration</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play Demo And Unboxing by CAMI LOOPS" data-video="cEudsWPl5LU">
+          <img src="https://i.ytimg.com/vi/cEudsWPl5LU/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>CAMI LOOPS</b><span>1.6K views · Demo And Unboxing</span></figcaption>
+      </figure>
+    </div>
+    <p class="small" style="margin-top:1.6rem">View counts as they stood in December 2026. The players themselves are on the <a href="index.html#players">Those Who Play NovaPans</a> wall.</p>
   </section>
 
   <section class="section wrap">
