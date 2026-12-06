@@ -204,65 +204,192 @@
     });
   }
 
-  /* ---------- product page ---------- */
+  /* ---------- product page (driven by js/shop-data.js) ---------- */
   var pdp = document.getElementById("pdpPan");
-  if (pdp) {
-    var models = {
-      g4: {
-        crumb: "Generation 4", title: "Generation 4 Handpan", price: "$859",
-        priceNote: "9 notes, free worldwide shipping",
-        intro: "The pan most people start on. Bright, forgiving, and the one the free lessons are written for.",
-        notes: [9, 12],
-        scales: ["d-hijaz", "c-sabye"],
-        colours: ["Silver + golden dimples","Gold","Silver","Blue + golden dimples + mandala","Purple + golden dimples","Black + golden dimples","Black + golden dimples + mandala","Gold + silver dimples + mandala","Purple","Caramel","White","Pink","Saphire","Turquoise","Red","Neptune (blue + silver floral)","Aztek (crimson)","Blue spiralled","Silver + silver scute scaled","Gold goidelic","Iridescent","Botanic (blue + golden floral)","Crimson + silver long scaled","Gold murmured","Dark blue spiralled","Silver long scaled + golden dimples","Gold mayan","Crimson long scaled"]
+  if (pdp && window.SHOP_DATA) {
+
+    var SD = window.SHOP_DATA.models;
+    var META = {
+      starter: {
+        crumb: "Generation 4", title: "Generation 4 Handpan",
+        price: "$859", priceNote: "9 or 12 notes, free worldwide shipping",
+        intro: "The pan most people start on. Bright, forgiving, and the one the free lessons are written for."
       },
-      g7: {
-        crumb: "Premium Handpan", title: "Premium Handpan", price: "$1,419",
-        priceNote: "9 to 25 notes, free worldwide shipping",
-        intro: "The premium tuning. More overtones, longer sustain, a deeper voice — the pan people record with.",
-        notes: [9, 13, 15, 17, 18, 21, 25],
-        scales: ["d-hijaz", "c-sabye", "d-sabye", "g-lake", "b-minor"],
-        colours: ["Gold (polished)","Gold","Gold (striped)","Silver (polished)","Silver","Silver + golden dimples","Bronze (polished)","Bronze","Crimson gold","Deep blue","Turquoise","Kaleidoscope","Prismatic"]
-      },
+      premium: {
+        crumb: "Premium Handpan", title: "Premium Handpan",
+        price: "$1,419", priceNote: "9 to 25 notes, free worldwide shipping",
+        intro: "The premium tuning. More overtones, longer sustain, a deeper voice — the pan people record with."
+      }
     };
+
+    function pretty(s) {
+      return s.toLowerCase().replace(/(^|[\s+(])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
+    }
 
     var params = new URLSearchParams(location.search);
     var state = {
-      model: params.get("model") === "g7" ? "g7" : "g4",
+      model: (params.get("model") === "premium" || params.get("model") === "g7") ? "premium" : "starter",
       scale: params.get("scale") && PANS[params.get("scale")] ? params.get("scale") : "d-hijaz",
-      notes: 9, tune: 440, colour: params.get("colour") || ""
+      notes: parseInt(params.get("notes"), 10) || 9,
+      tune: parseInt(params.get("tune"), 10) || 440,
+      colour: params.get("colour") || "",
+      media: 0
     };
 
     var svg = document.getElementById("noteMap");
     var scaleList = document.getElementById("scaleList");
     var notesToggle = document.getElementById("notesToggle");
     var poster = document.getElementById("videoPoster");
+    var strip = document.getElementById("mediaStrip");
+    var swatches = document.getElementById("colourSwatches");
+    var mainImg = document.getElementById("pdpImg");
 
-    function pNotes() { return notesFor(state.scale, state.notes); }
+    function model() { return SD[state.model]; }
 
-    function paintPan() {
-      buildNoteMap(svg, pNotes());
-      document.getElementById("nmLabel").textContent = PANS[state.scale].label + " · " + state.notes + " notes";
-      var cap = document.getElementById("noteMapCaption");
-      if (cap) cap.textContent = state.notes + " notes, the centre note first.";
-      var body = document.getElementById("notesBody");
-      if (body) body.textContent = pNotes().join(", ") + " — the centre note first.";
+    function colourEntry(name) {
+      var list = model().colours;
+      if (!name) return list[0];
+      var lower = name.toLowerCase();
+      for (var i = 0; i < list.length; i++) {
+        if (pretty(list[i].colour).toLowerCase() === lower || list[i].colour.toLowerCase() === lower) return list[i];
+      }
+      return list[0];
     }
 
-    function paintVideo() {
-      var pan = PANS[state.scale];
-      if (!pan || !poster) return;
-      var title = document.getElementById("videoTitle");
-      var link = document.getElementById("videoLink");
-      if (title) title.textContent = pan.title;
-      if (link) link.href = watchFor(pan.video);
-      videoPoster(poster, state.scale);
+    /* ---- sound: a struck tone per note ---- */
+    var AC = null, SEMI = { C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11 };
+
+    function ctx() {
+      if (!AC) {
+        var ACtor = window.AudioContext || window.webkitAudioContext;
+        if (!ACtor) return null;
+        AC = new ACtor();
+      }
+      if (AC.state === "suspended") AC.resume();
+      return AC;
+    }
+
+    function freqOf(name) {
+      var m = /^([A-G][#b]?)(-?\d)$/.exec(name);
+      if (!m) return 440;
+      var midi = 12 * (parseInt(m[2], 10) + 1) + SEMI[m[1]];
+      return state.tune * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function playNote(name, delay) {
+      var ac = ctx();
+      if (!ac) return;
+      var t0 = ac.currentTime + (delay || 0);
+      var f = freqOf(name);
+      var out = ac.createGain();
+      out.connect(ac.destination);
+      out.gain.setValueAtTime(0.0001, t0);
+      out.gain.exponentialRampToValueAtTime(0.26, t0 + 0.012);
+      out.gain.exponentialRampToValueAtTime(0.0008, t0 + 3.2);
+      [1, 2.005, 3.01, 4.04].forEach(function (mult, i) {
+        var o = ac.createOscillator();
+        var g = ac.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(f * mult, t0);
+        g.gain.setValueAtTime(i === 0 ? 1 : 0.3 / (i * i), t0);
+        g.gain.exponentialRampToValueAtTime(0.0008, t0 + (i === 0 ? 3.2 : 1.1));
+        o.connect(g);
+        g.connect(out);
+        o.start(t0);
+        o.stop(t0 + 3.3);
+      });
+      var strike = ac.createBufferSource();
+      var buf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.04), ac.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i2 = 0; i2 < data.length; i2++) {
+        data[i2] = (Math.random() * 2 - 1) * Math.pow(1 - i2 / data.length, 3);
+      }
+      strike.buffer = buf;
+      var bp = ac.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = f * 2;
+      bp.Q.value = 1.2;
+      var sg = ac.createGain();
+      sg.gain.value = 0.12;
+      strike.connect(bp); bp.connect(sg); sg.connect(out);
+      strike.start(t0);
+    }
+
+    /* ---- render ---- */
+    function paintMedia() {
+      strip.innerHTML = "";
+      model().gallery.forEach(function (item, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "media-thumb" + (i === state.media ? " on" : "");
+        if (item.video) {
+          b.innerHTML = '<img src="' + item.poster + '" alt=""><span class="mt-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>';
+          b.setAttribute("aria-label", "Play a film of this handpan");
+          b.addEventListener("click", function () { state.media = i; paintMedia(); showFilm(item); });
+        } else {
+          b.innerHTML = '<img src="' + item.thumb + '" alt="">';
+          b.setAttribute("aria-label", "Show this finish");
+          b.addEventListener("click", function () {
+            state.media = i;
+            for (var k = 0; k < model().colours.length; k++) {
+              if (model().colours[k].img === item.img) { state.colour = pretty(model().colours[k].colour); break; }
+            }
+            paintMedia(); paintColours(false); showImage(item.img);
+          });
+        }
+        strip.appendChild(b);
+      });
+    }
+
+    function showImage(src, alt) {
+      pdp.innerHTML = '<img id="pdpImg" src="' + src + '" alt="' + (alt || "A NovaPans handpan seen from above") + '" width="1200" height="1200">';
+      mainImg = document.getElementById("pdpImg");
+      pdp.querySelector("video") && pdp.querySelector("video").pause();
+    }
+
+    function showFilm(item) {
+      pdp.innerHTML = '<video controls autoplay playsinline poster="' + item.poster + '" src="' + item.video + '"></video>';
+    }
+
+    function paintColours(updateImage) {
+      var list = model().colours;
+      var active = colourEntry(state.colour);
+      state.colour = pretty(active.colour);
+      document.getElementById("colourName").textContent = state.colour;
+      if (updateImage !== false) showImage(active.img, "A " + state.colour.toLowerCase() + " handpan seen from above");
+      if (!swatches.children.length || swatches.dataset.model !== state.model) {
+        swatches.innerHTML = "";
+        swatches.dataset.model = state.model;
+        list.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "sw";
+          b.dataset.name = pretty(c.colour);
+          b.innerHTML = '<img src="' + c.thumb + '" alt="">';
+          b.setAttribute("aria-label", pretty(c.colour));
+          b.setAttribute("title", pretty(c.colour));
+          b.addEventListener("click", function () {
+            state.colour = b.dataset.name;
+            paintColours(true);
+            paintSwatchState();
+            var idx = model().gallery.findIndex(function (g) { return g.img === colourEntry(state.colour).img; });
+            if (idx > -1) { state.media = idx; paintMedia(); }
+          });
+          swatches.appendChild(b);
+        });
+      }
+      paintSwatchState();
+    }
+
+    function paintSwatchState() {
+      Array.prototype.forEach.call(swatches.children, function (b) {
+        b.setAttribute("aria-pressed", b.dataset.name === state.colour ? "true" : "false");
+      });
     }
 
     function paintScales() {
-      var m = models[state.model];
       scaleList.innerHTML = "";
-      m.scales.forEach(function (id) {
+      Object.keys(PANS).forEach(function (id) {
         var pan = PANS[id];
         var b = document.createElement("button");
         b.className = "scale";
@@ -283,9 +410,8 @@
     }
 
     function paintNotes() {
-      var m = models[state.model];
       notesToggle.innerHTML = "";
-      m.notes.forEach(function (n) {
+      model().notes.forEach(function (n) {
         var b = document.createElement("button");
         b.type = "button";
         b.textContent = n;
@@ -296,73 +422,66 @@
           paintPan();
           updateMeta();
         });
+        if (model().notes.indexOf(state.notes) === -1) state.notes = model().notes[0];
         notesToggle.appendChild(b);
       });
     }
 
+    function pNotes() { return notesFor(state.scale, state.notes); }
+
+    function paintPan() {
+      buildNoteMap(svg, pNotes());
+      Array.prototype.forEach.call(svg.querySelectorAll(".nm-node"), function (g, i) {
+        g.addEventListener("click", function () {
+          playNote(pNotes()[i]);
+          g.classList.add("lit");
+          setTimeout(function () { g.classList.remove("lit"); }, 420);
+        });
+      });
+      document.getElementById("nmLabel").textContent = PANS[state.scale].label + " · " + state.notes + " notes";
+      var cap = document.getElementById("noteMapCaption");
+      if (cap) cap.textContent = (state.notes > 1 ? state.notes + " notes" : "One note") + ", the centre note first. Tap one to hear it.";
+      var body = document.getElementById("notesBody");
+      if (body) body.textContent = pNotes().join(", ") + " — the centre note first.";
+    }
+
+    function paintVideo() {
+      var pan = PANS[state.scale];
+      if (!pan || !poster) return;
+      var title = document.getElementById("videoTitle");
+      var link = document.getElementById("videoLink");
+      if (title) title.textContent = pan.label + ", " + state.notes + " notes";
+      if (link) link.href = watchFor(pan.video);
+      if (link) link.textContent = "Watch On YouTube";
+      videoPoster(poster, state.scale);
+    }
+
     function updateMeta() {
-      var m = models[state.model];
-      document.getElementById("stickyPrice").textContent = m.price;
+      var m = META[state.model];
+      var price = m.price;
+      if (state.model === "starter" && state.notes === 12) price = "$949";
+      document.getElementById("stickyPrice").textContent = price;
+      document.getElementById("btnPrice").textContent = price;
+      document.getElementById("pdpPrice").innerHTML = price + " <small>" + m.priceNote + "</small>";
       document.getElementById("stickyMeta").textContent =
         m.crumb + " · " + PANS[state.scale].label + " · " + state.notes + " notes · " + state.tune + " Hz";
-      var bp = document.getElementById("btnPrice");
-      if (bp) bp.textContent = m.price;
-    }
-
-    var photoByColour = {
-      "Gold": "assets/cut/gold.webp",
-      "Silver + golden dimples": "assets/cut/silver-gd.webp",
-      "Blue + golden dimples + mandala": "assets/cut/blue-gd-gm.webp",
-      "Purple + golden dimples": "assets/cut/purple-gd.webp",
-      "Black + golden dimples": "assets/cut/black-gd.webp",
-      "Caramel": "assets/cut/caramel.webp",
-      "Gold (polished)": "assets/cut/g7-gold-polished.webp",
-      "Gold (striped)": "assets/cut/g7-gold-striped.webp",
-      "Silver (polished)": "assets/cut/g7-silver-polished.webp"
-    };
-
-    function paintColours() {
-      var sel = document.getElementById("colourSelect");
-      if (!sel) return;
-      var list = models[state.model].colours;
-      var pick = list.indexOf(state.colour) !== -1 ? state.colour : list[0];
-      sel.innerHTML = "";
-      list.forEach(function (name) {
-        var o = document.createElement("option");
-        o.value = name; o.textContent = name;
-        if (name === pick) o.selected = true;
-        sel.appendChild(o);
-      });
-      state.colour = pick;
-      applyColour(pick);
-      sel.onchange = function () { state.colour = sel.value; applyColour(sel.value); };
-    }
-
-    function applyColour(name) {
-      var img = document.getElementById("pdpImg");
-      var gc = document.getElementById("galColour");
-      var src = photoByColour[name];
-      if (img && src) {
-        img.src = src;
-        img.alt = "A " + name.toLowerCase() + " handpan seen from above";
-      }
-      if (gc) gc.textContent = name + (src ? "" : " — photo to follow");
     }
 
     function paintModel() {
-      var m = models[state.model];
-      document.title = m.title + " — NovaPans";
+      var m = META[state.model];
+      document.title = m.title + " — NovaPans Handpans";
       document.getElementById("pdpTitle").textContent = m.title;
-      document.getElementById("pdpPrice").innerHTML = m.price + ' <small>' + m.priceNote + "</small>";
       document.getElementById("pdpIntro").textContent = m.intro;
       document.getElementById("crumbModel").textContent = m.crumb;
-      document.querySelectorAll(".chip[data-model]").forEach(function (c) {
+      Array.prototype.forEach.call(document.querySelectorAll(".chip[data-model]"), function (c) {
         c.setAttribute("aria-pressed", c.dataset.model === state.model ? "true" : "false");
       });
-      if (m.notes.indexOf(state.notes) === -1) state.notes = m.notes[0];
-      if (m.scales.indexOf(state.scale) === -1) state.scale = m.scales[0];
+      swatches.dataset.model = "";
+      if (model().notes.indexOf(state.notes) === -1) state.notes = model().notes[0];
+      if (!state.colour) state.colour = pretty(model().colours[0].colour);
       document.getElementById("scaleName").textContent = PANS[state.scale].label;
-      paintColours();
+      paintColours(true);
+      paintMedia();
       paintScales();
       paintNotes();
       paintPan();
@@ -370,19 +489,41 @@
       updateMeta();
     }
 
-    document.querySelectorAll(".chip[data-model]").forEach(function (c) {
-      c.addEventListener("click", function () { state.model = c.dataset.model; paintModel(); });
+    Array.prototype.forEach.call(document.querySelectorAll(".chip[data-model]"), function (c) {
+      c.addEventListener("click", function () {
+        state.model = c.dataset.model;
+        state.colour = "";
+        state.notes = 9;
+        paintModel();
+      });
     });
 
-    document.querySelectorAll("#tuneToggle button").forEach(function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll("#tuneToggle button"), function (b) {
       b.addEventListener("click", function () {
         state.tune = parseInt(b.dataset.tune, 10);
-        document.querySelectorAll("#tuneToggle button").forEach(function (o) {
+        Array.prototype.forEach.call(document.querySelectorAll("#tuneToggle button"), function (o) {
           o.setAttribute("aria-pressed", o === b ? "true" : "false");
         });
         updateMeta();
       });
     });
+
+    var playBtn = document.getElementById("playScale");
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        var notes = pNotes();
+        var nodes = svg.querySelectorAll(".nm-node");
+        notes.forEach(function (n, i) {
+          setTimeout(function () {
+            playNote(n, 0);
+            if (nodes[i]) {
+              nodes[i].classList.add("lit");
+              setTimeout(function () { nodes[i].classList.remove("lit"); }, 460);
+            }
+          }, i * 420);
+        });
+      });
+    }
 
     function added() {
       var label = document.getElementById("cartLabel");
@@ -396,6 +537,7 @@
     mountVideo(poster, function () { return state.scale; });
     paintModel();
   }
+
 /* ---------- film galleries (videos page + learn page) ---------- */
   function playDirect(poster, id) {
     if (!poster || poster.dataset.playing) return;
@@ -413,7 +555,100 @@
     learnPoster.addEventListener("click", function () { playDirect(learnPoster, "btuzkq9ziwI"); });
   }
 
-/* ---------- orders: lookup + live stage flow ---------- */
+
+/* ---------- header menu ---------- */
+  var menuBtn = document.getElementById("menuBtn");
+  var mobileMenu = document.getElementById("mobileMenu");
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener("click", function () {
+      var open = mobileMenu.hidden;
+      mobileMenu.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  /* ---------- shop grid + accessories ---------- */
+  function prettyName(s) {
+    return s.toLowerCase().replace(/(^|[\s+(])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
+  }
+
+  function colourGrid(el, modelKey, modelParam) {
+    if (!el) return;
+    var data = window.SHOP_DATA.models[modelKey];
+    data.colours.forEach(function (c) {
+      var a = document.createElement("a");
+      a.className = "colour-tile";
+      a.href = "product.html?model=" + modelParam + "&colour=" + encodeURIComponent(prettyName(c.colour));
+      a.innerHTML =
+        '<img src="' + c.img + '" alt="' + prettyName(c.colour) + '" loading="lazy">' +
+        "<span>" + prettyName(c.colour) + "</span>";
+      el.appendChild(a);
+    });
+  }
+  if (window.SHOP_DATA) {
+    colourGrid(document.getElementById("starterGrid"), "starter", "starter");
+    colourGrid(document.getElementById("premiumGrid"), "premium", "premium");
+
+    var accGrid = document.getElementById("accGrid");
+    if (accGrid) {
+      window.SHOP_DATA.accessories.forEach(function (a) {
+        var card = document.createElement("article");
+        card.className = "acc-card";
+        if (/sheet music/i.test(a.title)) card.id = "sheet-music";
+        card.innerHTML =
+          '<img src="' + a.img + '" alt="' + a.title + '" loading="lazy">' +
+          '<div class="acc-body"><h3>' + a.title + "</h3>" +
+          '<p class="acc-price">' + a.price + "</p>" +
+          '<button class="btn ghost small" type="button">Add To Cart</button></div>';
+        accGrid.appendChild(card);
+      });
+      accGrid.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        b.textContent = "Added — This Is A Mock";
+        setTimeout(function () { b.textContent = "Add To Cart"; }, 2000);
+      });
+    }
+  }
+
+  /* ---------- reviews ---------- */
+  if (window.REVIEWS_DATA) {
+    var R = window.REVIEWS_DATA;
+    var avg = document.getElementById("revAvg");
+    if (avg) {
+      avg.textContent = Number(R.avg).toFixed(2);
+      document.getElementById("revCount").textContent = R.count + " reviews";
+      var hist = document.getElementById("revHist");
+      R.hist.slice().reverse().forEach(function (row) {
+        var line = document.createElement("div");
+        line.className = "hist-row";
+        line.innerHTML =
+          '<span class="hist-star">' + row.rating + " ★</span>" +
+          '<span class="hist-bar"><i style="width:' + row.percentage + '%"></i></span>' +
+          '<span class="hist-num">' + row.frequency + "</span>";
+        hist.appendChild(line);
+      });
+
+      var list = document.getElementById("revList");
+      R.reviews.forEach(function (rv) {
+        var card = document.createElement("article");
+        card.className = "rev-card";
+        var stars = "";
+        for (var i = 0; i < 5; i++) stars += i < rv.rating ? "★" : "☆";
+        var when = new Date(rv.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+        card.innerHTML =
+          '<div class="rev-head"><b>' + rv.name + "</b>" +
+          (rv.verified ? '<span class="rev-verified">Verified Buyer</span>' : "") +
+          "<time>" + when + "</time></div>" +
+          '<span class="stars" aria-label="' + rv.rating + ' out of 5">' + stars + "</span>" +
+          (rv.title ? "<h3>" + rv.title + "</h3>" : "") +
+          "<p>" + rv.body + "</p>";
+        list.appendChild(card);
+      });
+    }
+  }
+
+  /* ---------- orders: lookup + live stage flow ---------- */
   var ORDERS = {
     "NP-1842": {
       placed: "2026-11-26T09:12:00Z",

@@ -9,13 +9,10 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 NAV = [
-    ("product.html", "Shop"),
-    ("index.html#compare", "Compare"),
+    ("shop.html", "Shop"),
     ("learn.html", "Learn"),
-    ("videos.html", "Videos"),
     ("reviews.html", "Reviews"),
-    ("orders.html", "Orders"),
-    ("contact.html", "Contact"),
+    ("orders.html", "Support"),
 ]
 
 THEME_SCRIPT = (
@@ -50,22 +47,60 @@ def head(title, description):
 """
 
 
+CART_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/>'
+             '<path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>')
+
+MENU = {
+    "shop.html": [("All Handpans", "shop.html"), ("Generation 4", "shop.html#starter"),
+                  ("Premium Handpan", "shop.html#premium"), ("Accessories", "accessories.html"),
+                  ("Compare Models", "index.html#compare")],
+    "learn.html": [("Learn The Handpan", "learn.html"), ("How To Choose", "choose.html"),
+                   ("Handpan Videos", "videos.html"), ("The NovaPans App", "learn.html#app"),
+                   ("Patterns", "learn.html#patterns")],
+    "orders.html": [("Track An Order", "orders.html"), ("Questions", "faq.html"),
+                    ("Returns", "returns.html"), ("Contact", "contact.html")],
+}
+
+MOBILE_LINKS = [("All Handpans", "shop.html"), ("Accessories", "accessories.html"),
+                ("Learn The Handpan", "learn.html"), ("How To Choose", "choose.html"),
+                ("Handpan Videos", "videos.html"), ("Reviews", "reviews.html"),
+                ("Track An Order", "orders.html"), ("Questions", "faq.html"),
+                ("Returns", "returns.html"), ("Contact", "contact.html"), ("Cart", "cart.html")]
+
+
 def header(current):
-    links = "\n".join(
-        f'    <a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>'
-        for href, label in NAV
-    )
+    items = []
+    for href, label in NAV:
+        menu = MENU.get(href)
+        if menu:
+            links = "\n".join('          <a href="%s">%s</a>' % (h, t) for t, h in menu)
+            items.append(
+                '      <div class="has-menu">\n'
+                '        <a href="%s"%s>%s <i class="caret" aria-hidden="true"></i></a>\n'
+                '        <div class="menu">\n%s\n        </div>\n'
+                '      </div>' % (href, ' aria-current="page"' if href == current else "", label, links)
+            )
+        else:
+            items.append('      <a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if href == current else "", label))
+    nav = "\n".join(items)
+    mobile = "\n".join('      <a href="%s">%s</a>' % (h, t) for t, h in MOBILE_LINKS)
     return f"""
 <header class="site">
   <div class="wrap header-in">
     <a class="brand" href="index.html"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><span class="lockup"><b>NovaPans</b><span>Handpans</span></span></a>
     <nav class="main" aria-label="Main">
-{links}
+{nav}
     </nav>
     <div class="header-cta">
-      <a class="cart" href="#">Cart (0)</a>
+      <a class="cart" href="cart.html" aria-label="Cart">{CART_ICON}<span>Cart (0)</span></a>
 {THEME_BUTTON}
       <a class="btn small" href="index.html#finder">Find Your Pan</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="wrap">
+{mobile}
     </div>
   </div>
 </header>
@@ -79,37 +114,47 @@ FOOTER = """
       <div>
         <a class="brand" href="index.html" style="margin-bottom:0.8rem"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><span class="lockup"><b>NovaPans</b><span>Handpans</span></span></a>
         <p class="small" style="max-width:32ch">Handpans made playable for 5,000 people since 2016.</p>
+        <p class="small" style="margin-top:0.8rem">4.99 / 5 from 209 verified reviews.</p>
       </div>
       <div>
         <h4>Shop</h4>
         <ul>
-          <li><a href="https://www.novapans.com/collections/all-starter-handpans">Starter Handpans</a></li>
-          <li><a href="https://www.novapans.com/collections/all-premium-handpans">Premium Handpans</a></li>
-          <li><a href="https://www.novapans.com/collections/all-handpan-accessories">Accessories</a></li>
+          <li><a href="shop.html#starter">Starter Handpans</a></li>
+          <li><a href="shop.html#premium">Premium Handpans</a></li>
+          <li><a href="accessories.html">Accessories</a></li>
+          <li><a href="index.html#compare">Compare Models</a></li>
         </ul>
       </div>
       <div>
         <h4>Learn</h4>
         <ul>
           <li><a href="learn.html">Learn The Handpan</a></li>
-          <li><a href="choose.html">How To Choose</a></li>
+          <li><a href="learn.html#app">The App</a></li>
           <li><a href="videos.html">Handpan Videos</a></li>
-          <li><a href="faq.html">Questions</a></li>
+          <li><a href="choose.html">How To Choose</a></li>
         </ul>
       </div>
       <div>
         <h4>Help</h4>
         <ul>
+          <li><a href="orders.html">Track An Order</a></li>
+          <li><a href="faq.html">Questions</a></li>
           <li><a href="reviews.html">Reviews</a></li>
-          <li><a href="orders.html">Orders</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a href="https://www.novapans.com/policies/refund-policy">Returns</a></li>
-          <li><a href="https://www.novapans.com/policies/privacy-policy">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="returns.html">Returns</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cart.html">Cart</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-note">
-      <span>Design proposal for novapans.com — not the live store.</span>
+      <span>Design proposal for NovaPans Handpans — not the live store.</span>
       <span id="buildStamp">Live preview</span>
     </div>
   </div>
@@ -225,7 +270,7 @@ def learn_body():
         <span class="tag">Paper And Screen</span>
         <h3>Sheet Music, Lifetime Access</h3>
         <p>Lessons, songs and patterns on the handpan, as downloadable sheet music — one purchase, kept for good.</p>
-        <a class="more" href="https://www.novapans.com/products/lessons-on-the-handpan">See The Sheet Music</a>
+        <a class="more" href="accessories.html#sheet-music">See The Sheet Music</a>
       </article>
     </div>
   </section>
@@ -237,7 +282,7 @@ def learn_body():
         <h2>Thirty Patterns To Play</h2>
         <p>Once the touch technique is under your hands, patterns are where the playing starts to sound like music. Each one is filmed slowly enough to copy.</p>
         <ul class="lv-list">
-          <li><a href="https://www.novapans.com/pages/pattern-videos">The Pattern Videos</a></li>
+          <li><a href="learn.html#patterns">The Pattern Videos</a></li>
           <li><a href="https://www.youtube.com/@NovaPansHandpans">The YouTube Channel</a></li>
           <li><a href="videos.html">Every Scale, Played</a></li>
         </ul>
@@ -405,46 +450,38 @@ def reviews_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Reviews</span></nav>
     <p class="eyebrow">209 Verified Owners</p>
     <h1>What Owners Say</h1>
-    <p class="lede">Every review on the store is collected by Judge.me from people who bought a pan. The average has sat at 4.99 out of 5 across 209 verified reviews.</p>
-    <div class="head-meta">
-      <span><b>4.99 / 5</b> Average Rating</span>
-      <span><b>209</b> Verified Reviews</span>
-      <span><b>5,000+</b> Players Since 2016</span>
+    <p class="lede">Every review is collected by Judge.me from people who bought a pan. The average has held at 4.99 out of 5 across 209 reviews.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="rev-summary">
+      <div class="rev-score">
+        <b id="revAvg">4.99</b>
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span id="revCount">209 reviews</span>
+      </div>
+      <div class="rev-hist" id="revHist"></div>
     </div>
   </section>
 
   <section class="section wrap">
-    <div class="card-grid">
-      <article class="card-soft">
-        <span class="tag">The Rating</span>
-        <h3>4.99 Out Of 5</h3>
-        <p>Collected by Judge.me on the live store, from buyers only — no reviews written by us.</p>
-        <a class="more" href="https://www.novapans.com/pages/reviews">Read All 209 Reviews</a>
-      </article>
-      <article class="card-soft">
-        <span class="tag">The Service</span>
-        <h3>Answers Before And After</h3>
-        <p>Owners write about the conversations as much as the pans — questions about scale, key and shipping, answered by a person.</p>
-        <a class="more" href="contact.html">Ask Us Anything</a>
-      </article>
-      <article class="card-soft">
-        <span class="tag">The Long Run</span>
-        <h3>Pans People Keep</h3>
-        <p>Most owners start on a Generation 4 and keep it even after they add a Premium. The lessons ship with both.</p>
-        <a class="more" href="choose.html">How To Choose</a>
-      </article>
-    </div>
-    <p class="small" style="margin-top:2rem; max-width:62ch">The live store embeds the full Judge.me review feed on its own reviews page. This mock links to it rather than inventing quotes or names.</p>
+    <div class="rev-list" id="revList"></div>
+    <p class="small" style="margin-top:1.6rem; max-width:62ch" id="revNote">Showing the ten most recent reviews. The full feed of 209 lives in the store's Judge.me widget; nothing here is written by us.</p>
   </section>
 
-  <section class="section wrap" style="border-top:0">
-    <div class="reviews-band" style="border-top:1px solid var(--line); border-bottom:0">
-      <p><strong>4.99 out of 5</strong> from 209 verified owners, collected on the live store.</p>
-      <a class="btn ghost" href="https://www.novapans.com/pages/reviews">Read All 209 Reviews</a>
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>Ask A Question First</h2>
+      <p>Scale, key, shipping — a person answers, usually the same day.</p>
+    </div>
+    <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+      <a class="btn" href="contact.html">Ask Us Anything</a>
+      <a class="btn ghost" href="choose.html">How To Choose</a>
     </div>
   </section>
 
 </main>
+<script src="js/reviews-data.js"></script>
 """
 
 
@@ -540,14 +577,14 @@ def contact_body():
         <div class="card-soft">
           <span class="tag">On The Live Store</span>
           <h3>Contact The Team</h3>
-          <p>The same form, wired up, on novapans.com.</p>
-          <a class="more" href="https://www.novapans.com/pages/contact">Open The Contact Page</a>
+          <p>The same form, wired up, on the live store.</p>
+          <a class="more" href="contact.html">Open The Contact Page</a>
         </div>
         <div class="card-soft">
           <span class="tag">Orders</span>
           <h3>An Order Already Placed</h3>
           <p>Questions about a pan in production or on its way.</p>
-          <a class="more" href="https://www.novapans.com/pages/contact">Ask About An Order</a>
+          <a class="more" href="contact.html">Ask About An Order</a>
         </div>
         <div class="card-soft">
           <span class="tag">Before You Buy</span>
@@ -658,6 +695,173 @@ __STAGES__
 """.replace("__STAGES__", stage_html())
 
 
+
+# ---------------------------------------------------------------- Shop
+def shop_body():
+    return """
+<main>
+
+  <section class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Shop</span></nav>
+    <p class="eyebrow">Two Models, Every Finish</p>
+    <h1>All Handpans</h1>
+    <p class="lede">Nine notes or twenty-five, brushed steel or kaleidoscope — every pan is tuned to your choice of 432, 440, 442 or 444 Hz and shipped free, worldwide.</p>
+  </section>
+
+  <section class="section wrap" id="starter">
+    <div class="section-head">
+      <h2>Generation 4, Starter</h2>
+      <p>From $859. Bright, forgiving, and the pan the free lessons are written for. Nine or twelve notes.</p>
+    </div>
+    <div class="colour-grid" id="starterGrid"></div>
+    <p class="small" style="margin-top:1rem">28 finishes in the catalogue — every one shown here has its own photograph.</p>
+  </section>
+
+  <section class="section wrap" id="premium">
+    <div class="section-head">
+      <h2>Premium Handpan</h2>
+      <p>From $1,419. Stainless steel, longer sustain, more overtones — nine notes up to twenty-five.</p>
+    </div>
+    <div class="colour-grid" id="premiumGrid"></div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>Not Sure Which?</h2>
+      <p>Three questions about your playing and your budget, and the finder puts you on one pan.</p>
+    </div>
+    <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+      <a class="btn" href="index.html#finder">Find Your Pan</a>
+      <a class="btn ghost" href="choose.html">How To Choose</a>
+      <a class="btn ghost" href="accessories.html">See Accessories</a>
+    </div>
+  </section>
+
+</main>
+<script src="js/shop-data.js"></script>
+"""
+
+
+# ---------------------------------------------------------------- Accessories
+def accessories_body():
+    return """
+<main>
+
+  <section class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <span>Accessories</span></nav>
+    <p class="eyebrow">Where The Pan Goes</p>
+    <h1>Handpan Accessories</h1>
+    <p class="lede">Case, paper, microphone — the things that make a pan travel and record well. Each pan already ships with a softcase, a stool, a stand, a cloth and a mic.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="acc-grid" id="accGrid"></div>
+  </section>
+
+  <section class="section wrap">
+    <div class="reviews-band" style="border-top:1px solid var(--line); border-bottom:0">
+      <p><strong>70% off a hardcase</strong> when it is bought with any handpan.</p>
+      <a class="btn ghost" href="shop.html">See The Pans</a>
+    </div>
+  </section>
+
+</main>
+<script src="js/shop-data.js"></script>
+"""
+
+
+# ---------------------------------------------------------------- Policies
+def policy_body(title, lede, rows):
+    blocks = "\n".join(
+        "      <h2>%s</h2>\n      <p>%s</p>" % (h, t) for h, t in rows
+    )
+    return """
+<main>
+
+  <section class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>%s</span></nav>
+    <p class="eyebrow">Plain Words, No Small Print</p>
+    <h1>%s</h1>
+    <p class="lede">%s</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="prose">
+%s
+    </div>
+  </section>
+
+</main>
+""" % (title, title, lede, blocks)
+
+
+RETURNS_ROWS = [
+    ("Return Window", "Request a return within 30 days of receiving the pan. Write to us first and we arrange the rest."),
+    ("Condition", "The pan comes back unplayed, in the case it arrived in. If something is wrong with the tuning, tell us — that is on us, not on the 30 days."),
+    ("Refunds", "The refund goes back to the way you paid, once the pan is with us again. Shipping back is at cost unless the fault was ours."),
+    ("Customs And Duties", "If an unforeseen customs charge appears on delivery, send us the receipt and we reimburse it in full."),
+    ("Something Damaged", "Send a photograph of the pan and the packaging within 48 hours of delivery and we replace or repair it."),
+]
+
+PRIVACY_ROWS = [
+    ("What We Keep", "Your name, address, email and the details of your order, so the pan can be built, shipped and supported."),
+    ("What We Do Not Keep", "No card numbers and no passwords. Payment is handled by the payment provider, and we never see the card."),
+    ("Marketing", "You are on the list only if you asked to be. Every message has a way off it."),
+    ("Your Data", "Ask and we will show you what we hold, correct it, or delete what the law lets us delete."),
+    ("Cookies", "The site remembers your theme and your cart. Analytics are aggregate and never sold."),
+]
+
+TERMS_ROWS = [
+    ("The Pans", "Every pan is built to order and hand-tuned. Two to three weeks is the normal production time; a rare key can take longer and we will tell you."),
+    ("Prices", "Prices are shown in US dollars and include free worldwide shipping. Local duties are set by your country."),
+    ("Orders", "An order is accepted when it is confirmed by email. If a finish turns out to be unavailable we offer the nearest, or refund it."),
+    ("Returns", "The 30-day window and its conditions are set out on the returns page."),
+    ("Lessons And Media", "The lessons, films and sheet music are for the person who bought them — please do not resell or republish them."),
+]
+
+
+# ---------------------------------------------------------------- Cart
+def cart_body():
+    return """
+<main>
+
+  <section class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Cart</span></nav>
+    <p class="eyebrow">Your Cart</p>
+    <h1>Cart</h1>
+    <p class="lede">A design mock: nothing here charges anything. On the live store this page holds the pan you configured, with shipping and duties before you pay.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="cart-empty">
+      <div>
+        <h2>Your Cart Is Empty</h2>
+        <p>Pick a model, a finish and a scale, and it lands here.</p>
+        <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-top:1.2rem">
+          <a class="btn" href="shop.html">See The Pans</a>
+          <a class="btn ghost" href="accessories.html">See Accessories</a>
+        </div>
+      </div>
+      <div class="cart-lines">
+        <h3>A Pan In The Cart Looks Like This</h3>
+        <ul class="order-lines">
+          <li><span>Pan</span><span>Premium Handpan</span></li>
+          <li><span>Finish</span><span>Gold (Polished)</span></li>
+          <li><span>Scale</span><span>D Hijaz</span></li>
+          <li><span>Notes</span><span>9</span></li>
+          <li><span>Tuning</span><span>440 Hz</span></li>
+          <li><span>Shipping</span><span>Free worldwide</span></li>
+        </ul>
+        <div class="cart-total"><span>Total</span><b>$1,419</b></div>
+        <a class="btn" href="product.html?model=premium" style="width:100%">Configure A Pan</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+"""
+
+
 if __name__ == "__main__":
     page("learn.html", "Learn The Handpan — Free Lessons | NovaPans",
          "Sixteen free handpan lessons, the NovaPans app, sheet music and thirty patterns. Learn the touch technique before you buy.",
@@ -677,6 +881,25 @@ if __name__ == "__main__":
     page("orders.html", "Track Your Order — Orders | NovaPans",
          "Follow your handpan from the workshop to your door, stage by stage.",
          "orders.html", orders_body())
+
+    page("shop.html", "All Handpans — Every Finish | NovaPans Handpans",
+         "Every NovaPans finish with its own photograph, across the Generation 4 and the Premium Handpan.",
+         "shop.html", shop_body())
+    page("accessories.html", "Handpan Accessories | NovaPans Handpans",
+         "Hardcases, softcases, busking microphones and sheet music for the handpan.",
+         "accessories.html", accessories_body())
+    page("returns.html", "Returns | NovaPans Handpans",
+         "The 30-day return window, condition, refunds, customs and damage — in plain words.",
+         "returns.html", policy_body("Returns", "Thirty days to change your mind, and a real person to write to.", RETURNS_ROWS))
+    page("privacy.html", "Privacy | NovaPans Handpans",
+         "What we keep, what we never keep, and how to have your data corrected or deleted.",
+         "privacy.html", policy_body("Privacy", "What we hold, why we hold it, and how to have it removed.", PRIVACY_ROWS))
+    page("terms.html", "Terms | NovaPans Handpans",
+         "Production times, prices, orders, returns and the lesson library — the short version.",
+         "terms.html", policy_body("Terms", "The short version of buying a handpan here.", TERMS_ROWS))
+    page("cart.html", "Cart | NovaPans Handpans",
+         "Your handpan, configured and ready — a design mock of the cart.",
+         "cart.html", cart_body())
     page("contact.html", "Talk To Us | NovaPans",
          "Ask about scale, key, shipping or an order already placed. A person answers.",
          "contact.html", contact_body())

@@ -18,21 +18,60 @@
   <div class="wrap header-in">
     <a class="brand" href="index.html"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><span class="lockup"><b>NovaPans</b><span>Handpans</span></span></a>
     <nav class="main" aria-label="Main">
-    <a href="product.html">Shop</a>
-    <a href="index.html#compare">Compare</a>
-    <a href="learn.html">Learn</a>
-    <a href="videos.html" aria-current="page">Videos</a>
-    <a href="reviews.html">Reviews</a>
-    <a href="orders.html">Orders</a>
-    <a href="contact.html">Contact</a>
+      <div class="has-menu">
+        <a href="shop.html">Shop <i class="caret" aria-hidden="true"></i></a>
+        <div class="menu">
+          <a href="shop.html">All Handpans</a>
+          <a href="shop.html#starter">Generation 4</a>
+          <a href="shop.html#premium">Premium Handpan</a>
+          <a href="accessories.html">Accessories</a>
+          <a href="index.html#compare">Compare Models</a>
+        </div>
+      </div>
+      <div class="has-menu">
+        <a href="learn.html">Learn <i class="caret" aria-hidden="true"></i></a>
+        <div class="menu">
+          <a href="learn.html">Learn The Handpan</a>
+          <a href="choose.html">How To Choose</a>
+          <a href="videos.html">Handpan Videos</a>
+          <a href="learn.html#app">The NovaPans App</a>
+          <a href="learn.html#patterns">Patterns</a>
+        </div>
+      </div>
+      <a href="reviews.html">Reviews</a>
+      <div class="has-menu">
+        <a href="orders.html">Support <i class="caret" aria-hidden="true"></i></a>
+        <div class="menu">
+          <a href="orders.html">Track An Order</a>
+          <a href="faq.html">Questions</a>
+          <a href="returns.html">Returns</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
     </nav>
     <div class="header-cta">
-      <a class="cart" href="#">Cart (0)</a>
+      <a class="cart" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span>Cart (0)</span></a>
       <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to light mode">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg>
       </button>
       <a class="btn small" href="index.html#finder">Find Your Pan</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="wrap">
+      <a href="shop.html">All Handpans</a>
+      <a href="accessories.html">Accessories</a>
+      <a href="learn.html">Learn The Handpan</a>
+      <a href="choose.html">How To Choose</a>
+      <a href="videos.html">Handpan Videos</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="orders.html">Track An Order</a>
+      <a href="faq.html">Questions</a>
+      <a href="returns.html">Returns</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart</a>
     </div>
   </div>
 </header>
@@ -107,37 +146,47 @@
       <div>
         <a class="brand" href="index.html" style="margin-bottom:0.8rem"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><span class="lockup"><b>NovaPans</b><span>Handpans</span></span></a>
         <p class="small" style="max-width:32ch">Handpans made playable for 5,000 people since 2016.</p>
+        <p class="small" style="margin-top:0.8rem">4.99 / 5 from 209 verified reviews.</p>
       </div>
       <div>
         <h4>Shop</h4>
         <ul>
-          <li><a href="https://www.novapans.com/collections/all-starter-handpans">Starter Handpans</a></li>
-          <li><a href="https://www.novapans.com/collections/all-premium-handpans">Premium Handpans</a></li>
-          <li><a href="https://www.novapans.com/collections/all-handpan-accessories">Accessories</a></li>
+          <li><a href="shop.html#starter">Starter Handpans</a></li>
+          <li><a href="shop.html#premium">Premium Handpans</a></li>
+          <li><a href="accessories.html">Accessories</a></li>
+          <li><a href="index.html#compare">Compare Models</a></li>
         </ul>
       </div>
       <div>
         <h4>Learn</h4>
         <ul>
           <li><a href="learn.html">Learn The Handpan</a></li>
-          <li><a href="choose.html">How To Choose</a></li>
+          <li><a href="learn.html#app">The App</a></li>
           <li><a href="videos.html">Handpan Videos</a></li>
-          <li><a href="faq.html">Questions</a></li>
+          <li><a href="choose.html">How To Choose</a></li>
         </ul>
       </div>
       <div>
         <h4>Help</h4>
         <ul>
+          <li><a href="orders.html">Track An Order</a></li>
+          <li><a href="faq.html">Questions</a></li>
           <li><a href="reviews.html">Reviews</a></li>
-          <li><a href="orders.html">Orders</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a href="https://www.novapans.com/policies/refund-policy">Returns</a></li>
-          <li><a href="https://www.novapans.com/policies/privacy-policy">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="returns.html">Returns</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cart.html">Cart</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-note">
-      <span>Design proposal for novapans.com — not the live store.</span>
+      <span>Design proposal for NovaPans Handpans — not the live store.</span>
       <span id="buildStamp">Live preview</span>
     </div>
   </div>
