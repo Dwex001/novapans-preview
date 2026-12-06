@@ -34,20 +34,20 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --ground: #f6f1e8;
-  --raised: #fffdf8;
-  --ink: #191410;
-  --muted: #6b6156;
-  --line: #ddd3c6;
+  --ground: #ffffff;
+  --raised: #ffffff;
+  --ink: #111111;
+  --muted: #5c5c5c;
+  --line: #e3e3e3;
   --accent: #a4652a;
-  --accent-ink: #fffaf3;
+  --accent-ink: #ffffff;
   --paper-bg: #171310;
   --paper-ink: #f4eee5;
   --paper-muted: #a79d91;
   --paper-line: rgba(244, 238, 229, 0.14);
   --paper-num: #d9a25a;
-  --nm-bg: #241c17;
-  --nm-ink: #e7ded1;
+  --nm-bg: #1a1a1a;
+  --nm-ink: #f0f0f0;
 }
 
 * { box-sizing: border-box; }
@@ -453,3 +453,27 @@ details.acc:last-of-type { border-bottom: 1px solid var(--line); }
 @media (max-width: 860px) {
   .lv { grid-template-columns: 1fr; }
 }
+
+/* hero: the original film, not a tone */
+.hero-poster { max-width: 380px; margin-top: 1.1rem; box-shadow: none; }
+.hero-video-meta { display: flex; gap: 0.7rem; align-items: baseline; margin-top: 0.7rem; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; }
+.hero-video-meta b { color: var(--ink); font-weight: 600; font-size: 0.85rem; }
+.hero-video-meta a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(217, 162, 90, 0.45); }
+
+/* finish picker */
+.finish { margin-top: 1.1rem; }
+.select {
+  width: 100%; max-width: 340px; min-height: 46px;
+  background: var(--raised); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 0.6rem 0.8rem; font: inherit; font-size: 0.94rem;
+}
+.select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* compare: facts, not paragraphs */
+.cmp-fact { font-size: 0.92rem; color: var(--muted); margin: 0.15rem 0 0; }
+.cmp-col .btn { margin-top: 1.2rem; }
+
+/* lessons links sit beside the film */
+.lv-links h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+.lv-links .lv-list a { font-size: 0.92rem; }

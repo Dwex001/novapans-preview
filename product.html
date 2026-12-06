@@ -42,8 +42,7 @@
   <div class="pdp">
     <div class="gallery">
       <div class="pan" id="pdpPan">
-        <img id="pdpImg" src="assets/cut/gold.webp" alt="A gold Generation 4 handpan seen from above" width="1000" height="1000">
-        <span class="burst" id="pdpBurst" aria-hidden="true"></span>
+        <img id="pdpImg" src="assets/cut/gold.webp" alt="A gold Generation 4 handpan seen from above" width="1200" height="1200">
       </div>
 
       <div class="gal-meta">
@@ -54,7 +53,7 @@
       <div class="notemap" id="noteMapWrap">
         <div class="nm-head"><b>Note map</b><span id="nmLabel">D Kurd · 9 notes</span></div>
         <svg id="noteMap" viewBox="0 0 340 340" role="group" aria-labelledby="nmLabel"></svg>
-        <p class="small" style="margin:0 0 0.5rem">Tap a note to hear it on its own.</p>
+        <p class="small" style="margin:0 0 0.5rem" id="noteMapCaption">Nine notes, the centre note first.</p>
       </div>
 
       <div class="gal-spec">
@@ -63,14 +62,6 @@
         <span><b>Free worldwide shipping</b> · 2–3 weeks</span>
       </div>
 
-      <div class="swatches" role="group" aria-label="Colour">
-        <button class="sw" data-img="assets/cut/gold.webp" data-name="Gold" aria-pressed="true" aria-label="Gold finish"><img src="assets/cut/gold-thumb.webp" alt="" width="44" height="44"></button>
-        <button class="sw" data-img="assets/cut/silver-gd.webp" data-name="Silver, golden dimples" aria-pressed="false" aria-label="Silver with golden dimples"><img src="assets/cut/silver-gd-thumb.webp" alt="" width="44" height="44"></button>
-        <button class="sw" data-img="assets/cut/blue-gd-gm.webp" data-name="Blue, mandala" aria-pressed="false" aria-label="Blue with golden mandala"><img src="assets/cut/blue-gd-gm-thumb.webp" alt="" width="44" height="44"></button>
-        <button class="sw" data-img="assets/cut/purple-gd.webp" data-name="Purple, golden dimples" aria-pressed="false" aria-label="Purple with golden dimples"><img src="assets/cut/purple-gd-thumb.webp" alt="" width="44" height="44"></button>
-        <button class="sw" data-img="assets/cut/black-gd.webp" data-name="Black, golden dimples" aria-pressed="false" aria-label="Black with golden dimples"><img src="assets/cut/black-gd-thumb.webp" alt="" width="44" height="44"></button>
-        <button class="sw" data-img="assets/cut/caramel.webp" data-name="Caramel" aria-pressed="false" aria-label="Caramel finish"><img src="assets/cut/caramel-thumb.webp" alt="" width="44" height="44"></button>
-      </div>
     </div>
 
     <div class="buy">
@@ -88,6 +79,11 @@
       <div class="price" id="pdpPrice">$859 <small>9 notes, free worldwide shipping</small></div>
 
       <p class="intro" id="pdpIntro">The pan most people start on. Bright, forgiving, and loud enough to play outdoors — the same nine-note layout you will find in every tutorial on the site.</p>
+
+      <div class="finish">
+        <label class="label" for="colourSelect">Finish</label>
+        <select id="colourSelect" class="select"></select>
+      </div>
 
       <div class="field">
         <span class="label">Scale <em id="scaleName">D Kurd</em></span>
@@ -139,17 +135,6 @@
   <section class="band" id="lessons" style="border-top:0;padding-top:0">
     <div class="wrap">
       <div class="lv">
-        <div class="lv-copy">
-          <h2>Lessons</h2>
-          <p id="lvIntro">Watch this scale played by NovaPans before you choose it, then start with the two lessons every owner begins with. All of it is free.</p>
-          <ul class="lv-list">
-            <li><a href="https://www.youtube.com/watch?v=btuzkq9ziwI">The touch technique — Lesson 0.1</a></li>
-            <li><a href="https://www.youtube.com/watch?v=0Idd6CSJFtI">The handpan scale — Lesson 0.2</a></li>
-            <li><a href="https://www.youtube.com/@NovaPansHandpans">The full lesson series on YouTube</a></li>
-            <li><a href="https://www.novapans.com/pages/the-novapans-handpans-app">The NovaPans app, with 30 patterns</a></li>
-          </ul>
-        </div>
-
         <figure class="video-card">
           <button class="video-poster" id="videoPoster" type="button" aria-label="Play the D Kurd video">
             <img id="videoThumb" src="https://i.ytimg.com/vi/XnYPjwyBpQI/hqdefault.jpg" alt="">
@@ -160,6 +145,16 @@
             <a id="videoLink" href="https://www.youtube.com/watch?v=XnYPjwyBpQI" target="_blank" rel="noopener">Watch on YouTube</a>
           </figcaption>
         </figure>
+
+        <div class="lv-links">
+          <h3>Lessons</h3>
+          <ul class="lv-list">
+            <li><a href="https://www.youtube.com/watch?v=btuzkq9ziwI">The touch technique — Lesson 0.1</a></li>
+            <li><a href="https://www.youtube.com/watch?v=0Idd6CSJFtI">The handpan scale — Lesson 0.2</a></li>
+            <li><a href="https://www.youtube.com/@NovaPansHandpans">The full lesson series</a></li>
+            <li><a href="https://www.novapans.com/pages/the-novapans-handpans-app">The NovaPans app</a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -190,7 +185,6 @@
   </div>
 </footer>
 
-<script src="js/tone.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

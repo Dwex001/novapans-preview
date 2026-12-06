@@ -40,31 +40,27 @@
       <div>
         <p class="eyebrow reveal" style="--i:0">Handpans since 2016</p>
         <h1 class="reveal" style="--i:1">Hear it before you buy it.</h1>
-        <p class="lede reveal" style="--i:2">A handpan is the one instrument you can’t judge from a photo. Press play, listen to the nine notes, then choose the scale you want to own.</p>
+        <p class="lede reveal" style="--i:2">A handpan is the one instrument you can’t judge from a photo. Watch it played, hear the scale, then choose the one you want to own.</p>
 
         <div class="player reveal" style="--i:3">
-          <div class="player-row">
-            <button class="play" id="heroPlay" aria-label="Play the D Kurd scale">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>
-            </button>
-            <div class="player-label">
-              <b id="heroLabel">Play the pan</b>
-              <span id="heroSub">D Kurd · 9 notes · 440 Hz</span>
-            </div>
-          </div>
           <div class="chips" role="group" aria-label="Choose a scale to hear">
             <button class="chip" data-scale="d-kurd" aria-pressed="true">D Kurd</button>
             <button class="chip" data-scale="d-hijaz" aria-pressed="false">D Hijaz</button>
             <button class="chip" data-scale="c-sabye" aria-pressed="false">C Sabye</button>
+            <button class="chip" data-scale="b-minor" aria-pressed="false">B Minor</button>
           </div>
-          <p class="small" style="margin-top:0.9rem">Synthesised tones for this mock — the pan’s own recordings go here on the live page. <a href="product.html" style="color:var(--accent)">See the note map</a></p>
+
+          <button class="video-poster hero-poster" id="heroPoster" type="button" aria-label="Play the D Kurd video">
+            <img id="heroThumb" src="https://i.ytimg.com/vi/XnYPjwyBpQI/hqdefault.jpg" alt="">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+          </button>
+          <p class="hero-video-meta"><b id="heroVideoTitle">D Kurd, played by NovaPans</b> <a id="heroVideoLink" href="https://www.youtube.com/watch?v=XnYPjwyBpQI" target="_blank" rel="noopener">YouTube</a></p>
         </div>
       </div>
 
       <div class="reveal" style="--i:2">
         <div class="pan" id="heroPan">
-          <img src="assets/cut/g7-gold-polished.webp" alt="A polished gold Generation 7 handpan photographed from above" width="1000" height="1000">
-          <span class="burst" id="heroBurst" aria-hidden="true"></span>
+          <img src="assets/cut/g7-gold-polished.webp" alt="A polished gold Generation 7 handpan photographed from above" width="1200" height="1200">
         </div>
         <div class="pan-note"><span>Generation 7 · polished gold</span><span>57 cm</span></div>
       </div>
@@ -120,7 +116,7 @@
       </div>
 
       <div class="pan editorial" aria-hidden="true" style="opacity:.9">
-        <img src="assets/cut/g7-silver-polished.webp" alt="" width="1000" height="1000" loading="lazy">
+        <img src="assets/cut/g7-silver-polished.webp" alt="" width="1200" height="1200" loading="lazy">
       </div>
     </div>
   </section>
@@ -128,44 +124,34 @@
   <section class="band wrap" id="compare">
     <div class="section-head">
       <h2>Two generations, one decision</h2>
-      <p>Both are nitrided steel and ship free worldwide in 2–3 weeks. The difference is how many notes you get and how far the tuning is taken.</p>
+      <p>Same steel, same free shipping. The difference is the notes and the tuning.</p>
     </div>
 
     <div class="cmp">
       <article class="cmp-col">
         <h3>Generation 4<span>9 notes</span></h3>
-        <p class="cmp-price">From $859</p>
-        <dl>
-          <dt>Character</dt><dd>Bright, forgiving, the classic first pan</dd>
-          <dt>Best for</dt><dd>Learning in the first year</dd>
-          <dt>Tuning</dt><dd>432 or 440 Hz, chosen at checkout</dd>
-        </dl>
-        <a class="btn ghost small" href="product.html">See the 9-note pan</a>
+        <p class="cmp-price">$859</p>
+        <p class="cmp-fact">Bright and forgiving</p>
+        <p class="cmp-fact">The first pan most people buy</p>
+        <a class="btn ghost small" href="product.html">See it</a>
       </article>
 
       <article class="cmp-col hi">
         <h3>Generation 4<span>12 notes</span></h3>
-        <p class="cmp-price">From $949</p>
-        <dl>
-          <dt>Character</dt><dd>The same voice, with room for chords and melody</dd>
-          <dt>Best for</dt><dd>Players who know they will keep going</dd>
-          <dt>Tuning</dt><dd>Three extra notes an octave down</dd>
-        </dl>
-        <a class="btn small" href="product.html">See the 12-note pan</a>
+        <p class="cmp-price">$949</p>
+        <p class="cmp-fact">Same voice, more room</p>
+        <p class="cmp-fact">Three notes an octave down</p>
+        <a class="btn small" href="product.html">See it</a>
       </article>
 
       <article class="cmp-col">
         <h3>Generation 7<span>premium</span></h3>
-        <p class="cmp-price">From $1,419</p>
-        <dl>
-          <dt>Character</dt><dd>Deeper sustain, more overtones, meditative</dd>
-          <dt>Best for</dt><dd>Recording, performing, a lifetime instrument</dd>
-          <dt>Tuning</dt><dd>Up to 21 notes, tuned for longer sustain</dd>
-        </dl>
-        <a class="btn ghost small" href="product.html?model=g7">See the Generation 7</a>
+        <p class="cmp-price">$1,419</p>
+        <p class="cmp-fact">Deeper, longer sustain</p>
+        <p class="cmp-fact">Up to 25 notes for recording</p>
+        <a class="btn ghost small" href="product.html?model=g7">See it</a>
       </article>
     </div>
-    <p class="small" style="margin-top:1.6rem">All three: nitrided steel, 24 × 57 cm, softcase and stand included, free worldwide shipping in 2–3 weeks.</p>
   </section>
 
   <div class="proof">
@@ -259,7 +245,6 @@
   </div>
 </footer>
 
-<script src="js/tone.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
