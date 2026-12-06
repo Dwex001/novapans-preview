@@ -154,8 +154,8 @@ nav.main a:hover, nav.main a[aria-current="page"] { color: var(--ink); }
   max-width: 560px; margin-inline: auto;
 }
 .pan img {
-  width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
-  box-shadow: 0 34px 80px -34px rgba(0, 0, 0, 0.5);
+  width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.34));
 }
 .burst {
   position: absolute; inset: 6%; border-radius: 50%;
@@ -283,7 +283,7 @@ footer.site { border-top: 1px solid var(--line); padding-block: clamp(2rem, 1.4r
   padding: 0; overflow: hidden; background: var(--raised);
   transition: border-color 0.18s, transform 0.18s var(--ease);
 }
-.sw img { width: 100%; height: 100%; object-fit: cover; }
+.sw img { width: 100%; height: 100%; object-fit: contain; }
 .sw[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(217, 162, 90, 0.35); }
 .sw:hover { transform: translateY(-1px); }
 .gal-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; gap: 1rem; font-size: 0.8rem; color: var(--muted); }
