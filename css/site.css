@@ -423,8 +423,11 @@ details.acc:last-of-type { border-bottom: 1px solid var(--line); }
   transition: border-color 0.18s, background 0.18s;
 }
 .theme-btn:hover { border-color: var(--accent); }
-.theme-btn svg { width: 17px; height: 17px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
-.theme-btn .moon { display: none; }
+.theme-btn svg { width: 17px; height: 17px; display: block; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+/* both glyphs sit optically centred in the 42px circle: the crescent's mass
+   rides low-left, so it is nudged up-right until its ink centroid is at 0,0 */
+.theme-btn .sun { transform: translate(0.1px, -0.1px); }
+.theme-btn .moon { display: none; transform: translate(1.3px, -1.2px); }
 :root[data-theme="light"] .theme-btn .sun { display: none; }
 :root[data-theme="light"] .theme-btn .moon { display: block; }
 
