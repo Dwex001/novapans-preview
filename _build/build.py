@@ -9,7 +9,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 NAV = [
-    ("product.html", "Handpans"),
+    ("product.html", "Shop"),
     ("index.html#compare", "Compare"),
     ("learn.html", "Learn"),
     ("videos.html", "Videos"),
@@ -58,7 +58,7 @@ def header(current):
     return f"""
 <header class="site">
   <div class="wrap header-in">
-    <a class="brand" href="index.html"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><b>NovaPans</b><span>Handpans</span></a>
+    <a class="brand" href="index.html"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><span class="lockup"><b>NovaPans</b><span>Handpans</span></span></a>
     <nav class="main" aria-label="Main">
 {links}
     </nav>
@@ -77,7 +77,7 @@ FOOTER = """
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="index.html" style="margin-bottom:0.8rem"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><b>NovaPans</b><span>Handpans</span></a>
+        <a class="brand" href="index.html" style="margin-bottom:0.8rem"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><span class="lockup"><b>NovaPans</b><span>Handpans</span></span></a>
         <p class="small" style="max-width:32ch">Handpans made playable for 5,000 people since 2016.</p>
       </div>
       <div>
