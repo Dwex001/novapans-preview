@@ -14,6 +14,7 @@ NAV = [
     ("learn.html", "Learn"),
     ("videos.html", "Videos"),
     ("reviews.html", "Reviews"),
+    ("orders.html", "Orders"),
     ("contact.html", "Contact"),
 ]
 
@@ -76,7 +77,7 @@ FOOTER = """
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="index.html" style="margin-bottom:0.8rem"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><b>NovaPans</b></a>
+        <a class="brand" href="index.html" style="margin-bottom:0.8rem"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><b>NovaPans</b><span>Handpans</span></a>
         <p class="small" style="max-width:32ch">Handpans made playable for 5,000 people since 2016.</p>
       </div>
       <div>
@@ -100,6 +101,7 @@ FOOTER = """
         <h4>Help</h4>
         <ul>
           <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="orders.html">Orders</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="https://www.novapans.com/policies/refund-policy">Returns</a></li>
           <li><a href="https://www.novapans.com/policies/privacy-policy">Privacy</a></li>
@@ -561,6 +563,101 @@ def contact_body():
 """
 
 
+# ---------------------------------------------------------------- Orders
+STAGES = [
+    ("Order Placed", "We have your order", "Received"),
+    ("In The Workshop", "Tuned and built by hand", "2–3 weeks"),
+    ("Quality Check", "Played through the scale", "Before packing"),
+    ("Packed And Shipped", "Tracking added", "Free worldwide"),
+    ("With The Courier", "On its way to you", "Customs cleared"),
+    ("Delivered", "Time to play", "Signature on arrival"),
+]
+
+
+def stage_html():
+    rows = []
+    for i, (name, blurb, meta) in enumerate(STAGES):
+        rows.append(
+            '        <li class="stage" data-stage="%d">\n'
+            '          <span class="dot">%d</span>\n'
+            '          <div>\n'
+            '            <h3>%s</h3>\n'
+            '            <p>%s</p>\n'
+            '            <time data-meta="%s">%s</time>\n'
+            '          </div>\n'
+            '        </li>' % (i, i + 1, name, blurb, meta, meta)
+        )
+    return "\n".join(rows)
+
+
+def orders_body():
+    return """
+<main>
+
+  <section class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Orders</span></nav>
+    <p class="eyebrow">Track Your Pan</p>
+    <h1>Where Is My Order?</h1>
+    <p class="lede">Every pan is built to order, so the wait is real — two to three weeks in the workshop. Follow it stage by stage from the moment you pay to the knock at the door.</p>
+  </section>
+
+  <section class="section wrap">
+    <form class="order-lookup" id="orderForm" novalidate>
+      <div class="field">
+        <label class="label" for="orderNo">Order Number</label>
+        <input id="orderNo" name="order" type="text" placeholder="NP-1842" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="btn" type="submit">Track Order</button>
+    </form>
+    <p class="lookup-hint">Your order number is in the confirmation email. Try a sample: <button type="button" data-demo="NP-1842">NP-1842</button> · <button type="button" data-demo="NP-1790">NP-1790</button> · <button type="button" data-demo="NP-1771">NP-1771</button></p>
+    <div class="lookup-error" id="orderError" hidden></div>
+
+    <div class="order-panel" id="orderPanel" hidden>
+      <div class="order-top">
+        <div class="order-title">
+          <h2 id="ordTitle">Order NP-1842</h2>
+          <p id="ordSub">Placed 26 November 2026</p>
+        </div>
+        <span class="live"><i></i>Live Status</span>
+      </div>
+
+      <div class="flow-wrap">
+        <ol class="flow" id="flow">
+__STAGES__
+        </ol>
+      </div>
+
+      <div class="order-grid">
+        <div class="order-card">
+          <h3>The Order</h3>
+          <ul class="order-lines" id="ordLines"></ul>
+        </div>
+        <div class="order-card">
+          <h3>Status Updates</h3>
+          <ul class="scans" id="ordScans"></ul>
+          <p class="order-note" id="ordUpdated">Last update —</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top:2rem; max-width:64ch">This preview shows sample orders so the flow can be seen end to end. On the live store the same lookup reads the real order and its carrier scans.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>Something Wrong With It?</h2>
+      <p>A pan that has not moved in a week, the wrong scale, a courier that missed you — tell us and it is sorted.</p>
+    </div>
+    <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+      <a class="btn" href="contact.html">Contact Us About An Order</a>
+      <a class="btn ghost" href="faq.html">Shipping Questions</a>
+    </div>
+  </section>
+
+</main>
+""".replace("__STAGES__", stage_html())
+
+
 if __name__ == "__main__":
     page("learn.html", "Learn The Handpan — Free Lessons | NovaPans",
          "Sixteen free handpan lessons, the NovaPans app, sheet music and thirty patterns. Learn the touch technique before you buy.",
@@ -577,6 +674,9 @@ if __name__ == "__main__":
     page("faq.html", "Questions, Answered | NovaPans",
          "Shipping, note counts, tuning, finishes, the box contents and returns — the questions handpan buyers ask most.",
          "faq.html", faq_body())
+    page("orders.html", "Track Your Order — Orders | NovaPans",
+         "Follow your handpan from the workshop to your door, stage by stage.",
+         "orders.html", orders_body())
     page("contact.html", "Talk To Us | NovaPans",
          "Ask about scale, key, shipping or an order already placed. A person answers.",
          "contact.html", contact_body())

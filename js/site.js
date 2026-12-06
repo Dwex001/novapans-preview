@@ -413,4 +413,166 @@
     learnPoster.addEventListener("click", function () { playDirect(learnPoster, "btuzkq9ziwI"); });
   }
 
+/* ---------- orders: lookup + live stage flow ---------- */
+  var ORDERS = {
+    "NP-1842": {
+      placed: "2026-11-26T09:12:00Z",
+      stage: 1,
+      updated: "2026-12-05T23:40:00Z",
+      lines: [
+        ["Pan", "Premium Handpan"],
+        ["Finish", "Gold (polished)"],
+        ["Scale", "D Hijaz"],
+        ["Notes", "9 of 9"],
+        ["Tuning", "440 Hz"],
+        ["Shipping", "Free worldwide"]
+      ],
+      scans: [
+        ["In the workshop — tuning began", "2026-12-05T23:40:00Z"],
+        ["Payment confirmed", "2026-11-26T09:14:00Z"],
+        ["Order placed", "2026-11-26T09:12:00Z"]
+      ],
+      dates: [null, "2026-12-05T23:40:00Z", null, null, null, null]
+    },
+    "NP-1790": {
+      placed: "2026-11-12T04:05:00Z",
+      stage: 4,
+      updated: "2026-12-04T08:20:00Z",
+      lines: [
+        ["Pan", "Generation 4 Handpan"],
+        ["Finish", "Blue + golden dimples"],
+        ["Scale", "C Sabye"],
+        ["Notes", "12"],
+        ["Tuning", "432 Hz"],
+        ["Tracking", "DHL 9384 2100 4471 20"]
+      ],
+      scans: [
+        ["With the courier — customs cleared", "2026-12-04T08:20:00Z"],
+        ["Packed and shipped", "2026-12-01T06:10:00Z"],
+        ["Quality check passed", "2026-11-29T02:15:00Z"],
+        ["In the workshop — tuning began", "2026-11-14T01:30:00Z"],
+        ["Order placed", "2026-11-12T04:05:00Z"]
+      ],
+      dates: ["2026-11-12T04:05:00Z", "2026-11-14T01:30:00Z", "2026-11-29T02:15:00Z", "2026-12-01T06:10:00Z", "2026-12-04T08:20:00Z", null]
+    },
+    "NP-1771": {
+      placed: "2026-10-28T11:40:00Z",
+      stage: 5,
+      updated: "2026-11-19T05:55:00Z",
+      lines: [
+        ["Pan", "Premium Handpan"],
+        ["Finish", "Silver (polished)"],
+        ["Scale", "G Lake"],
+        ["Notes", "9"],
+        ["Tuning", "440 Hz"],
+        ["Delivered", "19 November 2026"]
+      ],
+      scans: [
+        ["Delivered — signed for", "2026-11-19T05:55:00Z"],
+        ["Out for delivery", "2026-11-19T00:40:00Z"],
+        ["With the courier", "2026-11-16T03:20:00Z"],
+        ["Packed and shipped", "2026-11-14T07:05:00Z"],
+        ["Quality check passed", "2026-11-12T01:10:00Z"],
+        ["Order placed", "2026-10-28T11:40:00Z"]
+      ],
+      dates: ["2026-10-28T11:40:00Z", "2026-11-02T02:00:00Z", "2026-11-12T01:10:00Z", "2026-11-14T07:05:00Z", "2026-11-16T03:20:00Z", "2026-11-19T05:55:00Z"]
+    }
+  };
+
+  function dayFmt(iso) {
+    return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Hong_Kong" });
+  }
+  function clockFmt(iso) {
+    return new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Hong_Kong" }) + " HKT";
+  }
+  function agoFmt(iso) {
+    var mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    if (mins < 1) return "just now";
+    if (mins < 60) return mins + (mins === 1 ? " minute ago" : " minutes ago");
+    var hrs = Math.round(mins / 60);
+    if (hrs < 24) return hrs + (hrs === 1 ? " hour ago" : " hours ago");
+    var days = Math.round(hrs / 24);
+    return days + (days === 1 ? " day ago" : " days ago");
+  }
+
+  var orderForm = document.getElementById("orderForm");
+  if (orderForm) {
+    var field = document.getElementById("orderNo");
+    var panel = document.getElementById("orderPanel");
+    var errBox = document.getElementById("orderError");
+    var stages = document.querySelectorAll(".stage");
+    var flow = document.getElementById("flow");
+    var current = null;
+
+    function paint(order, key) {
+      current = order;
+      document.getElementById("ordTitle").textContent = "Order " + key;
+      document.getElementById("ordSub").textContent = "Placed " + dayFmt(order.placed) + " · updated " + agoFmt(order.updated);
+
+      var p = stages.length > 1 ? order.stage / (stages.length - 1) : 1;
+      flow.style.setProperty("--p", p);
+
+      stages.forEach(function (el, i) {
+        el.classList.toggle("done", i < order.stage);
+        el.classList.toggle("current", i === order.stage);
+        var t = el.querySelector("time");
+        t.textContent = order.dates[i] ? dayFmt(order.dates[i]) : (t.dataset.meta || "");
+      });
+
+      var lines = document.getElementById("ordLines");
+      lines.innerHTML = order.lines.map(function (row) {
+        return "<li><span>" + row[0] + "</span><span>" + row[1] + "</span></li>";
+      }).join("");
+
+      var scans = document.getElementById("ordScans");
+      scans.innerHTML = order.scans.map(function (row) {
+        return '<li><span class="pip"></span><b>' + row[0] + "</b><time>" + clockFmt(row[1]) + "</time></li>";
+      }).join("");
+
+      document.getElementById("ordUpdated").textContent =
+        "Live status checked " + agoFmt(order.updated) + " · " + clockFmt(order.updated);
+
+      panel.hidden = false;
+      errBox.hidden = true;
+    }
+
+    function lookup(raw) {
+      var key = String(raw || "").toUpperCase().replace(/\s+/g, "");
+      if (!key) return;
+      var order = ORDERS[key];
+      if (order) {
+        paint(order, key);
+        try { history.replaceState(null, "", "?order=" + encodeURIComponent(key)); } catch (e) {}
+        panel && panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        panel.hidden = true;
+        errBox.hidden = false;
+        errBox.innerHTML = 'No order called <b>' + key.replace(/[<>&]/g, "") + "</b> here. Check the number in your confirmation email, or <a href=\"contact.html\" style=\"color:var(--accent)\">ask us</a> and we will find it.";
+      }
+    }
+
+    orderForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      lookup(field.value);
+    });
+
+    document.querySelectorAll("[data-demo]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        field.value = b.dataset.demo;
+        lookup(b.dataset.demo);
+      });
+    });
+
+    var qs = new URLSearchParams(location.search).get("order");
+    if (qs) { field.value = qs; lookup(qs); }
+
+    /* the "checked N minutes ago" line keeps counting */
+    setInterval(function () {
+      if (current) {
+        document.getElementById("ordUpdated").textContent =
+          "Live status checked " + agoFmt(current.updated) + " · " + clockFmt(current.updated);
+      }
+    }, 30000);
+  }
+
 })();
