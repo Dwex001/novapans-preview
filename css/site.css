@@ -1614,3 +1614,11 @@ button.more:hover { text-decoration: underline; }
 }
 .addon button:hover { border-color: var(--accent); color: var(--accent); }
 .addon button.done { border-color: var(--sage); color: var(--sage); }
+
+/* note map must never blow past its column on mid-size screens */
+.notemap { overflow: hidden; min-width: 0; }
+.notemap svg { width: 100%; max-width: 420px; height: auto; aspect-ratio: 1 / 1; margin-inline: auto; display: block; }
+.pdp .gallery { min-width: 0; }
+@media (max-width: 1100px) {
+  .notemap svg { max-width: 340px; }
+}
