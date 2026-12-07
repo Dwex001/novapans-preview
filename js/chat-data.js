@@ -21,6 +21,14 @@
 
   /* ------------------------------------------------------------ helpers */
   function nowISO() { return new Date().toISOString(); }
+
+  var activeMs = 0, lastTick = Date.now();
+  setInterval(function () {
+    var n = Date.now();
+    if (!document.hidden) activeMs += Math.min(n - lastTick, 5000);
+    lastTick = n;
+  }, 1000);
+  function takeSeconds() { var s = Math.round(activeMs / 1000); activeMs = 0; return s; }
   function uid(p) { return p + Math.random().toString(36).slice(2, 10); }
   function clone(v) { return JSON.parse(JSON.stringify(v)); }
   function emit() { listeners.forEach(function (fn) { try { fn(mode); } catch (e) {} }); }
@@ -229,6 +237,11 @@
           d.threads[m.id] = th;
         }
         if (fresh && !brandNew) th.visits = (th.visits || 1) + 1;
+        th.seconds = (th.seconds || 0) + takeSeconds();
+        if (typeof window.NP_CART === "number") {
+          th.cart = window.NP_CART;
+          th.peakCart = Math.max(th.peakCart || 0, th.cart);
+        }
         th.lastSeen = nowISO();
         if (pagePath) {
           var last = th.pages[th.pages.length - 1];
@@ -240,7 +253,11 @@
       }
       return api("/api/chat/hello", {
         method: "POST",
-        body: JSON.stringify({ visitor: m.id, page: pagePath, name: m.name, email: m.email, visit: fresh })
+        body: JSON.stringify({
+          visitor: m.id, page: pagePath, name: m.name, email: m.email, visit: fresh,
+          seconds: takeSeconds(),
+          cart: typeof window.NP_CART === "number" ? window.NP_CART : undefined
+        })
       }).then(function (j) {
         if (j.visitor && j.visitor.id && j.visitor.id !== m.id) {
           m.id = j.visitor.id; saveMe(m);

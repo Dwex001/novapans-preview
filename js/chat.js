@@ -1,7 +1,7 @@
 /* ============================================================
    NovaPans — the chat bubble that sits on every page.
    Drop in with one script tag; it builds its own markup and talks
-   to the store in js/chat-data.js (window.NPCHAT).
+   to the store in js-chat-data.js (window.NPCHAT).
    ============================================================ */
 (function () {
   "use strict";
@@ -10,10 +10,37 @@
   if (!S) return;
   if (document.body && document.body.classList.contains("np-portal")) return;
 
+  var NP_BASE = window.NP_BASE || "assets/";
   var TEASER_KEY = "npchat.v1.teaser";
+  /* Google reCAPTCHA v2 site key. This is Google's public TEST key, which always
+     passes — swap it for the NovaPans key from the reCAPTCHA admin console before
+     the chat goes live. A missing or wrong key simply leaves the box unticked. */
   var NP_RECAPTCHA = "6LcqpEEuAAAAAPUa0tPIBXLoqtsNLIjt0umeDQCL";
   var pagePath = location.pathname.replace(/^.*\//, "") + location.search;
-  var state = { open: false, thread: null, lastAt: "", busy: false, seenAt: "" };
+  var state = { open: false, thread: null, lastAt: "", busy: false, seenAt: "", bot: [], autoDone: false };
+  var AUTO_KEY = "npchat.v1.auto";
+
+  /* instant answers: the first reply a visitor gets, seconds rather than hours.
+     Deliberately short, and always followed by a real person on the team. */
+  var BOT = [
+    { k: ["ship", "delivery", "deliver", "arrive", "courier", "postage"], a: "Shipping is free worldwide. Most pans leave the workshop in 3 to 5 days and land 7 to 14 days after that; customs duty is the buyer's in some countries." },
+    { k: ["price", "cost", "how much", "expensive", "budget"], a: "Starter runs $859 to $1,049, Premium Mini from $1,279, Premium Standard from $1,419. Tell me a finish and a note count and I will give you the exact figure." },
+    { k: ["scale", "tuning", "key", "432", "440", "hz"], a: "Every pan is tuned by hand, and 432 or 440 Hz is your choice at checkout. Tell me what you like to play and I will name two or three scales that suit it." },
+    { k: ["beginner", "start", "first", "new to"], a: "Most people start on a 9-note Starter in D minor, the scale nearly every lesson uses. If you have played percussion before, a 12-note gives you more room." },
+    { k: ["case", "hardcase", "softcase", "bag", "travel", "fly"], a: "A softcase covers everyday travel. A hardcase is worth it only if the pan flies as hold luggage." },
+    { k: ["tune it", "out of tune", "drift", "retune", "detune"], a: "A handpan drifts slowly with play. Every pan is tuned before it ships; a retune is a workshop job, not something to do at home." },
+    { k: ["made", "make", "material", "steel", "handmade", "how long"], a: "Each pan is hammered and tuned by hand from sheet steel, so one takes weeks rather than days." },
+    { k: ["return", "refund", "warranty", "guarantee"], a: "Returns follow the window and condition rules on the returns page, and every pan carries our tuning guarantee. I can send the exact terms." },
+    { k: ["pay", "payment", "instal", "finance", "afterpay"], a: "Cards and the usual wallets work at checkout. Instalments are not on the site yet." },
+    { k: ["hear", "listen", "sound", "video", "sample"], a: "There are demo videos on every product page and a Virtual Handpan you can play in the browser. Ask for a particular scale and I will point you at the nearest one." }
+  ];
+  function botAnswer(text) {
+    var t = " " + String(text || "").toLowerCase() + " ";
+    for (var i = 0; i < BOT.length; i++) {
+      for (var j = 0; j < BOT[i].k.length; j++) { if (t.indexOf(BOT[i].k[j]) > -1) return BOT[i].a; }
+    }
+    return null;
+  }
 
   /* ------------------------------------------------------------ markup */
   function svgBubble() {
@@ -45,7 +72,7 @@
   panel.setAttribute("aria-label", "Chat with NovaPans");
   panel.innerHTML =
     '<header class="npch-head">' +
-      '<img src="assets/logo.png" alt="" width="34" height="34">' +
+      '<img src="' + NP_BASE + 'logo.png" alt="" width="34" height="34">' +
       '<div class="npch-head-txt"><b>NovaPans</b><span>Usually replies within a few hours</span></div>' +
       '<button class="npch-icon-btn" type="button" data-close aria-label="Close chat">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
@@ -67,7 +94,7 @@
       '<button class="npch-send" type="submit" aria-label="Send message" disabled>' + svgSend() + "</button>" +
     "</form>" +
     '<p class="npch-fine"><span>Preview build — messages stay in this browser.</span>' +
-      '<a href="portal.html">Team Inbox</a></p>';
+      '<a href="#">Team Inbox</a></p>';
 
   if (!document.querySelector('script[src*="recaptcha/api.js"]')) {
     var rc = document.createElement("script");
@@ -107,10 +134,10 @@
     var nearBottom = body.scrollHeight - body.scrollTop - body.clientHeight < 60;
     body.innerHTML = "";
 
-    if (!th.messages.length && verified()) {
+    if (!th.messages.length) {
       var hello = el("div", "npch-hello");
       hello.innerHTML = "<b>Hi — ask us anything.</b>" +
-        "<p>Scales, sizes, shipping, how a handpan is made. A person on the team reads every message, usually within a few hours — and if you would rather be answered by email, leave your details and say so.</p>";
+        "<p>Scales, sizes, shipping, how a handpan is made. Common questions get an instant answer here, and a person on the team reads every message, usually within a few hours.</p>";
       var quick = el("div", "npch-quick");
       [
         "Which handpan suits a total beginner?",
@@ -139,6 +166,14 @@
       t.dateTime = m.at;
       row.appendChild(t);
       body.appendChild(row);
+    });
+
+    (state.bot || []).forEach(function (b) {
+      var row2 = el("div", "npch-msg them npch-botmsg");
+      row2.appendChild(document.createTextNode(b.body));
+      var tag = el("span", "npch-bottag", "Instant answer");
+      row2.appendChild(tag);
+      body.appendChild(row2);
     });
 
     if (scroll || nearBottom) body.scrollTop = body.scrollHeight;
@@ -201,7 +236,8 @@
     var m = S.me();
     var needs = !verified();
     gate.hidden = !needs;
-    body.style.display = needs ? "none" : "";
+    body.style.display = "";
+    form.hidden = !!needs;
     if (needs) {
       if (!gName.value) gName.value = m.name || "";
       if (!gMail.value) gMail.value = m.email || "";
@@ -246,6 +282,7 @@
     }
     state.busy = true;
     sendBtn.disabled = true;
+    var said = text;
     S.ready().then(function () { return S.send(text); }).then(function (th) {
       input.value = "";
       input.style.height = "auto";
@@ -255,6 +292,13 @@
       sendBtn.disabled = !input.value.trim();
       paintGate();
       render(true);
+      var reply = botAnswer(said);
+      if (reply) {
+        setTimeout(function () {
+          state.bot.push({ body: reply, at: new Date().toISOString() });
+          render(true);
+        }, 900);
+      }
       markSeen();
       paintUnread();
     }).catch(function () {
@@ -335,6 +379,20 @@
       S.ping(pagePath);
       refresh(true);
     }, 5000);
+
+    /* a visitor who stays a while gets the chat opened for them, once per visit */
+    var dwell = 0;
+    var beat = setInterval(function () {
+      if (state.autoDone || state.open) return;
+      if (document.hidden) return;
+      if (state.thread && state.thread.messages.length) { state.autoDone = true; return; }
+      dwell += 2;
+      if (dwell < 22) return;
+      state.autoDone = true;
+      try { if (sessionStorage.getItem(AUTO_KEY)) return; sessionStorage.setItem(AUTO_KEY, "1"); } catch (e) {}
+      open();
+    }, 2000);
+    window.addEventListener("pagehide", function () { clearInterval(beat); });
 
     /* the little hello, once, on the first visit and only if nothing is waiting */
     setTimeout(function () {

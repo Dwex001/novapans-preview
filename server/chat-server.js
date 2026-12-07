@@ -153,6 +153,15 @@ async function api(req, res, url) {
     else if (body.visit) th.visits = (th.visits || 1) + 1;
     if (body.name) th.name = clean(body.name, 60);
     if (body.email) th.email = clean(body.email, 80);
+    /* how long they have actually spent on the site, and what is in their bag */
+    if (body.seconds) {
+      th.seconds = Math.min((th.seconds || 0) + Math.max(0, Math.min(600, Number(body.seconds) || 0)), 60 * 60 * 60);
+    }
+    if (typeof body.cart !== "undefined" && body.cart !== null && !isNaN(Number(body.cart))) {
+      th.cart = Math.max(0, Math.min(99, Number(body.cart)));
+      th.cartAt = now();
+      th.peakCart = Math.max(th.peakCart || 0, th.cart);
+    }
     th.lastSeen = now();
     if (body.page) {
       const last = th.pages[th.pages.length - 1];

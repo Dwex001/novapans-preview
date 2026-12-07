@@ -77,6 +77,18 @@
   });
 
   /* ------------------------------------------------------------ the list */
+  function minsOn(t) { return Math.round((t.seconds || 0) / 60); }
+  function itemsInBag(t) { return t.cart || 0; }
+  function ordersOf(t) { return t.orders || 0; }
+  function rankScore(t) { return ordersOf(t) * 10000 + itemsInBag(t) * 100 + minsOn(t); }
+  function statsLine(t) {
+    var m = minsOn(t);
+    var bits = [m < 1 ? "under a minute on site" : m + (m === 1 ? " minute" : " minutes") + " on site"];
+    if (itemsInBag(t)) bits.push(itemsInBag(t) + (itemsInBag(t) === 1 ? " item" : " items") + " in the bag");
+    bits.push(ordersOf(t) ? ordersOf(t) + (ordersOf(t) === 1 ? " order" : " orders") : "no orders yet");
+    return bits.join(" · ");
+  }
+
   function matches(t) {
     if (state.filter === "unread" && !(t.unread > 0)) return false;
     if (state.filter === "returning" && !(t.visits > 1)) return false;
@@ -93,7 +105,7 @@
     row.setAttribute("role", "listitem");
     row.dataset.id = t.id;
 
-    var av = el("span", "npp-av", S.initials(t.name, t.id));
+    var av = el("span", "npp-av", state.filter === "ranked" ? "#" + (state.threads.slice().sort(function (a, b) { return rankScore(b) - rankScore(a); }).indexOf(t) + 1) : S.initials(t.name, t.id));
     var c = S.avatar(t.id);
     av.style.setProperty("--av-a", c.a);
     av.style.setProperty("--av-b", c.b);
@@ -116,6 +128,7 @@
       snip.appendChild(document.createTextNode((t.online ? "Reading " : "Last looked at ") + lastPage + " — no messages yet"));
     }
     mid.appendChild(snip);
+    mid.appendChild(el("span", "npp-stats", statsLine(t)));
 
     var side = el("span", "npp-side");
     side.appendChild(el("span", "npp-time", S.fmtList(t.lastSeen)));
@@ -132,6 +145,9 @@
   function renderList() {
     listEl.innerHTML = "";
     var shown = state.threads.filter(matches);
+    if (state.filter === "ranked") {
+      shown = shown.slice().sort(function (a, b) { return rankScore(b) - rankScore(a); });
+    }
     var counts = {
       all: state.threads.length,
       unread: state.threads.filter(function (t) { return t.unread > 0; }).length,
@@ -142,6 +158,8 @@
     document.getElementById("cUnread").textContent = counts.unread;
     document.getElementById("cReturning").textContent = counts.returning;
     document.getElementById("cLive").textContent = counts.live;
+    var rankEl = document.getElementById("cRank");
+    if (rankEl) rankEl.textContent = counts.all;
 
     if (!shown.length) {
       listEl.appendChild(el("div", "npp-list-empty", state.query
@@ -174,6 +192,9 @@
     var meta = [];
     meta.push(t.name ? "Visitor " + String(t.id).replace(/[^a-z0-9]/gi, "").slice(-4).toUpperCase() : "Not signed in");
     meta.push(t.visits + (t.visits === 1 ? " visit" : " visits"));
+    meta.push(minsOn(t) < 1 ? "under a minute on site" : minsOn(t) + " min on site");
+    if (itemsInBag(t)) meta.push(itemsInBag(t) + " in the bag right now");
+    meta.push(ordersOf(t) ? ordersOf(t) + " orders placed" : "no orders yet");
     meta.push("First seen " + shortDate(t.firstSeen));
     if (t.online) {
       var lastPage = t.pages && t.pages.length ? t.pages[t.pages.length - 1].path.split("?")[0] : "the site";
