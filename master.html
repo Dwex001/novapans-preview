@@ -148,6 +148,7 @@
       <button class="mp-tab" type="button" role="tab" data-tab="skus" aria-selected="true">Price List</button>
       <button class="mp-tab" type="button" role="tab" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-tab="surveys" aria-selected="false">Surveys<span class="mp-badge" data-badge="surveys" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-tab="reviews" aria-selected="false">Reviews<span class="mp-badge" data-badge="reviews" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-tab="requests" aria-selected="false">Requests<span class="mp-badge" data-badge="requests" hidden></span></button>
     </nav>
@@ -287,6 +288,17 @@
       </table>
     </section>
 
+    <section id="panel-surveys" role="tabpanel" hidden>
+      <h1>Post-Purchase Surveys</h1>
+      <p class="mp-lede">What buyers said on the thank-you page, in their own words: how they found you, what they liked, and what they would change.</p>
+      <div class="mp-tools">
+        <input id="surQ" type="search" placeholder="Search a name, an order or a word" aria-label="Search surveys">
+        <button class="mp-btn ghost" type="button" id="surCsv">Download CSV</button>
+      </div>
+      <p class="mp-count" id="surCount"></p>
+      <div class="mp-list" id="surRows"></div>
+    </section>
+
     <section id="panel-reviews" role="tabpanel" hidden>
       <h1>Reviews To Consider</h1>
       <p class="mp-lede">Everything Judge.me marked hidden, plus every review under five stars, gathered in one place. The site itself shows three stars and up from the published set; anything here is your call.</p>
@@ -316,6 +328,7 @@
 <script src="js/broken-links.js"></script>
 <script src="js/orders-data.js"></script>
 <script src="js/reviews-queue.js"></script>
+<script src="js/surveys-data.js"></script>
 <script>window.NPP_EMBED = true;</script>
 <script src="js/portal.js"></script>
 <script>
@@ -371,7 +384,7 @@ document.getElementById("mpOut").addEventListener("click", function () {
 /* ---------------------------------------------------------------- tabs */
 function show(name){
   document.querySelectorAll(".mp-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
-  ["skus","chat","links","reviews","requests","orders"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
+  ["skus","chat","links","surveys","reviews","requests","orders"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
   markSeen(name);
 }
 
@@ -422,7 +435,7 @@ function markSeen(tab){
 }
 function route(){
   var h = (location.hash || "").replace("#","");
-  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "orders": "orders", "order": "orders" };
+  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "surveys": "surveys", "survey": "surveys", "orders": "orders", "order": "orders" };
   show(alias[h] || "skus");
 }
 document.querySelectorAll(".mp-tab").forEach(function (b) {
@@ -699,6 +712,54 @@ document.getElementById("skuSync").addEventListener("click", function () {
   document.getElementById("linkNote").textContent = "Crawled " + B.checked + ". The preview site came back clean: no broken internal links there.";
   var ex = (B.external || []).map(function (e) { return e.label + " (" + e.href + ") answers " + e.status + " to a crawler but opens in a browser"; });
   document.getElementById("linkExt").textContent = ex.length ? "Not counted as broken: " + ex.join("; ") + "." : "";
+})();
+
+/* ---------------------------------------------------------------- surveys */
+(function initSurveys(){
+  var DATA = (window.NP_SURVEYS && window.NP_SURVEYS.rows) ? window.NP_SURVEYS.rows : [];
+  function esc(t){ return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function chipFor(ch){
+    var v = (ch || "").toLowerCase();
+    if (!v) return "—";
+    return v;
+  }
+  function render(){
+    var q = (document.getElementById("surQ").value || "").trim().toLowerCase();
+    var rows = DATA.filter(function (r) {
+      if (!q) return true;
+      return (r.name + " " + r.order + " " + r.heard + " " + r.liked + " " + r.improve + " " + r.items).toLowerCase().indexOf(q) > -1;
+    });
+    var list = document.getElementById("surRows");
+    list.innerHTML = rows.length ? "" : "<div class='mp-list-empty'>Nothing matches.</div>";
+    rows.forEach(function (r) {
+      var card = document.createElement("article");
+      card.className = "mp-rev";
+      card.innerHTML =
+        "<header><b>" + esc(r.name || "A buyer") + "</b>" +
+        "<span class='mp-rev-state pub'>" + esc(r.order || "no order") + "</span>" +
+        "<span class='mp-rev-stars'>" + esc(r.total ? "$" + r.total : "") + "</span>" +
+        "<time>" + esc(r.date) + "</time></header>" +
+        "<p><b>Heard about us:</b> " + esc(r.heard || "—") + "</p>" +
+        (r.liked ? "<p><b>Liked:</b> " + esc(r.liked) + "</p>" : "") +
+        (r.improve ? "<p><b>Would change:</b> " + esc(r.improve) + "</p>" : "") +
+        "<footer><span>" + esc(r.items || "") + "</span><span>" + esc(r.country || "") + (r.sentiment ? " · " + esc(r.sentiment) : "") + "</span></footer>";
+      list.appendChild(card);
+    });
+    document.getElementById("surCount").textContent = DATA.length + " responses";
+    var badge = document.querySelector('[data-badge="surveys"]');
+    if (badge) { badge.textContent = String(DATA.length); badge.hidden = !DATA.length; }
+  }
+  document.getElementById("surQ").addEventListener("input", render);
+  document.getElementById("surCsv").addEventListener("click", function () {
+    var lines = ["Date,Name,Order,Total,Country,Heard,Liked,Would change"];
+    DATA.forEach(function (r) {
+      lines.push([r.date, '"' + (r.name || "") + '"', r.order, r.total, '"' + (r.country || "") + '"',
+        '"' + (r.heard || "").replace(/"/g, '""') + '"', '"' + (r.liked || "").replace(/"/g, '""') + '"',
+        '"' + (r.improve || "").replace(/"/g, '""') + '"'].join(","));
+    });
+    download(lines.join("\n"), "novapans-surveys.csv", "text/csv");
+  });
+  if (document.getElementById("surRows")) render();
 })();
 
 /* ---------------------------------------------------------------- reviews */
