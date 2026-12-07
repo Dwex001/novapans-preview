@@ -587,6 +587,15 @@ details.acc:last-of-type { border-bottom: 1px solid var(--line); }
 .card-soft .tag { align-self: flex-start; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--sage); background: var(--wash-sage); border-radius: 100px; padding: 0.2rem 0.6rem; }
 .card-soft a.more { margin-top: auto; color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
 
+/* the finder opens with the film and how to choose */
+.finder-intro{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:clamp(1rem,0.6rem+2vw,2rem);align-items:center;margin-bottom:1.6rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.finder-film{margin:0;display:grid;gap:0.5rem;min-width:0}
+.finder-film .video-poster{border-radius:14px;overflow:hidden;display:block;width:100%;padding:0;border:none;background:none;position:relative;cursor:pointer}
+.finder-film figcaption{font-size:0.8rem;letter-spacing:0.06em;color:var(--muted)}
+.finder-copy h3{font-size:1.25rem;margin:0 0 0.5rem}
+.finder-copy p{font-size:0.95rem;line-height:1.6;color:var(--muted);margin:0 0 0.7rem;max-width:52ch}
+@media (max-width:760px){.finder-intro{grid-template-columns:1fr}.finder-film img{width:100%}}
+
 /* a short wall of players, as a list rather than a wall of cards */
 .player-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 2.4rem}
 .player-list li{display:flex;align-items:baseline;gap:0.6rem;padding:0.55rem 0;border-bottom:1px solid var(--line)}

@@ -607,8 +607,8 @@
         var card = document.createElement("article");
         card.className = "acc-card";
         if (/sheet music/i.test(a.title)) card.id = "sheet-music";
+        // no listing photos on the accessory cards (D W, 2026-12-07)
         card.innerHTML =
-          '<img src="' + a.img + '" alt="' + a.title + '" loading="lazy">' +
           '<div class="acc-body"><h3>' + a.title + "</h3>" +
           '<p class="acc-price">' + a.price + "</p>" +
           '<button class="btn ghost small" type="button">Add To Cart</button></div>';
