@@ -136,19 +136,31 @@
     var under = notes.slice(13);
     svg.setAttribute("viewBox", under.length ? "0 0 340 470" : "0 0 340 340");
 
+    /* the true handpan pattern: the ding sits in the middle, the first tone
+       hangs straight below it at six o'clock, and the rest climb the shell in
+       an adjacent left, right, left, right run — lowest pitch nearest the
+       bottom, highest at the top. list[0] is the ding. */
     function ring(cx, cy, R, r, list, startIndex, withDing) {
       var g = el("g", {});
-      var count = list.length;
-      for (var i = 0; i < count; i++) {
-        var x = cx, y = cy;
-        if (i > 0) {
-          var a = (-90 + ((i - 1) * 360) / (count - 1)) * (Math.PI / 180);
-          x = cx + R * Math.cos(a);
-          y = cy + R * Math.sin(a);
-        }
+      var tones = withDing ? list.slice(1) : list.slice();
+      var pts = [{ x: cx, y: cy }];
+      if (withDing && tones.length) pts.push({ x: cx, y: cy + R });   /* six o'clock */
+      var rest = withDing ? tones.slice(1) : tones;
+      var leftTotal = Math.ceil(rest.length / 2);
+      var rightTotal = rest.length - leftTotal;
+      var li = 0, ri = 0;
+      for (var k = 0; k < rest.length; k++) {
+        var a;
+        if (k % 2 === 0) { li++; a = 90 + (180 * li) / (leftTotal + 1); }
+        else { ri++; a = 90 - (180 * ri) / (rightTotal + 1); }
+        var rad = (a * Math.PI) / 180;
+        pts.push({ x: cx + R * Math.cos(rad), y: cy + R * Math.sin(rad) });
+      }
+      for (var i = 0; i < list.length; i++) {
+        var p = pts[i] || { x: cx, y: cy };
         var node = el("g", { class: "nm-node" });
-        node.appendChild(el("circle", { cx: x, cy: y, r: r }));
-        var t = el("text", { x: x, y: y + 3.4, "text-anchor": "middle" });
+        node.appendChild(el("circle", { cx: p.x, cy: p.y, r: r }));
+        var t = el("text", { x: p.x, y: p.y + 3.4, "text-anchor": "middle" });
         t.textContent = list[i];
         node.appendChild(t);
         node.dataset.note = list[i];

@@ -72,8 +72,9 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { overflow-x: hidden; }
 body {
-  margin: 0;
+  margin: 0; max-width: 100%; overflow-x: clip;
   background: var(--ground);
   color: var(--ink);
   font: var(--step-0)/1.62 var(--body);
@@ -394,7 +395,7 @@ details.acc:last-of-type { border-bottom: 1px solid var(--line); }
   .gallery { position: static; }
   .proof { grid-template-columns: 1fr 1fr; }
   .cmp { grid-template-columns: 1fr; gap: 0; }
-  .cmp--two { grid-template-rows: none; row-gap: 0; }
+  .cmp--two { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; row-gap: 0; column-gap: 1rem; max-width: 36rem; }
   .cmp--two .cmp-col { display: flex; grid-row: auto; }
   .cmp-col { padding-block: 1.3rem; border-top: 1px solid var(--line); }
   .cmp-col:last-child { border-bottom: 1px solid var(--line); }
@@ -402,6 +403,16 @@ details.acc:last-of-type { border-bottom: 1px solid var(--line); }
   .hero .pan { max-width: 460px; }
 }
 @media (max-width: 640px) {
+  .cmp--two { column-gap: 0.7rem; }
+  .cmp--two .cmp-col { padding-block: 0.95rem; }
+  .cmp--two .cmp-pan { width: min(100%, 7.4rem); }
+  .cmp--two .cmp-col h3 { font-size: 1rem; }
+  .cmp--two .cmp-col h3 span { font-size: 0.6rem; letter-spacing: 0.1em; margin-top: 0.25rem; }
+  .cmp--two .cmp-price { font-size: 0.98rem; margin: 0.5rem 0 0.7rem; }
+  .cmp--two .cmp-col dt { font-size: 0.6rem; letter-spacing: 0.1em; }
+  .cmp--two .cmp-col dd { font-size: 0.8rem; line-height: 1.45; }
+  .cmp--two .cmp-col dl { gap: 0.55rem; margin-bottom: 0.9rem; }
+  .cmp--two .cmp-col .btn { font-size: 0.78rem; padding: 0.55rem 0.7rem; }
   .header-cta .cart { padding: 0.3rem 0.2rem; }
   .proof b { font-size: 1.4rem; }
   /* one line, smaller, so the CTA keeps one line */
@@ -1835,3 +1846,59 @@ button.more:hover { text-decoration: underline; }
 /* the real collection page flows as cards, so any number of products works */
 .np-collection { grid-template-rows: none; row-gap: clamp(1.6rem, 1rem + 3vw, 3rem); }
 .np-collection .shop-cat { display: block; grid-row: auto; }
+
+/* ---------- header icons: outlined rings, even spacing, one height ---------- */
+/* the three round controls share one size and one ring, so the row reads as a
+   set rather than three different buttons */
+.header-cta .account,
+.theme-btn,
+.menu-btn {
+  border-color: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.header-cta .account:hover,
+.theme-btn:hover,
+.menu-btn:hover { border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+
+/* the crescent's ink sits left of its box; nudge it back to the optical centre */
+:root[data-theme="light"] .theme-btn .moon { transform: translate(0.7px, 0.2px); }
+
+/* the welcome buttons: half the height, same width */
+.welcome .btn,
+.welcome-cta .btn {
+  padding-top: 0.52rem; padding-bottom: 0.52rem; min-height: 0;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 720px) {
+  .header-in { gap: 0.7rem; }
+  .brand { gap: 0.55rem; }
+  .brand .mark { width: 36px; height: 36px; }
+  .brand .lockup b, .brand .lockup > span { font-size: 0.92rem; }
+
+  .header-cta { gap: 0.62rem; }
+  .header-cta .cart { padding: 0.2rem 0.1rem; margin-left: 0.15rem; }
+  .header-cta .cart svg { width: 18px; height: 18px; }
+  .header-cta .account { width: 34px; height: 34px; }
+  .theme-btn { width: 34px; height: 34px; }
+  .theme-btn svg { width: 15.5px; height: 15.5px; }
+  .menu-btn { height: 34px; padding: 0 0.78rem; font-size: 0.64rem; letter-spacing: 0.14em; }
+}
+
+@media (max-width: 720px) {
+  /* the row has to fit 390 without clipping the Menu pill */
+  .header-in { gap: 0.45rem; padding-inline: 0.7rem; flex-wrap: nowrap; }
+  .brand { gap: 0.45rem; min-width: 0; }
+  .brand .mark { width: 34px; height: 34px; }
+  .brand .lockup b { font-size: 0.82rem; white-space: nowrap; }
+  .brand .lockup > span { font-size: 0.6rem; }
+  .header-cta { gap: 0.5rem; flex: none; }
+  .header-cta .account { width: 32px; height: 32px; }
+  .account-av svg { width: 16px; height: 16px; }
+  .theme-btn { width: 32px; height: 32px; }
+  .theme-btn svg { width: 15px; height: 15px; }
+  .menu-btn { height: 32px; padding: 0 0.6rem; font-size: 0.6rem; letter-spacing: 0.13em; }
+}
+
+/* the two welcome buttons, half the height */
+.welcome-cta .btn,
+.welcome .btn { min-height: 36px; padding: 0.38rem 1.2rem; font-size: 0.9rem; }

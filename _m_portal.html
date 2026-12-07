@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Inbox · NovaPans Handpans</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/chat.css">
+<script>(function(){try{var t=localStorage.getItem("np-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+</head>
+<body class="np-portal">
+
+<!-- ---------------------------------------------------------- the gate -->
+<div class="npp-gate" id="gate">
+  <div class="npp-gate-card">
+    <a class="brand" href="index.html"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><span class="lockup"><b>NovaPans</b><span>Handpans</span></span></a>
+    <h1>The Team Inbox</h1>
+    <p>Every visitor who opens the site gets a thread here, with the pages they read and every message they send. Reply once and it lands on their page — the same conversation whenever they come back.</p>
+    <form id="gateForm" novalidate>
+      <input id="pin" type="password" placeholder="Master passcode" autocomplete="current-password" aria-label="Master passcode">
+      <p class="err" id="gateErr" role="alert"></p>
+      <button class="btn" type="submit">Enter The Inbox</button>
+    </form>
+    <p class="small" style="margin-top:1.1rem">Preview passcode: <b>handpan</b>. Sample conversations are included; anything you send stays in this browser.</p>
+  </div>
+</div>
+
+<!-- ---------------------------------------------------------- the inbox -->
+<div class="npp" id="app" hidden>
+  <aside class="npp-rail">
+    <div class="npp-rail-top">
+      <a class="npp-brand" href="index.html"><img src="assets/logo.png" alt="" width="30" height="30"><b>NovaPans</b><span>Master</span></a>
+      <div class="npp-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l4.2 4.2"/></svg>
+        <input id="search" type="search" placeholder="Search a name or a message" aria-label="Search conversations">
+      </div>
+      <div class="npp-filters" role="group" aria-label="Filter conversations">
+        <button class="npp-filter" type="button" data-filter="all" aria-pressed="true">All <em id="cAll">0</em></button>
+        <button class="npp-filter" type="button" data-filter="unread" aria-pressed="false">Unread <em id="cUnread">0</em></button>
+        <button class="npp-filter" type="button" data-filter="returning" aria-pressed="false">Returning <em id="cReturning">0</em></button>
+        <button class="npp-filter" type="button" data-filter="live" aria-pressed="false">On Site <em id="cLive">0</em></button>
+      </div>
+    </div>
+    <div class="npp-list" id="list" role="list"></div>
+  </aside>
+
+  <main class="npp-main" id="main">
+    <header class="npp-head" id="head">
+      <button class="npp-back" type="button" id="backBtn" aria-label="Back to all conversations">←</button>
+      <div class="npp-av" id="headAv" aria-hidden="true">?</div>
+      <div class="npp-head-txt">
+        <h1 id="headName">Nobody selected</h1>
+        <p id="headMeta"><span>Pick a conversation on the left</span></p>
+      </div>
+      <div class="npp-tags" id="headTags"></div>
+    </header>
+<p style="max-width:60rem;margin:0 auto 1rem;padding:0 1.2rem"><a href="master.html#skus" style="color:var(--accent)">Master Portal — Price List · Visitor Chat · Broken Links →</a></p>
+    <div class="npp-thread" id="thread">
+      <div class="npp-empty">
+        <b>Every visitor has a thread.</b>
+        <p>Choose one on the left. New messages arrive here while the inbox is open.</p>
+      </div>
+    </div>
+    <div class="npp-compose" id="compose" hidden>
+      <div class="npp-quick" id="quick"></div>
+      <div class="npp-box">
+        <textarea id="reply" rows="1" placeholder="Write back to this visitor…" aria-label="Reply"></textarea>
+        <button class="npp-send" type="button" id="sendBtn" disabled>Send <span aria-hidden="true">↵</span></button>
+      </div>
+      <p class="npp-hint"><span>Enter sends · Shift + Enter starts a new line</span><span id="sendNote"></span></p>
+    </div>
+  </main>
+</div>
+
+<div class="npp-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/chat-data.js"></script>
+<script src="js/portal.js"></script>
+
+<script>
+window.addEventListener('load', function(){
+  var w=document.documentElement.clientWidth, bad=[];
+  document.querySelectorAll('body *').forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if (r.width>0 && (r.right>w+1 || r.left<-1)) bad.push((el.tagName.toLowerCase())+'.'+(el.className||'').toString().split(' ')[0]+'@'+Math.round(r.left)+','+Math.round(r.right));
+  });
+  document.title='MEAS '+document.documentElement.scrollWidth+'/'+w+' :: '+bad.slice(0,6).join(' | ');
+});
+</script>
+</body>
+</html>
