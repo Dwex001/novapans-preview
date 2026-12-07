@@ -1211,7 +1211,6 @@ def orders_body():
         <a class="btn" href="login.html?next=orders.html">Log In</a>
         <a class="btn ghost" href="#orderForm">Track By Order Number</a>
       </div>
-      <p class="small" style="margin-top:0.9rem">Preview build: the sign-in is a mock, and the three orders below are samples.</p>
     </div>
 
     <div class="acct-orders" id="acctOrders" hidden>
