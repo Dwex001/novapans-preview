@@ -47,6 +47,12 @@
   .mp-tabs{display:flex;gap:.3rem;flex-wrap:wrap}
   .mp-tab{font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:.42rem .9rem}
   .mp-tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+  .mp-tab{display:inline-flex;align-items:center;gap:.42rem}
+  .mp-badge{min-width:1.15rem;height:1.15rem;padding:0 .3rem;border-radius:100px;background:#b3261e;color:#fff;font-size:.68rem;font-weight:700;line-height:1.15rem;text-align:center;letter-spacing:0}
+  .mp-tab[aria-selected="true"] .mp-badge{background:#fff;color:var(--accent)}
+  tr.mp-filters th{padding:.32rem .4rem;background:var(--ground)}
+  tr.mp-filters input,tr.mp-filters select{width:100%;font:inherit;font-size:.78rem;padding:.32rem .45rem;border:1px solid var(--line);border-radius:8px;background:var(--raised);color:var(--ink)}
+  tr.mp-filters input:focus,tr.mp-filters select:focus{outline:none;border-color:var(--accent)}
   .mp-wrap{max-width:1240px;margin:0 auto;padding:1.5rem clamp(1rem,2vw,2.2rem) 3.5rem}
   .mp-wrap h1{font-size:clamp(1.5rem,1.1rem+1.6vw,2.2rem);letter-spacing:-.03em;margin:.2rem 0 .5rem}
   .mp-lede{color:var(--muted);max-width:70ch;margin:0 0 1rem;font-size:.95rem}
@@ -107,9 +113,9 @@
     <div class="mp-brandline"><img src="assets/logo.png" alt="" width="30" height="30"><b class="lockup"><i>NovaPans</i><em>Handpans</em></b><span>Master Portal</span></div>
     <nav class="mp-tabs" role="tablist" aria-label="Master portal sections">
       <button class="mp-tab" type="button" role="tab" data-tab="skus" aria-selected="true">Price List</button>
-      <button class="mp-tab" type="button" role="tab" data-tab="chat" aria-selected="false">Visitor Chat</button>
-      <button class="mp-tab" type="button" role="tab" data-tab="links" aria-selected="false">Broken Links</button>
-      <button class="mp-tab" type="button" role="tab" data-tab="requests" aria-selected="false">Requests</button>
+      <button class="mp-tab" type="button" role="tab" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-tab="requests" aria-selected="false">Requests<span class="mp-badge" data-badge="requests" hidden></span></button>
     </nav>
     <button class="mp-btn ghost" type="button" id="mpOut" style="font-size:.8rem;padding:.4rem .8rem">Sign Out</button>
   </header>
@@ -121,12 +127,28 @@
       <p class="mp-lede">Read from the live store's own product feed, so the prices here are the prices on novapans.com. SKU codes are ours: the store leaves its SKU field empty, so each row is coded NP-model-finish-notes.</p>
       <div class="mp-tools">
         <input id="skuQ" type="search" placeholder="Search a SKU, finish or category" aria-label="Search SKUs">
-        <select id="skuCat" aria-label="Category"><option value="">All categories</option></select>
         <button class="mp-btn ghost" type="button" id="skuCsv">Download CSV</button>
+        <button class="mp-btn ghost" type="button" id="skuClear">Clear filters</button>
       </div>
       <p class="mp-count" id="skuCount"></p>
       <table class="mp-table">
-        <thead><tr><th>SKU</th><th>Category</th><th>Finish</th><th>Notes</th><th style="text-align:right">MSRP</th></tr></thead>
+        <thead>
+          <tr><th>SKU</th><th>Category</th><th>Finish</th><th>Notes</th><th style="text-align:right">MSRP</th></tr>
+          <tr class="mp-filters">
+            <th><input id="fSku" type="search" placeholder="Filter" aria-label="Filter by SKU"></th>
+            <th><select id="fCat" aria-label="Filter by category"><option value="">All</option></select></th>
+            <th><select id="fFinish" aria-label="Filter by finish"><option value="">All</option></select></th>
+            <th><select id="fNotes" aria-label="Filter by notes"><option value="">All</option></select></th>
+            <th><select id="fPrice" aria-label="Filter by price">
+              <option value="">Any</option>
+              <option value="0-100">Under $100</option>
+              <option value="100-500">$100 – $500</option>
+              <option value="500-1000">$500 – $1,000</option>
+              <option value="1000-1500">$1,000 – $1,500</option>
+              <option value="1500-99999">$1,500 and up</option>
+            </select></th>
+          </tr>
+        </thead>
         <tbody id="skuRows"></tbody>
       </table>
       <p class="mp-foot">193 rows, three price ladders: Starter, Premium Standard, Premium Mini, plus accessories.</p>
@@ -270,6 +292,53 @@ document.getElementById("mpOut").addEventListener("click", function () {
 function show(name){
   document.querySelectorAll(".mp-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
   ["skus","chat","links","requests"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
+  markSeen(name);
+}
+
+/* ------------------------------------------------------------- unread badges */
+var SEEN_PREFIX = "npx-seen-";
+function seenOf(tab){
+  try { var v = localStorage.getItem(SEEN_PREFIX + tab); return v === null ? null : +v; } catch (e) { return null; }
+}
+function setSeen(tab, n){
+  try { localStorage.setItem(SEEN_PREFIX + tab, String(n)); } catch (e) {}
+}
+function paintBadge(tab, n){
+  var b = document.querySelector('[data-badge="' + tab + '"]');
+  if (!b) return;
+  if (n > 0) { b.textContent = n > 99 ? "99+" : String(n); b.hidden = false; }
+  else { b.hidden = true; b.textContent = ""; }
+}
+function countsNow(){
+  var out = { chat: 0, links: 0, requests: 0 };
+  try {
+    if (window.NPCHAT && NPCHAT.threads) {
+      return NPCHAT.threads(MASTER_PIN).then(function (list) {
+        out.chat = (list || []).reduce(function (a, t) { return a + (t.unread || 0); }, 0);
+        return out;
+      }).catch(function () { return out; });
+    }
+    out.links = (window.NP_BROKEN && NP_BROKEN.rows) ? NP_BROKEN.rows.length : 0;
+    out.requests = (window.NP_REQUESTS || []).length;
+  } catch (e) {}
+  return Promise.resolve(out);
+}
+function refreshBadges(){
+  if (document.getElementById("mpApp").hidden) return;
+  return countsNow().then(function (c) {
+    ["links", "requests"].forEach(function (tab) {
+      var seen = seenOf(tab);
+      if (seen === null) { setSeen(tab, c[tab]); return; }
+      if (document.querySelector('.mp-tab[data-tab="' + tab + '"][aria-selected="true"]')) { setSeen(tab, c[tab]); return; }
+      paintBadge(tab, Math.max(0, c[tab] - seen));
+    });
+    var activeChat = document.querySelector('.mp-tab[data-tab="chat"][aria-selected="true"]');
+    paintBadge("chat", activeChat ? 0 : c.chat);
+  });
+}
+function markSeen(tab){
+  if (tab === "chat") { paintBadge("chat", 0); return; }
+  countsNow().then(function (c) { setSeen(tab, c[tab]); paintBadge(tab, 0); });
 }
 function route(){
   var h = (location.hash || "").replace("#","");
@@ -283,14 +352,31 @@ window.addEventListener("hashchange", route);
 
 /* ---------------------------------------------------------------- skus */
 function money(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+function skuFilters(){
+  return {
+    q: document.getElementById("skuQ").value.trim().toLowerCase(),
+    sku: document.getElementById("fSku").value.trim().toLowerCase(),
+    cat: document.getElementById("fCat").value,
+    finish: document.getElementById("fFinish").value,
+    notes: document.getElementById("fNotes").value,
+    price: document.getElementById("fPrice").value
+  };
+}
+function skuMatch(r, f){
+  if (f.sku && r.sku.toLowerCase().indexOf(f.sku) === -1) return false;
+  if (f.cat && r.cat !== f.cat) return false;
+  if (f.finish && r.name !== f.finish) return false;
+  if (f.notes && String(r.notes || 0) !== f.notes) return false;
+  if (f.price) {
+    var p = f.price.split("-"), lo = +p[0], hi = +p[1];
+    if (r.msrp < lo || r.msrp >= hi) return false;
+  }
+  if (!f.q) return true;
+  return (r.sku + " " + r.name + " " + r.cat).toLowerCase().indexOf(f.q) > -1;
+}
 function renderSkus(){
-  var q = document.getElementById("skuQ").value.trim().toLowerCase();
-  var cat = document.getElementById("skuCat").value;
-  var out = SKUS.filter(function (r) {
-    if (cat && r.cat !== cat) return false;
-    if (!q) return true;
-    return (r.sku + " " + r.name + " " + r.cat).toLowerCase().indexOf(q) > -1;
-  });
+  var f = skuFilters();
+  var out = SKUS.filter(function (r) { return skuMatch(r, f); });
   document.getElementById("skuRows").innerHTML = out.map(function (r) {
     return "<tr><td class='mp-code'>" + r.sku + "</td><td><span class='mp-tag'>" + r.cat + "</span></td><td>" +
       r.name + "</td><td>" + (r.notes || "—") + "</td><td class='num'>" + money(r.msrp) + "</td></tr>";
@@ -298,15 +384,36 @@ function renderSkus(){
   document.getElementById("skuCount").textContent = out.length + " of " + SKUS.length + " SKUs";
 }
 (function initSkus(){
-  var cats = [];
-  SKUS.forEach(function (r) { if (cats.indexOf(r.cat) === -1) cats.push(r.cat); });
-  var sel = document.getElementById("skuCat");
-  cats.sort().forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o); });
-  document.getElementById("skuQ").addEventListener("input", renderSkus);
-  sel.addEventListener("change", renderSkus);
+  var cats = [], fins = [], notes = [];
+  SKUS.forEach(function (r) {
+    if (cats.indexOf(r.cat) === -1) cats.push(r.cat);
+    if (fins.indexOf(r.name) === -1) fins.push(r.name);
+    if (notes.indexOf(r.notes || 0) === -1) notes.push(r.notes || 0);
+  });
+  function fill(id, list, label){
+    var sel = document.getElementById(id);
+    list.forEach(function (v) {
+      var o = document.createElement("option");
+      o.value = String(v); o.textContent = label ? label(v) : v;
+      sel.appendChild(o);
+    });
+  }
+  fill("fCat", cats.sort());
+  fill("fFinish", fins.sort());
+  fill("fNotes", notes.sort(function(a,b){ return a-b; }), function(v){ return v ? v + " notes" : "None"; });
+  ["skuQ","fSku"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderSkus); });
+  ["fCat","fFinish","fNotes","fPrice"].forEach(function (id) { document.getElementById(id).addEventListener("change", renderSkus); });
+  document.getElementById("skuClear").addEventListener("click", function () {
+    ["skuQ","fSku"].forEach(function (id) { document.getElementById(id).value = ""; });
+    ["fCat","fFinish","fNotes","fPrice"].forEach(function (id) { document.getElementById(id).value = ""; });
+    renderSkus();
+  });
   document.getElementById("skuCsv").addEventListener("click", function () {
+    var f = skuFilters();
     var lines = ["SKU,Category,Finish,Notes,MSRP"];
-    SKUS.forEach(function (r) { lines.push([r.sku, r.cat, '"' + r.name.replace(/"/g, '""') + '"', r.notes, r.msrp.toFixed(2)].join(",")); });
+    SKUS.filter(function (r) { return skuMatch(r, f); }).forEach(function (r) {
+      lines.push([r.sku, r.cat, '"' + r.name.replace(/"/g, '""') + '"', r.notes, r.msrp.toFixed(2)].join(","));
+    });
     download(lines.join("\n"), "novapans-skus-msrp.csv", "text/csv");
   });
   renderSkus();
@@ -354,6 +461,8 @@ function download(text, name, type){
 /* ---------------------------------------------------------------- boot */
 try { if (sessionStorage.getItem(OK_KEY) === "1") unlock(); else locked(); } catch (e) { locked(); }
 gisReady();
+if (document.getElementById("mpApp") && !document.getElementById("mpApp").hidden) refreshBadges();
+setInterval(function () { refreshBadges(); }, 45000);
 </script>
 </body>
 </html>
