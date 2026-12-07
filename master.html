@@ -48,6 +48,13 @@
   .mp-tab{font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:.42rem .9rem}
   .mp-tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
   .mp-tab{display:inline-flex;align-items:center;gap:.42rem}
+  .mp-faq-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+  .mp-faq-row.is-approved{background:rgba(46,125,50,.06)}
+  .mp-verdict{display:flex;gap:.35rem;flex:none}
+  .mp-vote{width:1.9rem;height:1.9rem;border-radius:50%;border:1px solid var(--line);background:var(--raised);cursor:pointer;font-size:.9rem;line-height:1;color:var(--muted)}
+  .mp-vote.ok.on{background:#2e7d32;border-color:#2e7d32;color:#fff}
+  .mp-vote.no:hover{border-color:#b3261e;color:#b3261e}
+  .mp-vote.ok:hover{border-color:#2e7d32;color:#2e7d32}
   .mp-badge{min-width:1.15rem;height:1.15rem;padding:0 .3rem;border-radius:100px;background:#b3261e;color:#fff;font-size:.68rem;font-weight:700;line-height:1.15rem;text-align:center;letter-spacing:0}
   .mp-tab[aria-selected="true"] .mp-badge{background:#fff;color:var(--accent)}
   tr.mp-filters th{padding:.32rem .4rem;background:var(--ground)}
@@ -110,12 +117,13 @@
 <!-- ------------------------------------------------------------------ app -->
 <div id="mpApp" hidden>
   <header class="mp-head">
-    <div class="mp-brandline"><img src="assets/logo.png" alt="" width="30" height="30"><b class="lockup"><i>NovaPans</i><em>Handpans</em></b><span>Master Portal</span></div>
+    <div class="mp-brandline"><img src="favicon-180.png" alt="NovaPans Handpans" width="34" height="34"><b class="lockup"><i>NovaPans</i><em>Handpans</em></b><span>Master Portal</span></div>
     <nav class="mp-tabs" role="tablist" aria-label="Master portal sections">
       <button class="mp-tab" type="button" role="tab" data-tab="skus" aria-selected="true">Price List</button>
       <button class="mp-tab" type="button" role="tab" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-tab="requests" aria-selected="false">Requests<span class="mp-badge" data-badge="requests" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-tab="orders" aria-selected="false">Orders</button>
     </nav>
     <button class="mp-btn ghost" type="button" id="mpOut" style="font-size:.8rem;padding:.4rem .8rem">Sign Out</button>
   </header>
@@ -213,11 +221,36 @@
         <div class="mp-stat"><b id="stExt">0</b><span>Blocked to bots only</span></div>
       </div>
       <table class="mp-table">
-        <thead><tr><th>Link</th><th>Points at</th><th>Status</th><th>Found on</th><th>Fix</th></tr></thead>
+        <thead>
+          <tr><th>Link</th><th>Points at</th><th>Status</th><th>Found on</th><th>Fix</th><th>Live</th></tr>
+          <tr class="mp-filters">
+            <th><input id="lLabel" type="search" placeholder="Filter" aria-label="Filter by link"></th>
+            <th><input id="lHref" type="search" placeholder="Filter" aria-label="Filter by path"></th>
+            <th><select id="lStatus" aria-label="Filter by status"><option value="">All</option><option value="fixed">Live</option><option value="broken">Still broken</option></select></th>
+            <th><input id="lPage" type="search" placeholder="Filter" aria-label="Filter by page"></th>
+            <th></th>
+            <th><button class="mp-btn ghost" type="button" id="lCheck" style="font-size:.72rem;padding:.3rem .5rem">Check all</button></th>
+          </tr>
+        </thead>
         <tbody id="linkRows"></tbody>
       </table>
       <p class="mp-sub" id="linkNote"></p>
       <p class="mp-foot" id="linkExt"></p>
+    </section>
+
+    <section id="panel-orders" role="tabpanel" hidden>
+      <h1>Orders</h1>
+      <p class="mp-lede">Every order that has gone through the shop, kept here. Adding one saves it in this browser, so the list keeps growing as orders arrive.</p>
+      <div class="mp-tools">
+        <input id="ordQ" type="search" placeholder="Search a number, a name or a finish" aria-label="Search orders">
+        <button class="mp-btn ghost" type="button" id="ordAdd">Add An Order</button>
+        <button class="mp-btn ghost" type="button" id="ordCsv">Download CSV</button>
+      </div>
+      <p class="mp-count" id="ordCount"></p>
+      <table class="mp-table">
+        <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Handpan</th><th>Notes</th><th style="text-align:right">Total</th><th>Status</th></tr></thead>
+        <tbody id="ordRows"></tbody>
+      </table>
     </section>
 
     <section id="panel-requests" role="tabpanel" hidden>
@@ -291,7 +324,7 @@ document.getElementById("mpOut").addEventListener("click", function () {
 /* ---------------------------------------------------------------- tabs */
 function show(name){
   document.querySelectorAll(".mp-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
-  ["skus","chat","links","requests"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
+  ["skus","chat","links","requests","orders"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
   markSeen(name);
 }
 
@@ -342,7 +375,7 @@ function markSeen(tab){
 }
 function route(){
   var h = (location.hash || "").replace("#","");
-  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests" };
+  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "orders": "orders", "order": "orders" };
   show(alias[h] || "skus");
 }
 document.querySelectorAll(".mp-tab").forEach(function (b) {
@@ -428,23 +461,148 @@ function renderSkus(){
   document.getElementById("stPages").textContent = Object.keys(pages).length;
   document.getElementById("stClean").textContent = "24";
   document.getElementById("stExt").textContent = (B.external || []).length;
-  document.getElementById("linkRows").innerHTML = B.rows.map(function (r) {
-    var first = r.pages[0];
-    var more = r.pages.length > 1 ? " <span class='mp-sub'>+" + (r.pages.length - 1) + " more</span>" : "";
-    var fix = r.href.indexOf("#") > -1 ? "Create the page, then the section it points at" : "Create the page with this handle";
-    return "<tr><td>" + r.label + "</td><td class='mp-code'>" + r.href + "</td><td class='mp-bad'>" + r.status +
-      "</td><td><span class='mp-code'>" + first + "</span>" + more + "</td><td class='mp-sub'>" + fix + "</td></tr>";
-  }).join("");
+
+  var STATE = {};   /* href -> "checking" | "fixed" | "broken" | "blocked" */
+
+  function lFilters(){
+    return {
+      label: (document.getElementById("lLabel").value || "").trim().toLowerCase(),
+      href: (document.getElementById("lHref").value || "").trim().toLowerCase(),
+      status: document.getElementById("lStatus").value,
+      page: (document.getElementById("lPage").value || "").trim().toLowerCase()
+    };
+  }
+  function lMatch(r, f){
+    if (f.label && r.label.toLowerCase().indexOf(f.label) === -1) return false;
+    if (f.href && r.href.toLowerCase().indexOf(f.href) === -1) return false;
+    if (f.page && r.pages.join(" ").toLowerCase().indexOf(f.page) === -1) return false;
+    if (f.status) {
+      var st = STATE[r.href];
+      if (f.status === "fixed" && st !== "fixed") return false;
+      if (f.status === "broken" && st !== "broken" && st !== "blocked") return false;
+    }
+    return true;
+  }
+  function liveCell(r){
+    var st = STATE[r.href];
+    if (!st) return "<span class='mp-sub'>Not checked</span>";
+    if (st === "checking") return "<span class='mp-sub'>Checking…</span>";
+    if (st === "fixed") return "<span class='mp-ok'>Live — fixed</span>";
+    if (st === "blocked") return "<span class='mp-bad'>Bot-blocked</span>";
+    return "<span class='mp-bad'>Still broken</span>";
+  }
+  function renderLinks(){
+    var f = lFilters();
+    var rows = B.rows.filter(function (r) { return lMatch(r, f); });
+    document.getElementById("linkRows").innerHTML = rows.map(function (r) {
+      var first = r.pages[0];
+      var more = r.pages.length > 1 ? " <span class='mp-sub'>+" + (r.pages.length - 1) + " more</span>" : "";
+      var fix = STATE[r.href] === "fixed" ? "<span class='mp-ok'>Nothing to do</span>"
+        : r.href.indexOf("#") > -1 ? "Create the page, then the section it points at" : "Create the page with this handle";
+      return "<tr><td>" + r.label + "</td><td class='mp-code'>" + r.href + "</td>" +
+        "<td class='" + (STATE[r.href] === "fixed" ? "mp-ok" : "mp-bad") + "'>" +
+        (STATE[r.href] === "fixed" ? "live" : r.status) + "</td>" +
+        "<td><span class='mp-code'>" + first + "</span>" + more + "</td><td class='mp-sub'>" + fix + "</td>" +
+        "<td>" + liveCell(r) + "</td></tr>";
+    }).join("");
+  }
+  function check(href){
+    STATE[href] = "checking"; renderLinks();
+    var url = href.indexOf("http") === 0 ? href : "https://www.novapans.com" + href.split("#")[0];
+    return fetch(url, { method: "GET", mode: "cors", cache: "no-store" })
+      .then(function (res) {
+        STATE[href] = res.ok || (res.status >= 200 && res.status < 400) ? "fixed" : "broken";
+      })
+      .catch(function () { STATE[href] = "broken"; })
+      .then(function () { renderLinks(); });
+  }
+  function checkAll(){
+    var list = B.rows.slice();
+    var i = 0;
+    (function next(){
+      if (i >= list.length) { refreshBadges(); return; }
+      var r = list[i++];
+      check(r.href).then(function () { setTimeout(next, 120); });
+    })();
+  }
+  document.getElementById("lCheck").addEventListener("click", checkAll);
+  ["lLabel","lHref","lPage"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderLinks); });
+  document.getElementById("lStatus").addEventListener("change", renderLinks);
+  renderLinks();
+  setTimeout(checkAll, 600);
   document.getElementById("linkNote").textContent = "Crawled " + B.checked + ". The preview site came back clean: no broken internal links there.";
   var ex = (B.external || []).map(function (e) { return e.label + " (" + e.href + ") answers " + e.status + " to a crawler but opens in a browser"; });
   document.getElementById("linkExt").textContent = ex.length ? "Not counted as broken: " + ex.join("; ") + "." : "";
 })();
 
+/* ---------------------------------------------------------------- orders */
+(function initOrders(){
+  var KEY = "npx-orders";
+  function load(){
+    try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function save(rows){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
+  function render(){
+    var q = (document.getElementById("ordQ").value || "").trim().toLowerCase();
+    var rows = load().filter(function (o) {
+      if (!q) return true;
+      return (o.no + " " + o.who + " " + o.pan + " " + o.status).toLowerCase().indexOf(q) > -1;
+    });
+    document.getElementById("ordRows").innerHTML = rows.length ? rows.map(function (o) {
+      return "<tr><td class='mp-code'>" + o.no + "</td><td>" + o.date + "</td><td>" + o.who + "</td><td>" +
+        o.pan + "</td><td>" + (o.notes || "—") + "</td><td class='num'>" + money(o.total) + "</td><td>" + o.status + "</td></tr>";
+    }).join("") : "<tr><td colspan='7' class='mp-sub'>No orders yet. Add the first one — it is kept in this browser, ready for the live feed.</td></tr>";
+    document.getElementById("ordCount").textContent = load().length + " orders saved";
+  }
+  document.getElementById("ordQ").addEventListener("input", render);
+  document.getElementById("ordAdd").addEventListener("click", function () {
+    var rows = load();
+    var n = rows.length + 1;
+    rows.unshift({
+      no: "NP-" + String(1840 + n),
+      date: new Date().toISOString().slice(0, 10),
+      who: prompt("Customer name?") || "—",
+      pan: prompt("Which handpan?") || "—",
+      notes: prompt("Notes (scale, finish, notes count)?") || "",
+      total: parseFloat(prompt("Total in dollars?") || "0") || 0,
+      status: "In production"
+    });
+    save(rows); render();
+  });
+  document.getElementById("ordCsv").addEventListener("click", function () {
+    var lines = ["Order,Date,Customer,Handpan,Notes,Total,Status"];
+    load().forEach(function (o) { lines.push([o.no, o.date, '"' + o.who + '"', '"' + o.pan + '"', '"' + (o.notes || "") + '"', o.total.toFixed(2), o.status].join(",")); });
+    download(lines.join("\n"), "novapans-orders.csv", "text/csv");
+  });
+  render();
+})();
+
 /* ---------------------------------------------------------------- requests */
 (function initRequests(){
-  document.getElementById("reqQuestions").innerHTML = QUESTIONS.map(function (p) {
-    return "<div><b>" + p[0] + "</b><span>" + p[1] + "</span></div>";
-  }).join("");
+  var KEY = "npx-faq-approved";
+  function approved(){ try { return JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) { return []; } }
+  function saveApproved(rows){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
+  function paint(){
+    var yes = approved();
+    document.getElementById("reqQuestions").innerHTML = QUESTIONS.map(function (p, i) {
+      var done = yes.some(function (x) { return x.q === p[0]; });
+      return "<div class='mp-faq-row" + (done ? " is-approved" : "") + "'><div><b>" + p[0] + "</b><span>" + p[1] + "</span></div>" +
+        "<div class='mp-verdict'>" +
+        "<button class='mp-vote ok" + (done ? " on" : "") + "' type='button' data-i='" + i + "' data-vote='1' aria-label='Add to the FAQ' title='Add to the live FAQ'>&#10003;</button>" +
+        "<button class='mp-vote no' type='button' data-i='" + i + "' data-vote='0' aria-label='Keep it off the FAQ' title='Keep it off the FAQ'>&#10005;</button>" +
+        "</div></div>";
+    }).join("");
+    document.querySelectorAll(".mp-vote").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = QUESTIONS[+b.dataset.i], list = approved();
+        list = list.filter(function (x) { return x.q !== p[0]; });
+        if (b.dataset.vote === "1") list.push({ q: p[0], a: p[1] });
+        saveApproved(list); paint();
+      });
+    });
+  }
+  paint();
   document.getElementById("reqStored").innerHTML = STORED.map(function (p) {
     return "<div><b>" + p[0] + "</b><span>" + p[1] + "</span></div>";
   }).join("");
