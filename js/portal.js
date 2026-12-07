@@ -7,6 +7,8 @@
 
   var S = window.NPCHAT;
   var PIN_KEY = "npchat.v1.pin";
+  /* embedded inside the Master portal: the portal gate has already run */
+  var EMBED = window.NPP_EMBED === true;
 
   var gate = document.getElementById("gate");
   var app = document.getElementById("app");
@@ -51,11 +53,11 @@
   /* ------------------------------------------------------------ gate */
   function tryEnter(pin) {
     return S.login(pin).then(function (ok) {
-      if (!ok) { gateErr.textContent = "That passcode is not right."; return false; }
+      if (!ok) { if (gateErr) gateErr.textContent = "That passcode is not right."; return false; }
       state.pin = pin;
       try { sessionStorage.setItem(PIN_KEY, pin); } catch (e) {}
-      gate.hidden = true;
-      app.hidden = false;
+      if (gate) gate.hidden = true;
+      if (app) app.hidden = false;
       sendNote.textContent = S.mode() === "demo"
         ? "Preview: conversations are stored in this browser"
         : "Live: replies reach the visitor's page";
@@ -66,7 +68,7 @@
     });
   }
 
-  gateForm.addEventListener("submit", function (e) {
+  if (gateForm) gateForm.addEventListener("submit", function (e) {
     e.preventDefault();
     gateErr.textContent = "";
     tryEnter(pinInput.value.trim().toLowerCase()).then(function (ok) {
@@ -392,6 +394,7 @@
 
   /* ------------------------------------------------------------ boot + poll */
   S.init().then(function () {
+    if (EMBED) { tryEnter(S.PIN); return; }
     var saved = "";
     try { saved = sessionStorage.getItem(PIN_KEY) || ""; } catch (e) {}
     if (saved) tryEnter(saved);
