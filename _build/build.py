@@ -228,7 +228,7 @@ def learn_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Learn</span></nav>
     <p class="eyebrow">Free With Every Pan</p>
     <h1>Learn The Handpan For Free</h1>
-    <p class="lede">Sixteen films take you from the first touch to playing riffs. They are the same lessons that ship with every pan — no purchase, no sign-up, no sheet music to read first.</p>
+    <p class="lede">I made sixteen films that take you from your first touch to playing riffs. They come free with the pan — no sign-up, no sheet music to read first. I still use them myself when I teach.</p>
     <div class="head-meta">
       <span><b>16</b> Films In The Course</span>
       <span><b>30</b> Patterns To Play</span>
@@ -374,7 +374,7 @@ def videos_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Videos</span></nav>
     <p class="eyebrow">Every Scale, Played</p>
     <h1>Handpan Videos</h1>
-    <p class="lede">The scales we sell, filmed on the pans themselves — nine notes, no studio trickery. Press one and listen for the sustain before you pick.</p>
+    <p class="lede">Every scale I sell, filmed on the pan itself — nine notes, no studio trickery. Press one and listen for the sustain before you choose.</p>
   </section>
 
   <section class="section wrap">
@@ -431,6 +431,62 @@ def videos_body():
           <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
         </button>
         <figcaption><b>Mayiia</b><span>3K views · Handpan Solo</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play A Christmas Carol by Molly Khan" data-video="aYZMErIj6Mk">
+          <img src="https://i.ytimg.com/vi/aYZMErIj6Mk/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Molly Khan</b><span>2.6K views · A Christmas Carol</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play Gen 3 Unboxing by Molly Khan" data-video="KJflEjHrZgY">
+          <img src="https://i.ytimg.com/vi/KJflEjHrZgY/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Molly Khan</b><span>1.3K views · Gen 3 Unboxing</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play Hard Case Fit by Molly Khan" data-video="lGhSCWMi_8Y">
+          <img src="https://i.ytimg.com/vi/lGhSCWMi_8Y/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Molly Khan</b><span>1.1K views · Hard Case Fit</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play New Drum, Gen 4 by AFINI" data-video="JUqpu5XSdGw">
+          <img src="https://i.ytimg.com/vi/JUqpu5XSdGw/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>AFINI</b><span>1.1K views · New Drum, Gen 4</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play Unboxing And Tuning by Mark Perry" data-video="41RBFQ6Su3c">
+          <img src="https://i.ytimg.com/vi/41RBFQ6Su3c/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Mark Perry</b><span>1K views · Unboxing And Tuning</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play Nine-Note Hijaz by SëhSHN" data-video="UNBmvpY4M_4">
+          <img src="https://i.ytimg.com/vi/UNBmvpY4M_4/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>SëhSHN</b><span>610 views · Nine-Note Hijaz</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play Unboxing And Review by Maya Majik" data-video="U6dm2XYlQIo">
+          <img src="https://i.ytimg.com/vi/U6dm2XYlQIo/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Maya Majik</b><span>488 views · Unboxing And Review</span></figcaption>
+      </figure>
+      <figure class="film">
+        <button class="video-poster" type="button" aria-label="Play Twelve-Note D Kurd by Ethan Conner" data-video="1ZwjafM2wlc">
+          <img src="https://i.ytimg.com/vi/1ZwjafM2wlc/hqdefault.jpg" alt="">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption><b>Ethan Conner</b><span>114 views · Twelve-Note D Kurd</span></figcaption>
       </figure>
       <figure class="film">
         <button class="video-poster" type="button" aria-label="Play Exploration by Gabriele Pollina" data-video="fsMpoG-MO1s">
@@ -544,7 +600,7 @@ def reviews_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Reviews</span></nav>
     <p class="eyebrow">209 Verified Owners</p>
     <h1>What Owners Say</h1>
-    <p class="lede">Every review is collected by Judge.me from people who bought a pan. The average has held at 4.99 out of 5 across 209 reviews.</p>
+    <p class="lede">Judge.me collects these from people who bought a pan from me. The average has held at 4.99 out of 5 across 209 reviews — I read every one.</p>
   </section>
 
   <section class="section wrap">
@@ -799,7 +855,7 @@ def shop_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Shop</span></nav>
     <p class="eyebrow">Two Models, Every Finish</p>
     <h1>All Handpans</h1>
-    <p class="lede">Nine notes or twenty-five, brushed steel or kaleidoscope — every pan is tuned to your choice of 432, 440, 442 or 444 Hz and shipped free, worldwide.</p>
+    <p class="lede">I make two models, in every finish you see here. Tell me 432, 440, 442 or 444 Hz at checkout and I tune yours to it before it leaves the workshop, shipped free anywhere.</p>
   </section>
 
   <section class="section wrap" id="starter">
@@ -845,7 +901,7 @@ def accessories_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <span>Accessories</span></nav>
     <p class="eyebrow">Where The Pan Goes</p>
     <h1>Handpan Accessories</h1>
-    <p class="lede">Case, paper, microphone — the things that make a pan travel and record well. Each pan already ships with a softcase, a stool, a stand, a cloth and a mic.</p>
+    <p class="lede">The case, the paper, the microphone — the things that make a pan travel and record. Every pan already ships with a softcase, a stool, a stand, a cloth and a mic.</p>
   </section>
 
   <section class="section wrap">
