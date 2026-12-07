@@ -33,6 +33,24 @@
     while (out.length < count) { out.push(down(base[i % base.length])); i++; }
     return out;
   }
+  /* the key is its own control: E2 up to F3, same as the virtual handpan */
+  var KEYS = ["E2","F2","F#2","G2","G#2","A2","A#2","B2","C3","C#3","D3","D#3","E3","F3"];
+  var NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  function midiOf(n) {
+    var m = /^([A-G][#b]?)(-?\d)$/.exec(n || "");
+    if (!m) return 60;
+    var pc = m[1].replace("b", "#");
+    return 12 * (parseInt(m[2], 10) + 1) + NOTE_NAMES.indexOf(pc);
+  }
+  function nameOf(m) { return NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); }
+  function rootOf(scaleId) { return (PANS[scaleId] || PANS["d-hijaz"]).notes[0]; }
+  function transposed(scaleId, key) {
+    var base = (PANS[scaleId] || PANS["d-hijaz"]).notes;
+    var d = midiOf(key) - midiOf(base[0]);
+    if (!d) return base.slice();
+    return base.map(function (n) { return nameOf(midiOf(n) + d); });
+  }
+
   function thumbFor(id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
   function watchFor(id) { return "https://www.youtube.com/watch?v=" + id; }
 
@@ -104,29 +122,58 @@
     if (!svg) return;
     var NS = "http://www.w3.org/2000/svg";
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var c = 170, ring = notes.length - 1;
-    var R = notes.length > 12 ? 116 : notes.length > 9 ? 114 : 110;
-    var r = notes.length > 15 ? 14 : notes.length > 12 ? 16 : notes.length > 9 ? 19 : 23;
     function el(tag, attrs) {
       var e = document.createElementNS(NS, tag);
       for (var k in attrs) e.setAttribute(k, attrs[k]);
       return e;
     }
-    svg.appendChild(el("circle", { cx: c, cy: c, r: 158, class: "nm-ding" }));
-    svg.appendChild(el("circle", { cx: c, cy: c, r: R, class: "nm-line", "stroke-dasharray": "3 6" }));
-    for (var i = 0; i < notes.length; i++) {
-      var x = c, y = c;
-      if (i > 0) {
-        var a = (-90 + ((i - 1) * 360) / ring) * (Math.PI / 180);
-        x = c + R * Math.cos(a);
-        y = c + R * Math.sin(a);
+    /* up to thirteen notes live on the playing side; beyond that the rest are
+       on the underside, played with the handpan turned over */
+    var top = notes.slice(0, Math.min(notes.length, 13));
+    var under = notes.slice(13);
+    svg.setAttribute("viewBox", under.length ? "0 0 340 470" : "0 0 340 340");
+
+    function ring(cx, cy, R, r, list, startIndex, withDing) {
+      var g = el("g", {});
+      var count = list.length;
+      for (var i = 0; i < count; i++) {
+        var x = cx, y = cy;
+        if (i > 0) {
+          var a = (-90 + ((i - 1) * 360) / (count - 1)) * (Math.PI / 180);
+          x = cx + R * Math.cos(a);
+          y = cy + R * Math.sin(a);
+        }
+        var node = el("g", { class: "nm-node" });
+        node.appendChild(el("circle", { cx: x, cy: y, r: r }));
+        var t = el("text", { x: x, y: y + 3.4, "text-anchor": "middle" });
+        t.textContent = list[i];
+        node.appendChild(t);
+        node.dataset.note = list[i];
+        g.appendChild(node);
       }
-      var g = el("g", { class: "nm-node" });
-      g.appendChild(el("circle", { cx: x, cy: y, r: r }));
-      var t = el("text", { x: x, y: y + 3.4, "text-anchor": "middle" });
-      t.textContent = notes[i];
-      g.appendChild(t);
-      svg.appendChild(g);
+      return g;
+    }
+
+    /* -- the playing side -- */
+    var c = 170, cy = under.length ? 138 : 170;
+    var ringCount = Math.max(1, top.length - 1);
+    var R = top.length > 12 ? 100 : top.length > 9 ? 104 : 104;
+    var r = top.length > 12 ? 15 : top.length > 9 ? 18 : 22;
+    svg.appendChild(el("circle", { cx: c, cy: cy, r: under.length ? 132 : 158, class: "nm-ding" }));
+    svg.appendChild(el("circle", { cx: c, cy: cy, r: R, class: "nm-line", "stroke-dasharray": "3 6" }));
+    svg.appendChild(ring(c, cy, R, r, top, 0, true));
+
+    /* -- the underside -- */
+    if (under.length) {
+      var uy = 386, ur = 70, uR = 50;
+      var ug = el("g", {});
+      ug.appendChild(el("circle", { cx: c, cy: uy, r: ur, class: "nm-under" }));
+      ug.appendChild(el("circle", { cx: c, cy: uy, r: uR, class: "nm-line", "stroke-dasharray": "3 6" }));
+      ug.appendChild(ring(c, uy, uR, 9, under, 0, false));
+      svg.appendChild(ug);
+      var lab = el("text", { x: c, y: uy - ur - 8, "text-anchor": "middle", class: "nm-under-label" });
+      lab.textContent = "UNDERSIDE";
+      svg.appendChild(lab);
     }
   }
 
@@ -249,13 +296,14 @@
       model: (params.get("model") === "premium" || params.get("model") === "g7") ? "premium" : "starter",
       scale: params.get("scale") && PANS[params.get("scale")] ? params.get("scale") : "d-hijaz",
       notes: parseInt(params.get("notes"), 10) || 9,
+      key: params.get("key") || "",
+      size: params.get("size") === "mini" ? "mini" : "standard",
       tune: parseInt(params.get("tune"), 10) || 440,
       colour: params.get("colour") || "",
       media: 0
     };
 
     var svg = document.getElementById("noteMap");
-    var scaleList = document.getElementById("scaleList");
     var notesToggle = document.getElementById("notesToggle");
     var poster = document.getElementById("videoPoster");
     var strip = document.getElementById("mediaStrip");
@@ -263,6 +311,20 @@
     var mainImg = document.getElementById("pdpImg");
 
     function model() { return SD[state.model]; }
+
+    function sizeEntry() {
+      var m = SD[state.model];
+      if (!m.sizes) return null;
+      return m.sizes[state.size] || m.sizes.standard;
+    }
+    function notesList() {
+      var e = sizeEntry();
+      return e ? e.notes : SD[state.model].notes;
+    }
+    function dimText() {
+      var e = sizeEntry();
+      return e ? e.dim : "24 × 57 cm";
+    }
 
     function colourEntry(name) {
       var list = model().colours;
@@ -461,31 +523,98 @@
       });
     }
 
+    var SCALE_SHAPES = [
+      ["d-hijaz", "Hijaz"], ["d-sabye", "Sabye"], ["g-lake", "Lake"],
+      ["b-minor", "Natural Minor"], ["fs-pygmy", "Pygmy"], ["gs-kurd", "Kurd"]
+    ];
+
     function paintScales() {
-      scaleList.innerHTML = "";
-      Object.keys(PANS).forEach(function (id) {
-        var pan = PANS[id];
+      var bar = document.getElementById("scaleChips");
+      if (!bar) return;
+      bar.innerHTML = "";
+      SCALE_SHAPES.forEach(function (pair) {
+        var id = pair[0];
         var b = document.createElement("button");
-        b.className = "scale";
         b.type = "button";
+        b.className = "chip";
+        b.dataset.scale = id;
+        b.textContent = pair[1];
+        b.setAttribute("aria-label", pair[1] + " scale");
         b.setAttribute("aria-pressed", id === state.scale ? "true" : "false");
-        b.innerHTML =
-          '<span class="sc-name"><b>' + pan.label + "</b><span>" + pan.notes.join(" · ") + "</span></span>" +
-          '<span class="sc-play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>';
         b.addEventListener("click", function () {
           state.scale = id;
+          if (!state.key) state.key = rootOf(id);
           paintScales();
+          paintKeys();
           paintPan();
           paintVideo();
           updateMeta();
         });
-        scaleList.appendChild(b);
+        bar.appendChild(b);
       });
+      var nm = document.getElementById("scaleName");
+      if (nm) nm.textContent = (SCALE_SHAPES.filter(function (p) { return p[0] === state.scale; })[0] || ["", PANS[state.scale].label])[1];
+    }
+
+    function paintSize() {
+      var field = document.getElementById("sizeField");
+      var bar = document.getElementById("sizeToggle");
+      var entry = sizeEntry();
+      if (!field || !bar) return;
+      if (!entry) { field.hidden = true; bar.innerHTML = ""; return; }
+      field.hidden = false;
+      bar.innerHTML = "";
+      ["standard", "mini"].forEach(function (id) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.dataset.size = id;
+        b.textContent = SD[state.model].sizes[id].label;
+        b.setAttribute("aria-pressed", id === state.size ? "true" : "false");
+        b.addEventListener("click", function () {
+          state.size = id;
+          if (notesList().indexOf(state.notes) === -1) state.notes = notesList()[0];
+          paintSize();
+          paintNotes();
+          paintPan();
+          paintVideo();
+          updateMeta();
+        });
+        bar.appendChild(b);
+      });
+      var nm = document.getElementById("sizeName");
+      if (nm) nm.textContent = entry.label;
+      var dm = document.getElementById("sizeDims");
+      if (dm) dm.textContent = entry.dim + " · " + entry.inch;
+      var sd = document.getElementById("specDim");
+      if (sd) sd.textContent = entry.dim;
+    }
+
+    function paintKeys() {
+      var bar = document.getElementById("keyChips");
+      if (!bar) return;
+      bar.innerHTML = "";
+      KEYS.forEach(function (k) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip chip-key";
+        b.dataset.key = k;
+        b.textContent = k;
+        b.setAttribute("aria-pressed", k === state.key ? "true" : "false");
+        b.addEventListener("click", function () {
+          state.key = k;
+          paintKeys();
+          paintPan();
+          updateMeta();
+        });
+        bar.appendChild(b);
+      });
+      var nm = document.getElementById("keyName");
+      if (nm) nm.textContent = state.key;
     }
 
     function paintNotes() {
       notesToggle.innerHTML = "";
-      model().notes.forEach(function (n) {
+      notesList().forEach(function (n) {
         var b = document.createElement("button");
         b.type = "button";
         b.textContent = n;
@@ -496,12 +625,23 @@
           paintPan();
           updateMeta();
         });
-        if (model().notes.indexOf(state.notes) === -1) state.notes = model().notes[0];
         notesToggle.appendChild(b);
       });
     }
 
-    function pNotes() { return notesFor(state.scale, state.notes); }
+    function pNotes() {
+      var base = transposed(state.scale, state.key || rootOf(state.scale));
+      var out = base.slice(0, Math.min(state.notes, base.length));
+      var used = {};
+      out.forEach(function (n) { used[midiOf(n)] = 1; });
+      var i = 1, guard = 0;
+      while (out.length < state.notes && guard < 80) {
+        var cand = down(base[i % base.length]);
+        if (!used[midiOf(cand)]) { out.push(cand); used[midiOf(cand)] = 1; }
+        i++; guard++;
+      }
+      return out;
+    }
 
     function paintPan() {
       buildNoteMap(svg, pNotes());
@@ -512,11 +652,23 @@
           setTimeout(function () { g.classList.remove("lit"); }, 420);
         });
       });
-      document.getElementById("nmLabel").textContent = PANS[state.scale].label + " · " + state.notes + " notes";
+      document.getElementById("nmLabel").textContent = PANS[state.scale].label + " · " + state.key + " · " + state.notes + " notes";
       var cap = document.getElementById("noteMapCaption");
-      if (cap) cap.textContent = (state.notes > 1 ? state.notes + " notes" : "One note") + ", the centre note first. Tap one to hear it.";
+      if (cap) {
+        if (state.notes > 13) {
+          cap.textContent = "Thirteen notes on the playing side, and " + (state.notes - 13) +
+            " more on the underside — turn the handpan over to play those. Tap any note to hear it.";
+        } else {
+          cap.textContent = (state.notes > 1 ? state.notes + " notes" : "One note") + ", the centre note first. Tap one to hear it.";
+        }
+      }
       var body = document.getElementById("notesBody");
-      if (body) body.textContent = pNotes().join(", ") + " — the centre note first.";
+      if (body) {
+        var ns = pNotes();
+        var txt = ns.slice(0, 13).join(", ") + " — the centre note first.";
+        txt += ns.length > 13 ? " Underside: " + ns.slice(13).join(", ") + "." : "";
+        body.textContent = txt;
+      }
     }
 
     function paintVideo() {
@@ -530,15 +682,24 @@
       videoPoster(poster, state.scale);
     }
 
+    function priceFor() {
+      var mdl = SD[state.model];
+      var sz = sizeEntry();
+      var entry = colourEntry(state.colour) || {};
+      var ladder = sz ? sz.prices : (entry.prices || mdl.prices || {});
+      var v = ladder[String(state.notes)];
+      if (!v) v = ladder[String((sz ? sz.notes : mdl.notes)[0])] || 0;
+      return "$" + Math.round(v).toLocaleString("en-US");
+    }
+
     function updateMeta() {
       var m = META[state.model];
-      var price = m.price;
-      if (state.model === "starter" && state.notes === 12) price = "$949";
+      var price = priceFor();
       document.getElementById("stickyPrice").textContent = price;
       document.getElementById("btnPrice").textContent = price;
-      document.getElementById("pdpPrice").innerHTML = price + " <small>" + m.priceNote + "</small>";
+      document.getElementById("pdpPrice").innerHTML = price + " <small>" + state.notes + " notes, free worldwide shipping</small>";
       document.getElementById("stickyMeta").textContent =
-        m.crumb + " · " + PANS[state.scale].label + " · " + state.notes + " notes · " + state.tune + " Hz";
+        m.crumb + " · " + PANS[state.scale].label + " · " + state.key + " · " + state.notes + " notes · " + state.tune + " Hz";
     }
 
     function paintModel() {
@@ -551,12 +712,15 @@
         c.setAttribute("aria-pressed", c.dataset.model === state.model ? "true" : "false");
       });
       swatches.dataset.model = "";
-      if (model().notes.indexOf(state.notes) === -1) state.notes = model().notes[0];
+      if (notesList().indexOf(state.notes) === -1) state.notes = notesList()[0];
       if (!state.colour) state.colour = pretty(model().colours[0].colour);
+      if (!state.key) state.key = rootOf(state.scale);
       document.getElementById("scaleName").textContent = PANS[state.scale].label;
       paintColours(true);
       paintMedia();
       paintScales();
+      paintKeys();
+      paintSize();
       paintNotes();
       paintPan();
       paintVideo();

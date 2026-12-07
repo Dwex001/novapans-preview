@@ -1482,3 +1482,15 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 /* footer one-liners that go somewhere */
 footer.site .small a, .site-footer .small a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
 footer.site .small a:hover { color: var(--accent); border-color: var(--accent); }
+
+
+/* product page: scale and key are two chip rows, not a list of combined tunings */
+.pk-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .65rem; }
+.pk-chips .chip { font-size: .82rem; padding: .42rem .7rem; }
+.pk-keys .chip { min-width: 2.6rem; justify-content: center; font-variant-numeric: tabular-nums; }
+.label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.label-aside { font-size: .74rem; color: var(--muted); letter-spacing: .02em; }
+
+/* note map: the underside of a pan with more than thirteen notes */
+.nm-under { fill: rgba(217,162,90,.07); stroke: rgba(217,162,90,.5); stroke-width: 1.4; stroke-dasharray: 5 5; }
+.nm-under-label { fill: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .18em; }

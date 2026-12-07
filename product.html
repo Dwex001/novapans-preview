@@ -117,7 +117,7 @@
       </div>
 
       <div class="gal-spec">
-        <span><b>24 × 57 cm</b> · nitrided steel</span>
+        <span><b id="specDim">24 × 57 cm</b> · nitrided steel</span>
         <span><b>432 to 444 Hz</b> · tuned before it ships</span>
         <span><b>Free worldwide shipping</b> · 2–3 weeks</span>
       </div>
@@ -149,9 +149,28 @@
       </div>
 
       <div class="field">
-        <span class="label">Scale <em id="scaleName">D Hijaz</em></span>
-        <div class="scale-list" id="scaleList"></div>
+        <div class="label-row">
+          <span class="label">Scale <em id="scaleName">D Hijaz</em></span>
+          <span class="label-aside" id="scaleHint">then pick the key</span>
+        </div>
+        <div class="chips pk-chips" id="scaleChips" role="group" aria-label="Choose a scale"></div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span class="label">Key <em id="keyName">D3</em></span>
+          <span class="label-aside" id="keyHint">every scale moves with it</span>
+        </div>
+        <div class="chips pk-chips pk-keys" id="keyChips" role="group" aria-label="Choose a key"></div>
         <p class="small" style="margin-top:0.6rem">Any other tuning to order — Kurd, Amara, Celtic, Pygmy, Aegean, Lydian, Halcyon or custom. <a href="contact.html" style="color:var(--accent)">Ask Us</a>.</p>
+      </div>
+
+      <div class="field" id="sizeField" hidden>
+        <div class="label-row">
+          <span class="label">Size <em id="sizeName">Standard</em></span>
+          <span class="label-aside" id="sizeDims">24 × 57 cm · 9.4 × 22.4 in</span>
+        </div>
+        <div class="toggle" id="sizeToggle" role="group" aria-label="Standard or Mini"></div>
       </div>
 
       <div class="field" style="display:flex;gap:1.6rem;flex-wrap:wrap">
@@ -183,7 +202,7 @@
 
       <div style="margin-top:1.8rem">
         <details class="acc" open>
-          <summary>The Nine Notes, In Order</summary>
+          <summary>The Notes, In Order</summary>
           <div class="acc-body" id="notesBody">D3 as the centre note, then A3, Bb3, C4, D4, E4, F4, G4 and A4 around it.</div>
         </details>
         <details class="acc">

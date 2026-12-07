@@ -1417,7 +1417,7 @@ def shop_body():
           <h2>Starter Handpans</h2>
           <span class="sales">Part Of 5,000+ Players Since 2016</span>
         </div>
-        <p class="shop-cat-copy">From $859. Bright, forgiving, and the handpan the free lessons are written for. Nine or twelve notes.</p>
+        <p class="shop-cat-copy">From $859 in 9 notes, $949 in 12. Twenty-eight finishes, two note counts, and the handpan the free lessons are written for.</p>
         <a class="btn small" href="product.html?model=starter">Go To Product Page</a>
 
         <div class="shop-viewer" data-model="starter">
@@ -1438,7 +1438,7 @@ def shop_body():
           <h2>Premium Handpans</h2>
           <span class="sales">Part Of 5,000+ Players Since 2016</span>
         </div>
-        <p class="shop-cat-copy">From $1,419. Stainless steel, longer sustain, more overtones — nine notes up to twenty-five.</p>
+        <p class="shop-cat-copy">From $1,419 in 9 notes, up to $2,329 at 25. Standard 24 × 57 cm or Mini 24 × 46 cm, stainless steel with longer sustain.</p>
         <a class="btn small" href="product.html?model=g7">Go To Product Page</a>
 
         <div class="shop-viewer" data-model="premium">
