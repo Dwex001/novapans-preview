@@ -8,7 +8,7 @@
   if (!host || !window.NP_PANS) return;
 
   var PANS = window.NP_PANS;
-  var state = { scale: "d-hijaz", key: "D", tune: 440 };
+  var state = { scale: "d-hijaz", key: "D3", tune: 440, size: "standard" };
 
   var SEMI = { C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11 };
 
@@ -16,8 +16,8 @@
   var SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
   var FLAT = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
   var SHARP_KEYS = ["G", "D", "A", "E", "B", "F#", "C#"];
-  var KEYS = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "G#", "A", "Bb", "B"];
-  function namesFor(key) { return SHARP_KEYS.indexOf(key) >= 0 ? SHARP : FLAT; }
+  var KEYS = ["E2", "F2", "F#2", "G2", "G#2", "A2", "A#2", "B2", "C3", "C#3", "D3", "D#3", "E3", "F3"];
+  function namesFor(key) { return SHARP_KEYS.indexOf(key.replace(/-?\d$/, "")) >= 0 ? SHARP : FLAT; }
 
   function midiOf(name) {
     var m = /^([A-G][#b]?)(-?\d)$/.exec(name);
@@ -48,6 +48,7 @@
     });
   });
   /* the classic D Kurd, the scale most people start on */
+  SCALES = SCALES.filter(function (s) { return s.id !== "gs-kurd"; });
   SCALES.unshift({ id: "d-kurd", name: "Kurd", base: "D",
                    notes: ["D3", "A3", "Bb3", "C4", "D4", "E4", "F4", "G4", "A4"],
                    steps: [0, 7, 8, 10, 12, 14, 15, 17, 19] });
@@ -59,8 +60,8 @@
   function currentNotes() {
     var sc = scaleOf(state.scale);
     /* in its own key the pan keeps the exact spelling the shop prints */
-    if (state.key === sc.base && sc.notes) return sc.notes.slice();
-    var root = 12 * (3 + 1) + SEMI[state.key];
+    if (state.key.replace(/-?\d$/, "") === sc.base && sc.notes) return sc.notes.slice();
+    var root = midiOf(state.key);
     var names = namesFor(state.key);
     return sc.steps.map(function (step) { return nameOf(root + step, names); });
   }
@@ -120,12 +121,12 @@
     src.buffer = sample.buf;
     src.playbackRate.value = f / sample.hz;
     var g = ac.createGain();
-    g.gain.value = (soft ? 0.55 : 1) * 0.9;
+    g.gain.value = (soft ? 0.42 : 0.7);
     src.connect(g);
     g.connect(master);
     if (verb) {
       var wet = ac.createGain();
-      wet.gain.value = 0.14;
+      wet.gain.value = 0.10;
       g.connect(wet);
       wet.connect(verb);
     }
@@ -140,8 +141,16 @@
       if (!Ctor) return null;
       AC = new Ctor();
       master = AC.createGain();
-      master.gain.value = 0.85;
-      master.connect(AC.destination);
+      master.gain.value = 0.8;
+      /* a gentle limiter so stacked notes never clip into distortion */
+      var comp = AC.createDynamicsCompressor();
+      comp.threshold.value = -10;
+      comp.knee.value = 8;
+      comp.ratio.value = 5;
+      comp.attack.value = 0.003;
+      comp.release.value = 0.25;
+      comp.connect(AC.destination);
+      master.connect(comp);
 
       /* a small, warm room: exponentially decaying noise as the impulse */
       verb = AC.createConvolver();
@@ -254,6 +263,13 @@
   /* ---------- the pan ---------- */
   var NS = "http://www.w3.org/2000/svg";
   var CX = 300, CY = 300, RING = 196, FIELD = 39;
+  /* the nine regions of the photograph itself, clockwise from the top:
+     ding, then T, TR, R, BR, B, BL, L, TL (600-unit space) */
+  var POS = [
+    [300, 225, 54],
+    [300, 90, 40], [465, 150, 44], [510, 265, 46], [455, 400, 48],
+    [295, 470, 52], [125, 370, 50], [95, 235, 46], [170, 120, 42]
+  ];
 
   function el(tag, attrs) {
     var e = document.createElementNS(NS, tag);
@@ -264,6 +280,9 @@
   function draw() {
     var notes = currentNotes();
     host.innerHTML = "";
+    var root = el("g", {});
+    if (state.size === "mini") root.setAttribute("transform", "translate(300 300) scale(0.84) translate(-300 -300)");
+    host.appendChild(root);
     var defs = el("defs", {});
     defs.innerHTML =
       '<radialGradient id="vpMetal" cx="34%" cy="26%" r="84%">' +
@@ -278,9 +297,9 @@
       '<radialGradient id="vpDimple" cx="34%" cy="26%" r="76%">' +
         '<stop offset="0" stop-color="#fbf6ea"/><stop offset="0.55" stop-color="#ded5c3"/>' +
         '<stop offset="1" stop-color="#8d8371"/></radialGradient>';
-    host.appendChild(defs);
+    root.appendChild(defs);
     /* the instrument itself: NovaPans' own photograph of a Premium Handpan */
-    host.appendChild(el("image", {
+    root.appendChild(el("image", {
       href: "assets/shop/premium/cut/gold-polished.webp",
       x: 6, y: 6, width: 588, height: 588, class: "vp-photo",
       preserveAspectRatio: "xMidYMid meet"
@@ -288,28 +307,25 @@
 
     /* the ding */
     var ding = el("g", { class: "vp-field vp-ding", tabindex: "0", role: "button", "aria-label": "Ding, " + notes[0] });
-    ding.appendChild(el("circle", { cx: CX, cy: CY, r: 54, class: "vp-hit" }));
-    ding.appendChild(el("circle", { cx: CX, cy: CY, r: 47, class: "vp-bowl" }));
-    ding.appendChild(el("circle", { cx: CX, cy: CY - 6, r: 14, class: "vp-dimple" }));
-    var dt = el("text", { x: CX, y: CY + 40, class: "vp-note", "text-anchor": "middle" });
+    ding.appendChild(el("circle", { cx: POS[0][0], cy: POS[0][1], r: POS[0][2] + 4, class: "vp-hit" }));
+    ding.appendChild(el("circle", { cx: POS[0][0], cy: POS[0][1], r: POS[0][2], class: "vp-bowl" }));
+    var dt = el("text", { x: POS[0][0], y: POS[0][1] + 7, class: "vp-note", "text-anchor": "middle" });
     dt.textContent = notes[0];
     ding.appendChild(dt);
-    host.appendChild(ding);
+    root.appendChild(ding);
 
     /* the tone fields, all the way round */
     for (var i = 1; i < notes.length; i++) {
-      var a = (-90 + ((i - 1) * 360) / (notes.length - 1)) * (Math.PI / 180);
-      var x = CX + RING * Math.cos(a);
-      var y = CY + RING * Math.sin(a);
+      var pos = POS[i] || [CX, CY, FIELD];
+      var x = pos[0], y = pos[1], rad = pos[2];
       var g = el("g", { class: "vp-field", tabindex: "0", role: "button", "aria-label": notes[i] });
-      g.appendChild(el("circle", { cx: x, cy: y, r: FIELD + 4, class: "vp-hit" }));
-      g.appendChild(el("circle", { cx: x, cy: y, r: FIELD, class: "vp-bowl" }));
-      g.appendChild(el("circle", { cx: x, cy: y - 8, r: 14, class: "vp-dimple" }));
+      g.appendChild(el("circle", { cx: x, cy: y, r: rad + 4, class: "vp-hit" }));
+      g.appendChild(el("circle", { cx: x, cy: y, r: rad, class: "vp-bowl" }));
       var t = el("text", { x: x, y: y + 6, class: "vp-note", "text-anchor": "middle" });
       t.textContent = notes[i];
       g.appendChild(t);
       g.dataset.note = notes[i];
-      host.appendChild(g);
+      root.appendChild(g);
     }
 
     host.querySelector(".vp-ding").dataset.note = notes[0];
@@ -350,6 +366,8 @@
   /* ---------- scale chips + tuning ---------- */
   var chipBar = document.getElementById("vpScales");
   var keyBar = document.getElementById("vpKeys");
+  var sizeBar = document.getElementById("vpSize");
+  var songBtn = document.getElementById("vpSong");
   var tuneBar = document.getElementById("vpTune");
   var title = document.getElementById("vpTitle");
   var sub = document.getElementById("vpNotes");
@@ -372,6 +390,36 @@
       chipBar.appendChild(b);
     });
   }
+
+  function paintSizes() {
+    if (!sizeBar) return;
+    sizeBar.innerHTML = "";
+    [["standard", "Standard"], ["mini", "Mini"]].forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.size = o[0];
+      b.textContent = o[1];
+      b.setAttribute("aria-pressed", state.size === o[0] ? "true" : "false");
+      b.addEventListener("click", function () {
+        state.size = o[0];
+        paintSizes();
+        draw();
+      });
+      sizeBar.appendChild(b);
+    });
+  }
+
+  /* a short phrase in the chosen type, scale, key and frequency */
+  function playSong() {
+    var fields = host.querySelectorAll(".vp-field");
+    var seq = [0, 2, 4, 6, 8, 6, 4, 2, 0];
+    var gap = state.size === "mini" ? 240 : 300;
+    seq.forEach(function (n, i) {
+      setTimeout(function () { if (fields[n]) hit(fields[n]); }, i * gap);
+    });
+  }
+  if (songBtn) songBtn.addEventListener("click", playSong);
 
   function paintKeys() {
     if (!keyBar) return;
@@ -426,6 +474,7 @@
   try { audio(); } catch (e) {}
 
   paintChips();
+  paintSizes();
   paintKeys();
   draw();
   paintHead();

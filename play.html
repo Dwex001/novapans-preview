@@ -99,7 +99,7 @@
     <p class="lede">Every tuning in the shop, on a handpan you can tap right now — and the key is yours to move. Pick a scale, pick a key, then play the fields with your fingers: the ding in the middle, the notes around it.</p>
     <div class="head-meta">
       <span><b>8</b> Scales</span>
-      <span><b>12</b> Keys</span>
+      <span><b>E2–F3</b> Keys</span>
       <span><b>9</b> Notes Each</span>
       <span><b>440</b> Or 432 Hz</span>
     </div>
@@ -109,12 +109,22 @@
     <div class="vp">
       <div class="vp-bar">
         <div class="vp-group">
+          <span class="vp-label">Type</span>
+          <div class="chips" id="vpSize" role="group" aria-label="Choose Standard or Mini"></div>
+        </div>
+        <div class="vp-group">
+          <span class="vp-label">Frequency</span>
+          <div class="vp-tune" id="vpTune" role="group" aria-label="Choose 440 or 432 Hz">
+            <button type="button" data-tune="440" aria-pressed="true">440 Hz</button>
+            <button type="button" data-tune="432" aria-pressed="false">432 Hz</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vp-bar vp-bar-key">
+        <div class="vp-group">
           <span class="vp-label">Scale</span>
           <div class="chips" id="vpScales" role="group" aria-label="Choose a scale"></div>
-        </div>
-        <div class="vp-tune" id="vpTune" role="group" aria-label="Tuning">
-          <button type="button" data-tune="440" aria-pressed="true">440 Hz</button>
-          <button type="button" data-tune="432" aria-pressed="false">432 Hz</button>
         </div>
       </div>
 
@@ -126,7 +136,12 @@
       </div>
 
       <div class="vp-stage">
-        <svg id="vpPan" viewBox="0 0 600 600" role="application" aria-label="The handpan. Tap a field to play it."></svg>
+        <div class="vp-instrument">
+          <button class="vp-song" id="vpSong" type="button" aria-label="Play a little song">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>
+          </button>
+          <svg id="vpPan" viewBox="0 0 600 600" role="application" aria-label="The handpan. Tap a field to play it."></svg>
+        </div>
         <div class="vp-readout">
           <b id="vpTitle">D Hijaz</b>
           <span id="vpNotes">D3 · A3 · Bb3 · C#4 · D4 · E4 · F4 · G4 · A4 · 440 Hz</span>
