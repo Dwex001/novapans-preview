@@ -215,20 +215,33 @@
     var bar = document.getElementById("qBar");
     var result = document.getElementById("finderResult");
 
+    var finderPan = document.getElementById("finderPan");
+    var finderPanImg = document.getElementById("finderPanImg");
+    var defaultPan = finderPanImg ? finderPanImg.getAttribute("src") : "";
+
     var outcomes = {
       g4n: {
+        img: "assets/shop/starter/cut/silver-golden-dimples.webp",
+        link: "product.html",
+        label: "See the Starter Handpan",
         title: "Start With The Starter Handpan, Nine Notes",
         body: "It is the handpan the free lessons are written for, and the one most people keep even after they upgrade. From $859.",
         cta: "See The 9-Note Handpan", href: "product.html",
         why: "Nine notes is enough for a first year of playing, and it is the same scale every lesson uses."
       },
       g4t: {
+        img: "assets/shop/starter/cut/silver-golden-dimples.webp",
+        link: "product.html",
+        label: "See the twelve-note Starter Handpan",
         title: "The Starter Handpan With Twelve Notes",
         body: "Three extra notes an octave down, so you can hold a bass note under a melody. From $949.",
         cta: "See The 12-Note Handpan", href: "product.html",
         why: "The extra octave is the upgrade people notice most, and it costs $90 more."
       },
       g7: {
+        img: "assets/shop/premium/cut/silver-polished.webp",
+        link: "product.html?model=g7&colour=Silver%20(polished)",
+        label: "See the silver Premium Handpan",
         title: "The Premium Handpan",
         body: "Deeper, more overtones, tuned for longer sustain — the handpan people record with. From $1,419, up to 21 notes.",
         cta: "See the Premium Handpan", href: "product.html?model=g7",
@@ -255,6 +268,12 @@
       count.textContent = "Your Handpan";
       bar.style.width = "100%";
       result.classList.add("show");
+      if (finderPanImg && o.img) {
+        finderPanImg.src = o.img;
+        finderPanImg.alt = o.label.replace("See ", "").toLowerCase();
+        finderPan.href = o.link;
+        finderPan.setAttribute("aria-label", o.label);
+      }
     }
 
     finder.querySelectorAll(".opt").forEach(function (b) {
@@ -268,6 +287,12 @@
     document.getElementById("resetFinder").addEventListener("click", function () {
       step = 0; score = 0;
       result.classList.remove("show");
+      if (finderPanImg && defaultPan) {
+        finderPanImg.src = defaultPan;
+        finderPanImg.alt = "";
+        finderPan.href = "product.html?model=g7&colour=Silver%20(polished)";
+        finderPan.setAttribute("aria-label", "See the silver Premium Handpan");
+      }
       show(0);
     });
   }
