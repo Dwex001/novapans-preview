@@ -1361,7 +1361,7 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 
 .acct-split {
   display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(1.4rem, 1rem + 3vw, 3.2rem); align-items: start;
+  gap: clamp(1.4rem, 1rem + 3vw, 3.2rem); align-items: stretch;
 }
 .acct-form {
   border: 1px solid var(--line); border-radius: 20px;
@@ -1376,7 +1376,7 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 }
 .acct-form .field input:focus { outline: none; border-color: var(--accent); }
 .acct-form .btn { margin-top: 1.2rem; }
-.acct-side { display: grid; gap: 0.8rem; }
+.acct-side { display: grid; gap: 0.8rem; grid-auto-rows: minmax(0, 1fr); height: 100%; }
 
 @media (max-width: 900px) {
   .acct-order-grid { grid-template-columns: 1fr; }
