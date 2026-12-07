@@ -1387,9 +1387,9 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 }
 
 /* ---------- the pledge on Our Story ---------- */
-.pledge-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.6rem, 1rem + 3vw, 3.4rem); align-items: start; }
+.pledge-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.6rem, 1rem + 3vw, 3.4rem); align-items: stretch; }
 .pledge-grid p { max-width: 56ch; }
-.pledge-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.pledge-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; grid-auto-rows: minmax(0, 1fr); height: 100%; }
 .pledge-list li { background: var(--ground); padding: 1rem 1.15rem; }
 .pledge-list b { display: block; font-size: 0.98rem; letter-spacing: -0.01em; margin-bottom: 0.2rem; }
 .pledge-list span { font-size: 0.85rem; color: var(--muted); line-height: 1.5; display: block; }
