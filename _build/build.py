@@ -174,8 +174,8 @@ FOOTER = """
       </div>
     </div>
     <div class="foot-note">
-      <span>Design proposal for NovaPans Handpans — not the live store.</span>
-      <span><a href="portal.html" style="color:inherit">Team Inbox</a> · <span id="buildStamp">Live preview</span></span>
+      <span>© 2027 NovaPans Handpans · NPUS LLC · sales@novapans.com</span>
+      <span><a href="portal.html" class="np-internal" style="color:inherit">Team Inbox</a> · <span id="buildStamp">Live preview</span></span>
     </div>
   </div>
 </footer>

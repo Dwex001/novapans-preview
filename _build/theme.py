@@ -147,7 +147,11 @@ def rewrite_body(html):
 def body_of(path):
     s = path.read_text()
     m = re.search(r"<body[^>]*>(.*)</body>", s, re.S)
-    return rewrite_body(m.group(1))
+    body = m.group(1)
+    # the live storefront does not show the internal inbox link or a preview stamp
+    body = re.sub(r'<span><a href="portal\.html"[^<]*</a> · <span id="buildStamp">[^<]*</span></span>', "", body)
+    body = body.replace('id="buildStamp">Live Preview<', 'id="buildStamp">Live<')
+    return rewrite_body(body)
 
 
 def rewrite_js(text):
@@ -167,8 +171,8 @@ LAYOUT = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NovaPans 2027 — Design Preview</title>
-<meta name="description" content="Design proposal for NovaPans Handpans.">
+<title>{% if page_title and template.name != 'index' %}{{ page_title }} — {{ shop.name }}{% else %}NovaPans Handpans — Handpan Drums Built By Hand{% endif %}</title>
+<meta name="description" content="{% if page_description %}{{ page_description | escape }}{% else %}Handpans built and tuned by hand since 2016 — nitrided and stainless steel, 9 to 25 notes, free worldwide shipping.{% endif %}">
 {{ content_for_header }}
 <link rel="icon" href="{{ 'favicon-32.png' | asset_url }}" sizes="32x32" type="image/png">
 <link rel="icon" href="{{ 'favicon.png' | asset_url }}" sizes="64x64" type="image/png">
@@ -192,9 +196,9 @@ window.NP_BASE = window.NP_ASSET_BASE;
 """
 
 NOT_FOUND = """<section class="wrap page-head">
-  <p class="eyebrow">Design Preview</p>
-  <h1>This Page Is Not In The Draft</h1>
-  <p class="lede">The page you asked for is not part of the NovaPans design preview. The shop, the handpan pages and the cart are all in — start from the home page or the shop.</p>
+  <p class="eyebrow">Page Not Found</p>
+  <h1>We Could Not Find That Page</h1>
+  <p class="lede">The link may be old, or the page may have moved. The handpans, the free lessons, the scales and the cart are all one click away.</p>
   <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-top:1.2rem">
     <a class="btn" href="/">Home</a>
     <a class="btn ghost" href="/collections/all">Shop All Handpans</a>
@@ -217,9 +221,9 @@ def snippet_router(assign="{% assign np_seg = request.path | split: '/' | last %
 
 
 STUB = """<section class="wrap page-head">
-  <p class="eyebrow">Design Preview</p>
+  <p class="eyebrow">NovaPans</p>
   <h1>%(title)s</h1>
-  <p class="lede">This page is part of the NovaPans storefront and is not designed in this draft. Start from the home page or the shop.</p>
+  <p class="lede">This page is part of the NovaPans storefront. Start from the home page or the shop.</p>
   <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-top:1.2rem">
     <a class="btn" href="/">Home</a>
     <a class="btn ghost" href="/collections/all">Shop All Handpans</a>
