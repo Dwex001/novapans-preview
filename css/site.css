@@ -431,6 +431,13 @@ details.acc:last-of-type { border-bottom: 1px solid var(--line); }
 :root[data-theme="light"] .theme-btn .sun { display: none; }
 :root[data-theme="light"] .theme-btn .moon { display: block; }
 
+.cmp-pan-link { display: block; border-radius: 22px; }
+.cmp-pan-link .cmp-pan { transition: transform 0.35s var(--ease), filter 0.35s var(--ease); }
+.cmp-pan-link:hover .cmp-pan { transform: translateY(-4px) scale(1.02); filter: drop-shadow(0 26px 34px rgba(0,0,0,0.32)); }
+.cmp-pan-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
+.cmp-head-link { color: inherit; text-decoration: none; }
+.cmp-head-link:hover { color: var(--accent); }
+.cmp-col .btn { margin-top: 0.6rem; }
 /* caption under a displayed pan */
 .pan-note { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.9rem; font-size: 0.82rem; color: var(--muted); }
 
@@ -983,7 +990,8 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
   .gallery, .pdp > * { min-width: 0; }
   .hero .pan { max-width: min(100%, 22rem); }
   .footer .wrap, footer.site .wrap { padding-inline: 1rem; }
-  html, body { overflow-x: hidden; }
+  html, body { overflow-x: clip; }
+  section.hero, section.band, .proof { overflow-x: clip; }
 }
 
 /* the pan finder folds into one dropdown under the hero */
@@ -1003,6 +1011,8 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 @media (max-width:640px){ .cmp-pan{width:8.5rem;margin-bottom:.7rem} }
 
 /* the review count in the proof strip goes straight to the reviews page */
-.proof-link{display:flex;flex-direction:column;gap:.15rem;text-decoration:none;color:inherit;transition:opacity .18s}
+.proof-link{display:flex;flex-direction:column;gap:.15rem;text-decoration:none;color:inherit;transition:opacity .18s;
+  /* it is a link, not a div: give it the same cell padding so nothing sits on the screen edge */
+  padding: clamp(1.2rem, 1rem + 1.5vw, 2.2rem) clamp(1rem, 0.6rem + 1vw, 1.6rem);}
 .proof-link:hover{opacity:.72}
 .proof-link span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
