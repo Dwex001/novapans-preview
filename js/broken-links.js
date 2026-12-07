@@ -231,7 +231,7 @@ window.NP_BROKEN = {
  "external": [
   {
    "label": "Etsy",
-   "href": "https://www.etsy.com/market/novapans_handpan",
+   "href": "https://www.etsy.com/shop/novapans",
    "status": 403
   },
   {
