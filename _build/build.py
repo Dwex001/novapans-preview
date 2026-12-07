@@ -353,6 +353,9 @@ FILMS = [
     ("D Sabye", "D3, Nine Notes, Bronze", "Qn29xl4oXq0"),
     ("G Lake", "G3, Nine Notes, Bronze", "5JO_WXY4LBg"),
     ("B Natural Minor", "B2, Nine Notes, Bronze", "Yoro3nHLF5s"),
+    ("F# Pygmy", "F#3, Nine Notes, Bronze", "XoAl4AuFutQ"),
+    ("G# Kurd", "G#3, Nine Notes, Mini Handpan", "lsQYsExvP0o"),
+    ("F Halcyon", "F3, Nine Notes, Turquoise", "zKfuqt0u4BU"),
 ]
 
 
@@ -553,19 +556,19 @@ def choose_body():
         <span class="tag">Starter</span>
         <h3>Generation 4</h3>
         <p>Bright, forgiving, and the pan the free lessons are written for. Full scale, pitch bends and sustain, with 28 finishes and nine or twelve notes.</p>
-        <a class="more" href="product.html">See The Gen 4</a>
+        <div class="card-foot"><a class="more" href="product.html">See The Gen 4</a><span class="card-art" aria-hidden="true"><img src="assets/cut/silver-gd.webp" alt="" width="78" height="78" loading="lazy"></span></div>
       </article>
       <article class="card-soft">
         <span class="tag">Premium</span>
         <h3>Premium Handpan</h3>
         <p>Stainless steel, longer sustain, more overtones. Built for recording and for sound work — nine notes up to twenty-five.</p>
-        <a class="more" href="product.html?model=g7">See The Premium</a>
+        <div class="card-foot"><a class="more" href="product.html?model=g7">See The Premium</a><span class="card-art" aria-hidden="true"><img src="assets/cut/g7-silver-polished.webp" alt="" width="78" height="78" loading="lazy"></span></div>
       </article>
       <article class="card-soft">
         <span class="tag">If You Are Torn</span>
         <h3>Our Advice</h3>
         <p>On a budget, take the Generation 4. With a couple of hundred more to spend, the Premium is the pan people keep for life.</p>
-        <a class="more" href="index.html#finder">Let The Finder Decide</a>
+        <div class="card-foot"><a class="more" href="index.html#finder">Let The Finder Decide</a><span class="card-art duo" aria-hidden="true"><img src="assets/cut/silver-gd.webp" alt="" width="78" height="78" loading="lazy"><img src="assets/cut/g7-silver-polished.webp" alt="" width="78" height="78" loading="lazy"></span></div>
       </article>
     </div>
 
@@ -1017,7 +1020,7 @@ if __name__ == "__main__":
          "Sixteen free handpan lessons, the NovaPans app, sheet music and thirty patterns. Learn the touch technique before you buy.",
          "learn.html", learn_body())
     page("videos.html", "Handpan Videos — Every Scale, Played | NovaPans",
-         "Hear every handpan scale we sell, filmed on the pans themselves. D Hijaz, C Sabye, D Sabye, G Lake and B Natural Minor.",
+         "Hear every handpan scale we sell, filmed on the pans themselves. D Hijaz, C Sabye, D Sabye, G Lake, B Natural Minor, F# Pygmy, G# Kurd and F Halcyon.",
          "videos.html", videos_body())
     page("choose.html", "How To Choose Your Handpan | NovaPans",
          "The short version of choosing a handpan: scale, key, model and size, in plain words.",

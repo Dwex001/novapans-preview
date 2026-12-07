@@ -13,7 +13,11 @@
     "g-lake":   { label: "G Lake",            notes: ["G3","D4","E4","F#4","G4","A4","B4","C5","D5"],
                   video: "5JO_WXY4LBg", title: "G3 Lake, nine notes, Premium Handpan" },
     "b-minor":  { label: "B Natural Minor",   notes: ["B2","F#3","G3","A3","B3","C#4","D4","E4","F#4"],
-                  video: "Yoro3nHLF5s", title: "B2 Natural Minor, nine notes, Premium Handpan" }
+                  video: "Yoro3nHLF5s", title: "B2 Natural Minor, nine notes, Premium Handpan" },
+    "fs-pygmy": { label: "F# Pygmy",          notes: ["F#3","C#4","D4","E4","F#4","G#4","A4","B4","C#5"],
+                  video: "XoAl4AuFutQ", title: "F#3 Pygmy, nine notes, bronze Premium Handpan" },
+    "gs-kurd":  { label: "G# Kurd",           notes: ["G#3","D#4","E4","F#4","G#4","A#4","B4","C#5","D#5"],
+                  video: "lsQYsExvP0o", title: "G#3 Kurd, nine notes, mini handpan" }
   };
 
   function down(name) {
