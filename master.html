@@ -70,6 +70,19 @@
   table.mp-table{width:100%;border-collapse:collapse;background:var(--raised);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.88rem}
   .mp-table th,.mp-table td{text-align:left;padding:.58rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
   .mp-table th{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--ground)}
+  .mp-rev{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:var(--raised);margin-bottom:.7rem}
+  .mp-rev header{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-size:.86rem}
+  .mp-rev header b{font-weight:600}
+  .mp-rev-stars{color:var(--accent);letter-spacing:.05em}
+  .mp-rev-state{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .45rem;border-radius:100px;border:1px solid var(--line)}
+  .mp-rev-state.pub{color:#2e7d4f;border-color:#bfe0cd}
+  .mp-rev-state.hid{color:#a34a2a;border-color:#e6c8bd}
+  .mp-rev header time{margin-left:auto;font-size:.74rem;color:var(--muted)}
+  .mp-rev h3{font-size:.92rem;margin:.5rem 0 .2rem}
+  .mp-rev p{margin:.25rem 0 .55rem;font-size:.86rem;line-height:1.5;color:var(--ink)}
+  .mp-rev footer{display:flex;justify-content:space-between;gap:1rem;font-size:.74rem;color:var(--muted)}
+  .mp-rev-btns{display:flex;gap:.4rem;margin-top:.55rem}
+  .mp-rev-btns .mp-btn{font-size:.74rem;padding:.3rem .7rem}
   .mp-sync{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin:.2rem 0 .9rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
   .mp-sync span{font-size:.82rem;color:var(--muted)}
   .mp-sync.can-edit span{color:var(--ink)}
@@ -135,6 +148,7 @@
       <button class="mp-tab" type="button" role="tab" data-tab="skus" aria-selected="true">Price List</button>
       <button class="mp-tab" type="button" role="tab" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-tab="reviews" aria-selected="false">Reviews<span class="mp-badge" data-badge="reviews" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-tab="requests" aria-selected="false">Requests<span class="mp-badge" data-badge="requests" hidden></span></button>
     </nav>
     <button class="mp-btn ghost" type="button" id="mpOut" style="font-size:.8rem;padding:.4rem .8rem">Sign Out</button>
@@ -272,6 +286,17 @@
       </table>
     </section>
 
+    <section id="panel-reviews" role="tabpanel" hidden>
+      <h1>Reviews To Consider</h1>
+      <p class="mp-lede">Everything Judge.me marked hidden, plus every review under five stars, gathered in one place. The site itself shows three stars and up from the published set; anything here is your call.</p>
+      <div class="mp-tools">
+        <input id="revQ" type="search" placeholder="Search a name, a product or a word" aria-label="Search reviews">
+        <button class="mp-btn ghost" type="button" id="revClear">Clear decisions</button>
+      </div>
+      <p class="mp-count" id="revCount"></p>
+      <div class="mp-list" id="revRows"></div>
+    </section>
+
     <section id="panel-requests" role="tabpanel" hidden>
       <h1>Requests</h1>
       <p class="mp-lede">Questions left on the site, and the open asks that still need an answer before launch.</p>
@@ -289,6 +314,7 @@
 <script src="js/chat-data.js"></script>
 <script src="js/broken-links.js"></script>
 <script src="js/orders-data.js"></script>
+<script src="js/reviews-queue.js"></script>
 <script>window.NPP_EMBED = true;</script>
 <script src="js/portal.js"></script>
 <script>
@@ -344,7 +370,7 @@ document.getElementById("mpOut").addEventListener("click", function () {
 /* ---------------------------------------------------------------- tabs */
 function show(name){
   document.querySelectorAll(".mp-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
-  ["skus","chat","links","requests","orders"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
+  ["skus","chat","links","reviews","requests","orders"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
   markSeen(name);
 }
 
@@ -395,7 +421,7 @@ function markSeen(tab){
 }
 function route(){
   var h = (location.hash || "").replace("#","");
-  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "orders": "orders", "order": "orders" };
+  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "orders": "orders", "order": "orders" };
   show(alias[h] || "skus");
 }
 document.querySelectorAll(".mp-tab").forEach(function (b) {
@@ -672,6 +698,65 @@ document.getElementById("skuSync").addEventListener("click", function () {
   document.getElementById("linkNote").textContent = "Crawled " + B.checked + ". The preview site came back clean: no broken internal links there.";
   var ex = (B.external || []).map(function (e) { return e.label + " (" + e.href + ") answers " + e.status + " to a crawler but opens in a browser"; });
   document.getElementById("linkExt").textContent = ex.length ? "Not counted as broken: " + ex.join("; ") + "." : "";
+})();
+
+/* ---------------------------------------------------------------- reviews */
+(function initReviews(){
+  var KEY = "npx-review-decisions";
+  var DATA = (window.NP_REVIEW_QUEUE && window.NP_REVIEW_QUEUE.rows) ? window.NP_REVIEW_QUEUE.rows : [];
+  function load(){ try { var v = JSON.parse(localStorage.getItem(KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function key(r){ return r.name + "|" + r.date + "|" + r.body.slice(0, 40); }
+  function esc(t){ return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function render(){
+    var q = (document.getElementById("revQ").value || "").trim().toLowerCase();
+    var decisions = load();
+    var rows = DATA.filter(function (r) {
+      if (!q) return true;
+      return (r.name + " " + r.product + " " + r.body + " " + r.title).toLowerCase().indexOf(q) > -1;
+    });
+    var list = document.getElementById("revRows");
+    list.innerHTML = rows.length ? "" : "<div class='mp-list-empty'>Nothing here matches.</div>";
+    rows.forEach(function (r) {
+      var k = key(r), d = decisions[k];
+      var card = document.createElement("article");
+      card.className = "mp-rev";
+      var stars = "";
+      for (var i = 0; i < 5; i++) stars += i < r.rating ? "★" : "☆";
+      card.innerHTML =
+        "<header><b>" + esc(r.name || "A customer") + "</b><span class='mp-rev-stars'>" + stars + "</span>" +
+        "<span class='mp-rev-state " + (r.state === "Published" ? "pub" : "hid") + "'>" + esc(r.state) + "</span>" +
+        "<time>" + esc(r.date) + "</time></header>" +
+        (r.title ? "<h3>" + esc(r.title) + "</h3>" : "") +
+        "<p>" + esc(r.body) + "</p>" +
+        "<footer><span>" + esc(r.product || "NovaPans Handpans") + "</span><span class='mp-rev-take'>" +
+        (d ? (d === "keep" ? "You kept it on the site" : "You hid it") : "No decision yet") + "</span></footer>";
+      var bar = document.createElement("div");
+      bar.className = "mp-rev-btns";
+      [["keep", "Keep On Site"], ["hide", "Hide"], ["", "Undo"]].forEach(function (pair) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "mp-btn ghost";
+        b.textContent = pair[1];
+        if (pair[0] && d === pair[0]) b.disabled = true;
+        b.addEventListener("click", function () {
+          var next = load();
+          if (pair[0]) next[k] = pair[0]; else delete next[k];
+          save(next); render();
+        });
+        bar.appendChild(b);
+      });
+      card.appendChild(bar);
+      list.appendChild(card);
+    });
+    var decided = Object.keys(decisions).length;
+    document.getElementById("revCount").textContent = DATA.length + " reviews to consider" + (decided ? " · " + decided + " decided" : "");
+    var badge = document.querySelector('[data-badge="reviews"]');
+    if (badge) { badge.textContent = String(DATA.length); badge.hidden = !DATA.length; }
+  }
+  document.getElementById("revQ").addEventListener("input", render);
+  document.getElementById("revClear").addEventListener("click", function () { save({}); render(); });
+  if (document.getElementById("revRows")) render();
 })();
 
 /* ---------------------------------------------------------------- orders */
