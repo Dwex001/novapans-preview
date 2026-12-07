@@ -97,6 +97,23 @@
   .mp-arrow{font-style:normal;letter-spacing:0;font-size:.6rem;color:var(--accent)}
   .mp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .mp-table tr:last-child td{border-bottom:0}
+  .mp-sur-cell{max-width:340px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .mp-st{display:inline-block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:.16rem .45rem;border-radius:999px;border:1px solid var(--line);white-space:nowrap;margin:0 .18rem .18rem 0}
+  .mp-st.ok{color:#1f6b3f;background:#e7f4ec;border-color:#b4dcc4}
+  .mp-st.wait{color:#8a5a00;background:#fdf0d9;border-color:#eccf99}
+  .mp-st.warn{color:#a25500;background:#fde8d4;border-color:#f0c39a}
+  .mp-st.bad{color:#a12222;background:#fbe4e4;border-color:#e9b3b3}
+  .mp-st.muted{color:var(--muted)}
+  .mp-rev-stars{color:#c9922a;letter-spacing:.08em;white-space:nowrap}
+  .mp-rev-cell{max-width:520px}
+  .mp-rev-txt{display:flex;gap:.55rem;align-items:flex-start;line-height:1.45}
+  .mp-rev-thumb{width:46px;height:46px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none}
+  .mp-rev-more{margin-top:.35rem;padding:.2rem .5rem;font-size:.72rem}
+  .mp-rev-state{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.14rem .4rem;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  .mp-rev-state.pub{color:#2f7a4a;border-color:#9fd0b0}
+  .mp-rev-state.hid{color:#a33a3a;border-color:#e0b0b0}
+  .mp-rev-act{white-space:nowrap}
+  .mp-rev-act .mp-btn{padding:.24rem .45rem;font-size:.72rem;margin:0 .15rem .2rem 0}
   .mp-tag{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--sage);background:color-mix(in srgb,var(--sage) 14%,transparent);padding:.12rem .45rem;border-radius:100px;white-space:nowrap}
   .mp-bad{color:var(--rose);font-weight:700;font-variant-numeric:tabular-nums}
   .mp-good{color:var(--sage);font-weight:700}
@@ -290,24 +307,102 @@
 
     <section id="panel-surveys" role="tabpanel" hidden>
       <h1>Post-Purchase Surveys</h1>
-      <p class="mp-lede">What buyers said on the thank-you page, in their own words: how they found you, what they liked, and what they would change.</p>
+      <p class="mp-lede">Every survey a buyer filled in on the thank-you page, in their own words: how they found you, what they liked and what they would change. Filter any column.</p>
       <div class="mp-tools">
-        <input id="surQ" type="search" placeholder="Search a name, an order or a word" aria-label="Search surveys">
+        <input id="surQ" type="search" placeholder="Search a name, a word or a country" aria-label="Search surveys">
         <button class="mp-btn ghost" type="button" id="surCsv">Download CSV</button>
+        <button class="mp-btn ghost" type="button" id="surClear">Clear filters</button>
       </div>
       <p class="mp-count" id="surCount"></p>
-      <div class="mp-list" id="surRows"></div>
+      <table class="mp-table">
+        <thead>
+          <tr>
+            <th class="mp-sort" data-sort="date">Date</th>
+            <th class="mp-sort" data-sort="name">Customer</th>
+            <th class="mp-sort" data-sort="order">Order</th>
+            <th class="mp-sort num" data-sort="total">Total</th>
+            <th class="mp-sort" data-sort="country">Country</th>
+            <th class="mp-sort" data-sort="channel">Heard Via</th>
+            <th class="mp-sort" data-sort="sentiment">Sentiment</th>
+            <th>What They Liked</th>
+            <th>What They Would Change</th>
+          </tr>
+          <tr class="mp-filters">
+            <th><input id="fSurDate" type="search" placeholder="Year" aria-label="Filter by year"></th>
+            <th><input id="fSurName" type="search" placeholder="Filter" aria-label="Filter by customer"></th>
+            <th><input id="fSurOrder" type="search" placeholder="#" aria-label="Filter by order"></th>
+            <th></th>
+            <th><select id="fSurCountry" aria-label="Filter by country"><option value="">All</option></select></th>
+            <th><select id="fSurChannel" aria-label="Filter by channel"><option value="">All</option></select></th>
+            <th><select id="fSurSent" aria-label="Filter by sentiment"><option value="">All</option><option>Positive</option><option>Neutral</option><option>Negative</option></select></th>
+            <th><select id="fSurSaid" aria-label="Filter by feedback"><option value="">All</option><option value="yes">Gave feedback</option><option value="no">Skipped</option></select></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="surRows"></tbody>
+      </table>
     </section>
 
     <section id="panel-reviews" role="tabpanel" hidden>
-      <h1>Reviews To Consider</h1>
-      <p class="mp-lede">Everything Judge.me marked hidden, plus every review under five stars, gathered in one place. The site itself shows three stars and up from the published set; anything here is your call.</p>
+      <h1>Reviews</h1>
+      <p class="mp-lede">Every review the store has, all 212 of them, straight from the Judge.me export: 209 published on the site, three Judge.me held back as spam. Filter any column, read the whole text, and keep or hide anything.</p>
       <div class="mp-tools">
         <input id="revQ" type="search" placeholder="Search a name, a product or a word" aria-label="Search reviews">
-        <button class="mp-btn ghost" type="button" id="revClear">Clear decisions</button>
+        <button class="mp-btn ghost" type="button" id="revCsv">Download CSV</button>
+        <button class="mp-btn ghost" type="button" id="revClear">Clear filters</button>
       </div>
       <p class="mp-count" id="revCount"></p>
-      <div class="mp-list" id="revRows"></div>
+      <table class="mp-table">
+        <thead>
+          <tr>
+            <th class="mp-sort" data-sort="date">Date</th>
+            <th class="mp-sort" data-sort="name">Customer</th>
+            <th class="mp-sort" data-sort="rating">Rating</th>
+            <th>Review</th>
+            <th class="mp-sort" data-sort="product">Product</th>
+            <th class="mp-sort" data-sort="verified">Verified</th>
+            <th class="mp-sort" data-sort="state">State</th>
+            <th>Your Call</th>
+          </tr>
+          <tr class="mp-filters">
+            <th><input id="fRevDate" type="search" placeholder="Year" aria-label="Filter by year"></th>
+            <th><input id="fRevName" type="search" placeholder="Filter" aria-label="Filter by customer"></th>
+            <th><select id="fRevStars" aria-label="Filter by rating">
+              <option value="">All</option>
+              <option value="5">5 stars</option>
+              <option value="4">4 stars</option>
+              <option value="3">3 stars</option>
+              <option value="2">2 stars</option>
+              <option value="1">1 star</option>
+              <option value="low">Under 5</option>
+            </select></th>
+            <th><select id="fRevHas" aria-label="Filter by review content">
+              <option value="">Any</option>
+              <option value="photo">Has a photo</option>
+              <option value="text">Long text</option>
+              <option value="empty">One-liners</option>
+            </select></th>
+            <th><select id="fRevProd" aria-label="Filter by product"><option value="">All</option></select></th>
+            <th><select id="fRevVer" aria-label="Filter by verified">
+              <option value="">All</option>
+              <option value="1">Verified</option>
+              <option value="0">Unverified</option>
+            </select></th>
+            <th><select id="fRevState" aria-label="Filter by state">
+              <option value="">All</option>
+              <option value="Published">Published</option>
+              <option value="Hidden">Hidden</option>
+            </select></th>
+            <th><select id="fRevDec" aria-label="Filter by your call">
+              <option value="">All</option>
+              <option value="keep">Kept</option>
+              <option value="hide">Hidden by you</option>
+              <option value="none">No call yet</option>
+            </select></th>
+          </tr>
+        </thead>
+        <tbody id="revRows"></tbody>
+      </table>
     </section>
 
     <section id="panel-requests" role="tabpanel" hidden>
@@ -327,7 +422,7 @@
 <script src="js/chat-data.js"></script>
 <script src="js/broken-links.js"></script>
 <script src="js/orders-data.js"></script>
-<script src="js/reviews-queue.js"></script>
+<script src="js/reviews-data.js"></script>
 <script src="js/surveys-data.js"></script>
 <script>window.NPP_EMBED = true;</script>
 <script src="js/portal.js"></script>
@@ -716,48 +811,99 @@ document.getElementById("skuSync").addEventListener("click", function () {
 
 /* ---------------------------------------------------------------- surveys */
 (function initSurveys(){
-  var DATA = (window.NP_SURVEYS && window.NP_SURVEYS.rows) ? window.NP_SURVEYS.rows : [];
+  var DATA = (window.NP_SURVEYS && window.NP_SURVEYS.rows) ? window.NP_SURVEYS.rows.slice() : [];
+  var sort = { col: "date", dir: -1 };
   function esc(t){ return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function chipFor(ch){
-    var v = (ch || "").toLowerCase();
-    if (!v) return "—";
-    return v;
+  function val(id){ var el = document.getElementById(id); return el ? el.value : ""; }
+  function channelOf(r){ return (r.heard || r.channel || "").trim(); }
+  function money(v){ return v ? "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—"; }
+  function fill(sel, values){
+    var el = document.getElementById(sel);
+    if (!el) return;
+    values.filter(function (v, i, a) { return v && a.indexOf(v) === i; }).sort().forEach(function (v) {
+      var o = document.createElement("option"); o.value = v; o.textContent = v; el.appendChild(o);
+    });
   }
+  fill("fSurCountry", DATA.map(function (r) { return r.country; }));
+  fill("fSurChannel", DATA.map(channelOf));
+
+  function rowsFiltered(){
+    var q = val("surQ").trim().toLowerCase();
+    var d = val("fSurDate").trim();
+    var n = val("fSurName").trim().toLowerCase();
+    var o = val("fSurOrder").trim().toLowerCase();
+    var co = val("fSurCountry"), ch = val("fSurChannel"), se = val("fSurSent"), said = val("fSurSaid");
+    return DATA.filter(function (r) {
+      if (q && (r.name + " " + r.order + " " + r.heard + " " + r.liked + " " + r.improve + " " + r.items + " " + r.country).toLowerCase().indexOf(q) < 0) return false;
+      if (d && (r.date || "").indexOf(d) < 0) return false;
+      if (n && (r.name || "").toLowerCase().indexOf(n) < 0) return false;
+      if (o && (r.order || "").toLowerCase().indexOf(o.replace("#", "")) < 0) return false;
+      if (co && r.country !== co) return false;
+      if (ch && channelOf(r) !== ch) return false;
+      if (se && (r.sentiment || "") !== se) return false;
+      var has = !!(r.liked || r.improve);
+      if (said === "yes" && !has) return false;
+      if (said === "no" && has) return false;
+      return true;
+    });
+  }
+
   function render(){
-    var q = (document.getElementById("surQ").value || "").trim().toLowerCase();
-    var rows = DATA.filter(function (r) {
-      if (!q) return true;
-      return (r.name + " " + r.order + " " + r.heard + " " + r.liked + " " + r.improve + " " + r.items).toLowerCase().indexOf(q) > -1;
+    var rows = rowsFiltered();
+    rows.sort(function (a, b) {
+      var x = a[sort.col], y = b[sort.col];
+      if (sort.col === "total") { x = Number(x) || 0; y = Number(y) || 0; }
+      else { x = String(x || "").toLowerCase(); y = String(y || "").toLowerCase(); }
+      return (x > y ? 1 : x < y ? -1 : 0) * sort.dir;
     });
-    var list = document.getElementById("surRows");
-    list.innerHTML = rows.length ? "" : "<div class='mp-list-empty'>Nothing matches.</div>";
-    rows.forEach(function (r) {
-      var card = document.createElement("article");
-      card.className = "mp-rev";
-      card.innerHTML =
-        "<header><b>" + esc(r.name || "A buyer") + "</b>" +
-        "<span class='mp-rev-state pub'>" + esc(r.order || "no order") + "</span>" +
-        "<span class='mp-rev-stars'>" + esc(r.total ? "$" + r.total : "") + "</span>" +
-        "<time>" + esc(r.date) + "</time></header>" +
-        "<p><b>Heard about us:</b> " + esc(r.heard || "—") + "</p>" +
-        (r.liked ? "<p><b>Liked:</b> " + esc(r.liked) + "</p>" : "") +
-        (r.improve ? "<p><b>Would change:</b> " + esc(r.improve) + "</p>" : "") +
-        "<footer><span>" + esc(r.items || "") + "</span><span>" + esc(r.country || "") + (r.sentiment ? " · " + esc(r.sentiment) : "") + "</span></footer>";
-      list.appendChild(card);
-    });
-    document.getElementById("surCount").textContent = DATA.length + " responses";
+    var tb = document.getElementById("surRows");
+    if (!tb) return;
+    tb.innerHTML = rows.length ? rows.map(function (r) {
+      var sent = (r.sentiment || "").toLowerCase();
+      return "<tr>" +
+        "<td class='num' style='text-align:left;white-space:nowrap'>" + esc(r.date) + "</td>" +
+        "<td>" + esc(r.name || "A buyer") + "</td>" +
+        "<td class='mp-code'>" + esc(r.order || "—") + "</td>" +
+        "<td class='num'>" + money(r.total) + "</td>" +
+        "<td>" + esc(r.country || "—") + "</td>" +
+        "<td>" + esc(channelOf(r) || "—") + "</td>" +
+        "<td><span class='mp-st " + (sent === "positive" ? "ok" : sent === "negative" ? "bad" : "muted") + "'>" + esc(r.sentiment || "—") + "</span></td>" +
+        "<td class='mp-sur-cell'>" + esc(r.liked || "—") + "</td>" +
+        "<td class='mp-sur-cell'>" + esc(r.improve || "—") + "</td></tr>";
+    }).join("") : "<tr><td colspan='9' class='mp-sub'>No surveys match those filters.</td></tr>";
+    var said = DATA.filter(function (r) { return r.liked || r.improve; }).length;
+    document.getElementById("surCount").textContent = rows.length + " of " + DATA.length + " responses shown · " + said + " left written feedback";
     var badge = document.querySelector('[data-badge="surveys"]');
     if (badge) { badge.textContent = String(DATA.length); badge.hidden = !DATA.length; }
   }
-  document.getElementById("surQ").addEventListener("input", render);
-  document.getElementById("surCsv").addEventListener("click", function () {
-    var lines = ["Date,Name,Order,Total,Country,Heard,Liked,Would change"];
-    DATA.forEach(function (r) {
-      lines.push([r.date, '"' + (r.name || "") + '"', r.order, r.total, '"' + (r.country || "") + '"',
-        '"' + (r.heard || "").replace(/"/g, '""') + '"', '"' + (r.liked || "").replace(/"/g, '""') + '"',
-        '"' + (r.improve || "").replace(/"/g, '""') + '"'].join(","));
+
+  document.querySelectorAll("#panel-surveys th.mp-sort").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var col = th.dataset.sort;
+      if (sort.col === col) sort.dir *= -1; else { sort.col = col; sort.dir = col === "date" || col === "total" ? -1 : 1; }
+      render();
     });
-    download(lines.join("\n"), "novapans-surveys.csv", "text/csv");
+  });
+  ["surQ", "fSurDate", "fSurName", "fSurOrder", "fSurCountry", "fSurChannel", "fSurSent", "fSurSaid"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener(el.tagName === "SELECT" ? "change" : "input", render);
+  });
+  var clr = document.getElementById("surClear");
+  if (clr) clr.addEventListener("click", function () {
+    ["surQ", "fSurDate", "fSurName", "fSurOrder", "fSurCountry", "fSurChannel", "fSurSent", "fSurSaid"].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.value = "";
+    });
+    render();
+  });
+  var csv = document.getElementById("surCsv");
+  if (csv) csv.addEventListener("click", function () {
+    var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""').replace(/\n/g, " ") + '"'; };
+    var lines = ["Date,Name,Order,Total,Country,Heard,Sentiment,Liked,Would Change,Items"];
+    rowsFiltered().forEach(function (r) {
+      lines.push([r.date, r.name, r.order, r.total, r.country, channelOf(r), r.sentiment, r.liked, r.improve, r.items].map(qq).join(","));
+    });
+    var blob = new Blob([lines.join("\n")], { type: "text/csv" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "novapans-surveys.csv"; a.click();
   });
   if (document.getElementById("surRows")) render();
 })();
@@ -765,60 +911,148 @@ document.getElementById("skuSync").addEventListener("click", function () {
 /* ---------------------------------------------------------------- reviews */
 (function initReviews(){
   var KEY = "npx-review-decisions";
-  var DATA = (window.NP_REVIEW_QUEUE && window.NP_REVIEW_QUEUE.rows) ? window.NP_REVIEW_QUEUE.rows : [];
+  var D = (window.NP_REVIEWS && window.NP_REVIEWS.rows) ? window.NP_REVIEWS.rows : [];
+  var HIDDEN_ALERT = D.filter(function (r) { return r.state === "Hidden"; }).length;
+  var sort = { col: "date", dir: -1 };
   function load(){ try { var v = JSON.parse(localStorage.getItem(KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
   function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
-  function key(r){ return r.name + "|" + r.date + "|" + r.body.slice(0, 40); }
-  function esc(t){ return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function render(){
-    var q = (document.getElementById("revQ").value || "").trim().toLowerCase();
-    var decisions = load();
-    var rows = DATA.filter(function (r) {
-      if (!q) return true;
-      return (r.name + " " + r.product + " " + r.body + " " + r.title).toLowerCase().indexOf(q) > -1;
-    });
-    var list = document.getElementById("revRows");
-    list.innerHTML = rows.length ? "" : "<div class='mp-list-empty'>Nothing here matches.</div>";
-    rows.forEach(function (r) {
-      var k = key(r), d = decisions[k];
-      var card = document.createElement("article");
-      card.className = "mp-rev";
-      var stars = "";
-      for (var i = 0; i < 5; i++) stars += i < r.rating ? "★" : "☆";
-      card.innerHTML =
-        "<header><b>" + esc(r.name || "A customer") + "</b><span class='mp-rev-stars'>" + stars + "</span>" +
-        "<span class='mp-rev-state " + (r.state === "Published" ? "pub" : "hid") + "'>" + esc(r.state) + "</span>" +
-        "<time>" + esc(r.date) + "</time></header>" +
-        (r.title ? "<h3>" + esc(r.title) + "</h3>" : "") +
-        "<p>" + esc(r.body) + "</p>" +
-        "<footer><span>" + esc(r.product || "NovaPans Handpans") + "</span><span class='mp-rev-take'>" +
-        (d ? (d === "keep" ? "You kept it on the site" : "You hid it") : "No decision yet") + "</span></footer>";
-      var bar = document.createElement("div");
-      bar.className = "mp-rev-btns";
-      [["keep", "Keep On Site"], ["hide", "Hide"], ["", "Undo"]].forEach(function (pair) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "mp-btn ghost";
-        b.textContent = pair[1];
-        if (pair[0] && d === pair[0]) b.disabled = true;
-        b.addEventListener("click", function () {
-          var next = load();
-          if (pair[0]) next[k] = pair[0]; else delete next[k];
-          save(next); render();
-        });
-        bar.appendChild(b);
+  function key(r){ return r.name + "|" + r.date + "|" + (r.body || "").slice(0, 40); }
+  function esc(t){ return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function stars(n){ var s = ""; for (var i = 0; i < 5; i++) s += i < n ? "★" : "☆"; return s; }
+  function val(id){ var el = document.getElementById(id); return el ? el.value : ""; }
+
+  /* products in the filter */
+  var prodSel = document.getElementById("fRevProd");
+  if (prodSel) {
+    D.map(function (r) { return r.product || "Unspecified"; })
+      .filter(function (v, i, a) { return a.indexOf(v) === i; })
+      .sort().forEach(function (p) {
+        var o = document.createElement("option"); o.value = p; o.textContent = p; prodSel.appendChild(o);
       });
-      card.appendChild(bar);
-      list.appendChild(card);
-    });
-    var decided = Object.keys(decisions).length;
-    document.getElementById("revCount").textContent = DATA.length + " reviews to consider" + (decided ? " · " + decided + " decided" : "");
-    var badge = document.querySelector('[data-badge="reviews"]');
-    if (badge) { badge.textContent = String(DATA.length); badge.hidden = !DATA.length; }
   }
-  document.getElementById("revQ").addEventListener("input", render);
-  document.getElementById("revClear").addEventListener("click", function () { save({}); render(); });
-  if (document.getElementById("revRows")) render();
+
+  function match(r, dec) {
+    var q = val("revQ").trim().toLowerCase();
+    if (q && (r.name + " " + r.date + " " + r.title + " " + r.body + " " + r.product).toLowerCase().indexOf(q) < 0) return false;
+    var y = val("fRevDate").trim();
+    if (y && r.date.indexOf(y) !== 0 && r.date.indexOf("-" + y) < 0) return false;
+    var n = val("fRevName").trim().toLowerCase();
+    if (n && (r.name || "").toLowerCase().indexOf(n) < 0) return false;
+    var st = val("fRevStars");
+    if (st === "low" ? !(r.rating < 5) : (st && String(r.rating) !== st)) return false;
+    var has = val("fRevHas");
+    if (has === "photo" && !r.img) return false;
+    if (has === "text" && (r.body || "").length <= 120) return false;
+    if (has === "empty" && (r.body || "").length > 60) return false;
+    var p = val("fRevProd");
+    if (p && (r.product || "Unspecified") !== p) return false;
+    var v = val("fRevVer");
+    if (v && (v === "1") !== !!r.verified) return false;
+    var s2 = val("fRevState");
+    if (s2 && r.state !== s2) return false;
+    var d = val("fRevDec");
+    if (d === "keep" && dec !== "keep") return false;
+    if (d === "hide" && dec !== "hide") return false;
+    if (d === "none" && dec) return false;
+    return true;
+  }
+
+  function render(){
+    var decisions = load();
+    var rows = D.filter(function (r) { return match(r, decisions[key(r)]); });
+    rows.sort(function (a, b) {
+      var x = a[sort.col], y = b[sort.col];
+      if (sort.col === "verified" || sort.col === "rating") { x = Number(x); y = Number(y); }
+      else { x = String(x || "").toLowerCase(); y = String(y || "").toLowerCase(); }
+      return (x > y ? 1 : x < y ? -1 : 0) * sort.dir;
+    });
+    var tb = document.getElementById("revRows");
+    if (!rows.length) {
+      tb.innerHTML = "<tr><td colspan='8' class='mp-sub'>No reviews match those filters.</td></tr>";
+    } else {
+      tb.innerHTML = rows.map(function (r) {
+        var k = key(r), dec = decisions[k];
+        var txt = (r.title ? "<b>" + esc(r.title) + "</b> " : "") + esc(r.body || "");
+        var short = txt.length > 190 ? txt.slice(0, 190) + "…" : txt;
+        var thumb = r.img ? "<img class='mp-rev-thumb' src='" + esc(r.img) + "' alt='' loading='lazy' onerror=\"this.remove()\">" : "";
+        return "<tr>" +
+          "<td class='num' style='text-align:left;white-space:nowrap'>" + esc(r.date) + "</td>" +
+          "<td>" + esc(r.name || "A customer") + "</td>" +
+          "<td class='mp-rev-stars' title='" + r.rating + " of 5'>" + stars(r.rating) + "</td>" +
+          "<td class='mp-rev-cell'><div class='mp-rev-txt'>" + thumb + "<div>" + short + "</div></div>" +
+          (txt.length > 190 ? "<button class='mp-btn ghost mp-rev-more' type='button'>Read it all</button>" : "") + "</td>" +
+          "<td>" + esc(r.product || "—") + "</td>" +
+          "<td>" + (r.verified ? "Verified" : "—") + "</td>" +
+          "<td><span class='mp-rev-state " + (r.state === "Published" ? "pub" : "hid") + "'>" + esc(r.state) + "</span></td>" +
+          "<td class='mp-rev-act' data-k=\"" + esc(k) + "\">" +
+            "<button class='mp-btn ghost' data-act='keep'" + (dec === "keep" ? " disabled" : "") + ">Keep</button>" +
+            "<button class='mp-btn ghost' data-act='hide'" + (dec === "hide" ? " disabled" : "") + ">Hide</button>" +
+            "<button class='mp-btn ghost' data-act=''>Undo</button>" +
+          "</td></tr>";
+      }).join("");
+    }
+    var open = D.filter(function (r) { return !decisions[key(r)]; }).length;
+    document.getElementById("revCount").textContent =
+      rows.length + " of " + D.length + " reviews shown" + (open ? " · " + open + " with no call yet" : " · every one decided");
+    var badge = document.querySelector('[data-badge="reviews"]');
+    var alertN = D.filter(function (r) { return r.state === "Hidden" && !decisions[key(r)]; }).length;
+    if (badge) { badge.textContent = String(alertN); badge.hidden = !alertN; }
+  }
+
+  var tb = document.getElementById("revRows");
+  tb.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button");
+    if (!b) return;
+    if (b.classList.contains("mp-rev-more")) {
+      var host = b.parentNode.querySelector(".mp-rev-txt");
+      var row = D.filter(function (r) { return key(r) === b.closest("tr").querySelector(".mp-rev-act").dataset.k; })[0];
+      host.innerHTML = "<div>" + esc((row.title ? row.title + " — " : "") + " " + (row.body || "")) + "</div>";
+      b.remove();
+      return;
+    }
+    var cell = b.closest(".mp-rev-act");
+    if (!cell) return;
+    var k = cell.dataset.k, act = b.dataset.act;
+    var next = load();
+    if (act) next[k] = act; else delete next[k];
+    save(next); render();
+  });
+
+  document.querySelectorAll("#panel-reviews th.mp-sort").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var col = th.dataset.sort;
+      if (sort.col === col) sort.dir *= -1; else { sort.col = col; sort.dir = col === "date" ? -1 : 1; }
+      render();
+    });
+  });
+
+  ["revQ", "fRevDate", "fRevName", "fRevStars", "fRevHas", "fRevProd", "fRevVer", "fRevState", "fRevDec"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener(el.tagName === "SELECT" ? "change" : "input", render);
+  });
+
+  document.getElementById("revClear").addEventListener("click", function () {
+    ["revQ", "fRevDate", "fRevName", "fRevStars", "fRevHas", "fRevProd", "fRevVer", "fRevState", "fRevDec"].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.value = "";
+    });
+    render();
+  });
+
+  var csvBtn = document.getElementById("revCsv");
+  if (csvBtn) csvBtn.addEventListener("click", function () {
+    var decisions = load();
+    var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""').replace(/\n/g, " ") + '"'; };
+    var lines = ["Date,Customer,Rating,Title,Review,Product,Verified,State,Your Call,Photo"];
+    D.forEach(function (r) {
+      lines.push([r.date, r.name, r.rating, r.title, r.body, r.product, r.verified ? "Yes" : "No", r.state,
+        decisions[key(r)] || "", r.img].map(qq).join(","));
+    });
+    var blob = new Blob([lines.join("\n")], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "novapans-reviews.csv"; a.click();
+  });
+
+  if (tb) render();
 })();
 
 /* ---------------------------------------------------------------- orders */
@@ -837,6 +1071,20 @@ document.getElementById("skuSync").addEventListener("click", function () {
     load().forEach(function (o) { if (!seen[o.no]) out.push(o); });
     return out.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   }
+  function statusPill(raw){
+    var t = String(raw || "").toLowerCase();
+    var bits = t.split("/").map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!bits.length) return "<span class='mp-st muted'>—</span>";
+    return bits.map(function (b) {
+      var cls = "muted";
+      if (/paid|fulfilled\b|success|delivered|completed/.test(b) && !/partially|unfulfilled/.test(b)) cls = "ok";
+      if (/partially_fulfilled|partial|in_transit|shipped|in production|pending/.test(b)) cls = "wait";
+      if (/unfulfilled|authorized|on_hold|hold/.test(b)) cls = "warn";
+      if (/partially_refunded|refund|voided|cancelled|canceled|failed|expired/.test(b)) cls = "bad";
+      var label = b.replace(/_/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      return "<span class='mp-st " + cls + "'>" + label + "</span>";
+    }).join(" ");
+  }
   function render(){
     var q = (document.getElementById("ordQ").value || "").trim().toLowerCase();
     var source = all();
@@ -845,9 +1093,9 @@ document.getElementById("skuSync").addEventListener("click", function () {
       return (o.no + " " + o.who + " " + o.pan + " " + o.status).toLowerCase().indexOf(q) > -1;
     });
     document.getElementById("ordRows").innerHTML = rows.length ? rows.map(function (o) {
-      return "<tr><td class='mp-code'>" + o.no + "</td><td>" + o.date + "</td><td>" + o.who + "</td><td>" +
+      return "<tr><td class='mp-code'>" + o.no + "</td><td style='white-space:nowrap'>" + o.date + "</td><td>" + o.who + "</td><td>" +
         o.pan + "</td><td>" + (o.items ? o.items + (o.items === 1 ? " item" : " items") : "—") + "</td><td class='num'>" +
-        money(o.total) + "</td><td>" + o.status + "</td></tr>";
+        money(o.total) + "</td><td>" + statusPill(o.status) + "</td></tr>";
     }).join("") : "<tr><td colspan='7' class='mp-sub'>No orders match.</td></tr>";
     var stamp = SYNCED ? " · last synced " + new Date(SYNCED).toLocaleString("en-GB", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" }) : "";
     document.getElementById("ordCount").textContent = source.length + " orders from the store" + (load().length ? " and " + load().length + " added here" : "") + stamp;
