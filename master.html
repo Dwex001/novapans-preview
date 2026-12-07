@@ -35,9 +35,15 @@
   button.mp-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
   .mp-head{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
     padding:.8rem clamp(1rem,2vw,2.2rem);background:color-mix(in srgb,var(--ground) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .mp-brandline{display:flex;align-items:center;gap:.65rem;font-weight:800;letter-spacing:-.01em}
-  .mp-brandline img{width:28px;height:28px}
-  .mp-brandline span{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .mp-brandline{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:-.01em}
+  .mp-brandline img{width:30px;height:30px}
+  .mp-brandline span{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .mp-brandline .lockup{display:flex;align-items:baseline;gap:.24em;font-style:normal}
+  .mp-brandline .lockup i{font-style:normal;font-weight:800;letter-spacing:-.025em}
+  .mp-brandline .lockup em{font-style:normal;font-weight:800;letter-spacing:-.025em}
+  .lockup-brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:inherit}
+  .lockup-brand .lockup{display:flex;align-items:baseline;gap:.24em;font-family:inherit}
+  .lockup-brand .lockup b,.lockup-brand .lockup em{font-style:normal;font-weight:800;letter-spacing:-.03em;font-size:1.02rem}
   .mp-tabs{display:flex;gap:.3rem;flex-wrap:wrap}
   .mp-tab{font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:.42rem .9rem}
   .mp-tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
@@ -78,8 +84,8 @@
 <!-- ------------------------------------------------------------------ gate -->
 <div class="mp-gate" id="mpGate">
   <div class="mp-card">
-    <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="38" height="38"><span>NovaPans</span></a>
-    <h1>The Master Portal</h1>
+    <a class="brand lockup-brand" href="index.html"><img src="assets/logo.png" alt="" width="40" height="40"><span class="lockup"><b>NovaPans</b><em>Handpans</em></span></a>
+    <h1>Master Portal</h1>
     <p>Price list, every SKU. The visitor inbox. Every broken link on the site. One place, sales@novapans.com only.</p>
     <div class="mp-google" id="gsiSlot"></div>
     <p class="mp-note" id="gsiNote">Google sign-in is not connected to this page yet — it needs the portal's own Google client ID, tied to the store's domain.</p>
@@ -98,7 +104,7 @@
 <!-- ------------------------------------------------------------------ app -->
 <div id="mpApp" hidden>
   <header class="mp-head">
-    <div class="mp-brandline"><img src="assets/logo.png" alt="" width="28" height="28"><b>NovaPans</b><span>Master</span></div>
+    <div class="mp-brandline"><img src="assets/logo.png" alt="" width="30" height="30"><b class="lockup"><i>NovaPans</i><em>Handpans</em></b><span>Master Portal</span></div>
     <nav class="mp-tabs" role="tablist" aria-label="Master portal sections">
       <button class="mp-tab" type="button" role="tab" data-tab="skus" aria-selected="true">Price List</button>
       <button class="mp-tab" type="button" role="tab" data-tab="chat" aria-selected="false">Visitor Chat</button>
