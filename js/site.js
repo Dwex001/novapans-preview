@@ -168,19 +168,19 @@
     var outcomes = {
       g4n: {
         title: "Start With The Generation 4, Nine Notes",
-        body: "It is the pan the free lessons are written for, and the one most people keep even after they upgrade. From $859.",
-        cta: "See The 9-Note Pan", href: "product.html",
+        body: "It is the handpan the free lessons are written for, and the one most people keep even after they upgrade. From $859.",
+        cta: "See The 9-Note Handpan", href: "product.html",
         why: "Nine notes is enough for a first year of playing, and it is the same scale every lesson uses."
       },
       g4t: {
         title: "The Generation 4 With Twelve Notes",
         body: "Three extra notes an octave down, so you can hold a bass note under a melody. From $949.",
-        cta: "See The 12-Note Pan", href: "product.html",
+        cta: "See The 12-Note Handpan", href: "product.html",
         why: "The extra octave is the upgrade people notice most, and it costs $90 more."
       },
       g7: {
         title: "The Premium Handpan",
-        body: "Deeper, more overtones, tuned for longer sustain — the pan people record with. From $1,419, up to 21 notes.",
+        body: "Deeper, more overtones, tuned for longer sustain — the handpan people record with. From $1,419, up to 21 notes.",
         cta: "See the Premium Handpan", href: "product.html?model=g7",
         why: "At this budget you are paying for tuning work, not size."
       }
@@ -202,7 +202,7 @@
       var cta = document.getElementById("resCta");
       cta.textContent = o.cta;
       cta.href = o.href;
-      count.textContent = "Your pan";
+      count.textContent = "Your Handpan";
       bar.style.width = "100%";
       result.classList.add("show");
     }
@@ -231,12 +231,12 @@
       starter: {
         crumb: "Generation 4", title: "Generation 4 Handpan",
         price: "$859", priceNote: "9 or 12 notes, free worldwide shipping",
-        intro: "The pan most people start on. Bright, forgiving, and the one the free lessons are written for."
+        intro: "The handpan most people start on. Bright, forgiving, and the one the free lessons are written for."
       },
       premium: {
         crumb: "Premium Handpan", title: "Premium Handpan",
         price: "$1,419", priceNote: "9 to 25 notes, free worldwide shipping",
-        intro: "The premium tuning. More overtones, longer sustain, a deeper voice — the pan people record with."
+        intro: "The premium tuning. More overtones, longer sustain, a deeper voice — the handpan people record with."
       }
     };
 
@@ -676,7 +676,7 @@
       stage: 1,
       updated: "2026-12-05T23:40:00Z",
       lines: [
-        ["Pan", "Premium Handpan"],
+        ["Handpan", "Premium Handpan"],
         ["Finish", "Gold (polished)"],
         ["Scale", "D Hijaz"],
         ["Notes", "9 of 9"],
@@ -695,7 +695,7 @@
       stage: 4,
       updated: "2026-12-04T08:20:00Z",
       lines: [
-        ["Pan", "Generation 4 Handpan"],
+        ["Handpan", "Generation 4 Handpan"],
         ["Finish", "Blue + golden dimples"],
         ["Scale", "C Sabye"],
         ["Notes", "12"],
@@ -716,7 +716,7 @@
       stage: 5,
       updated: "2026-11-19T05:55:00Z",
       lines: [
-        ["Pan", "Premium Handpan"],
+        ["Handpan", "Premium Handpan"],
         ["Finish", "Silver (polished)"],
         ["Scale", "G Lake"],
         ["Notes", "9"],

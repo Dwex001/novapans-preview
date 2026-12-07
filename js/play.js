@@ -132,9 +132,12 @@
         '<stop offset="0" stop-color="#fbf6ea"/><stop offset="0.55" stop-color="#ded5c3"/>' +
         '<stop offset="1" stop-color="#8d8371"/></radialGradient>';
     host.appendChild(defs);
-    host.appendChild(el("circle", { cx: CX, cy: CY, r: 292, class: "vp-shell" }));
-    host.appendChild(el("circle", { cx: CX, cy: CY, r: 272, class: "vp-rim" }));
-    host.appendChild(el("circle", { cx: CX, cy: CY, r: 246, class: "vp-face" }));
+    /* the instrument itself: NovaPans' own photograph of a Premium Handpan */
+    host.appendChild(el("image", {
+      href: "assets/shop/premium/cut/gold-polished.webp",
+      x: 6, y: 6, width: 588, height: 588, class: "vp-photo",
+      preserveAspectRatio: "xMidYMid meet"
+    }));
 
     /* the ding */
     var ding = el("g", { class: "vp-field vp-ding", tabindex: "0", role: "button", "aria-label": "Ding, " + notes[0] });

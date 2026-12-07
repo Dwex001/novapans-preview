@@ -16,6 +16,7 @@ NAV = [
     ("shop.html", "Shop"),
     ("learn.html", "Learn"),
     ("reviews.html", "Reviews"),
+    ("story.html", "Story"),
     ("orders.html", "Support"),
 ]
 
@@ -70,7 +71,7 @@ MENU = {
 
 MOBILE_LINKS = [("All Handpans", "shop.html"), ("Accessories", "accessories.html"),
                 ("Learn The Handpan", "learn.html"), ("How To Choose", "choose.html"),
-                ("Handpan Videos", "videos.html"), ("The Virtual Handpan", "play.html"), ("The Journal", "blog.html"), ("Reviews", "reviews.html"),
+                ("Handpan Videos", "videos.html"), ("The Virtual Handpan", "play.html"), ("The Journal", "blog.html"), ("Reviews", "reviews.html"), ("Our Story", "story.html"),
                 ("Track An Order", "orders.html"), ("Questions", "faq.html"),
                 ("Returns", "returns.html"), ("Contact", "contact.html"), ("Cart", "cart.html")]
 
@@ -101,7 +102,7 @@ def header(current):
     <div class="header-cta">
       <a class="cart" href="cart.html" aria-label="Cart">{CART_ICON}<span>Cart (0)</span></a>
 {THEME_BUTTON}
-      <a class="btn small" href="index.html#finder">Find Your Pan</a>
+      <a class="btn small" href="index.html#finder">Find Your Handpan</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span class="menu-label">Menu</span><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -227,6 +228,58 @@ def lesson_block(groups):
     return "\n".join(out)
 
 
+
+SONGS = [
+    ("001", "Sam Maher's New York Subway Piece · Part I", "KVEra10lzeM"),
+    ("001", "Sam Maher's New York Subway Piece · Part III", "W2y7VHVb5fs"),
+    ("002", "Moonlight · Part I", "82Dx24UEx98"),
+    ("003", "Marcel Hutter · Part I", "C3Iu1ZViz9Y"),
+    ("003", "Marcel Hutter · Part II", "KYGbE5z_IeQ"),
+    ("003", "Marcel Hutter · Part III", "QFODHLZc7yY"),
+    ("004", "Kate Stone, Urban · Part I", "LD1GaN5tmSI"),
+]
+
+PATTERNS = [
+    ("001", "Pattern 001", "Ds8K609CCRo"),
+    ("002", "Pattern 002", "hPvscpDcuxo"),
+    ("003", "Pattern 003", "L5ObqhRf04c"),
+    ("013", "Pattern 013", "4Y6mcs2f13A"),
+    ("019", "Pattern 019", "-uLAwsLlLs0"),
+    ("022", "Pattern 022", "ybfLDRnYPqo"),
+    ("023", "Pattern 023", "-H6pNbXzHbk"),
+    ("024", "Pattern 024", "HSB35p5UZm8"),
+    ("025", "Pattern 025", "FDFAEV8oY-k"),
+    ("030", "Pattern 030", "UHLF18MmSs8"),
+    ("031", "Pattern 031", "o4tDIqSPIc0"),
+    ("032", "Pattern 032", "gjSJGwSm3lA"),
+    ("033", "Pattern 033", "9VfxCR9cgGI"),
+    ("034", "Pattern 034", "qG2bmwh2lVo"),
+    ("035", "Pattern 035", "RMW_W6iQ4vs"),
+    ("036", "Pattern 036", "BPy-TCZbU8w"),
+    ("037", "Pattern 037", "Xj3Y_zpvcME"),
+    ("038", "Pattern 038", "hwoYCoLEqVU"),
+    ("039", "Pattern 039", "cvWXlxEbuAg"),
+    ("040", "Pattern 040", "Oiih0Iqrl1c"),
+    ("041", "Pattern 041", "YLkXkGianpE"),
+    ("042", "Pattern 042", "y_eA1604c7w"),
+]
+
+SHORTS = [
+    ("001", "Pattern 1, Made Short", "Eu9mBF0ev0o"),
+    ("002", "Pattern 2, Made Short", "wcrWQOoOGAM"),
+    ("003", "Pattern 3, Made Short", "FM0WH0eO7g4"),
+]
+
+
+def series_block(items):
+    rows = "\n".join(
+        '          <li><a href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener">'
+        '<span class="no">%s</span><span>%s</span></a></li>' % (vid, num, title)
+        for num, title, vid in items
+    )
+    return '          <ul class="lesson-list">\n%s\n          </ul>' % rows
+
+
 def learn_body():
     left = lesson_block(LESSONS[:2])
     right = lesson_block(LESSONS[2:])
@@ -235,12 +288,12 @@ def learn_body():
 
   <section class="wrap page-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Learn</span></nav>
-    <p class="eyebrow">Free With Every Pan</p>
+    <p class="eyebrow">Free With Every Handpan</p>
     <h1>Learn The Handpan For Free</h1>
-    <p class="lede">I made sixteen films that take you from your first touch to playing riffs. They come free with the pan — no sign-up, no sheet music to read first. I still use them myself when I teach.</p>
+    <p class="lede">I made sixteen films that take you from your first touch to playing riffs. They come free with the handpan — no sign-up, no sheet music to read first. I still use them myself when I teach.</p>
     <div class="head-meta">
-      <span><b>16</b> Films In The Course</span>
-      <span><b>30</b> Patterns To Play</span>
+      <span><b>48</b> Films Across Four Series</span>
+      <span><b>42</b> Patterns To Play</span>
       <span><b>Free</b> App On iOS And Android</span>
       <span><b>Lifetime</b> Access</span>
     </div>
@@ -257,10 +310,74 @@ def learn_body():
     </div>
   </section>
 
+  <section class="section wrap" id="songs">
+    <div class="section-head">
+      <h2>Series Two: Songs</h2>
+      <p>The songs people ask for, broken into parts — play the melody and the pattern underneath it.</p>
+    </div>
+    <div class="course">
+      <div>
+        <div class="course-group">
+          <h3>Songs On The Handpan</h3>
+""" + series_block(SONGS) + """
+        </div>
+      </div>
+      <div>
+        <div class="course-group">
+          <h3>How To Use Them</h3>
+          <p class="small" style="max-width:36ch">Each song is cut into parts. Learn a part slowly, then play it against the backing in the same film. Every one is played on a nine-note D Kurd handpan, so it transfers to any of the five scales we sell.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="patterns">
+    <div class="section-head">
+      <h2>Series Three: Patterns</h2>
+      <p>Forty-two short studies so far — the fastest way from playing notes to playing music.</p>
+    </div>
+    <div class="course">
+      <div>
+        <div class="course-group">
+          <h3>Patterns 001 To 021</h3>
+""" + series_block(PATTERNS[:10]) + """
+        </div>
+      </div>
+      <div>
+        <div class="course-group">
+          <h3>Patterns 022 To 042</h3>
+""" + series_block(PATTERNS[10:]) + """
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="shorts">
+    <div class="section-head">
+      <h2>Series Four: Patterns, Made Short</h2>
+      <p>The same studies cut to the length of a scroll — one pattern, one take, no talking.</p>
+    </div>
+    <div class="course">
+      <div>
+        <div class="course-group">
+          <h3>Made Short</h3>
+""" + series_block(SHORTS) + """
+        </div>
+      </div>
+      <div>
+        <div class="course-group">
+          <h3>What They Are For</h3>
+          <p class="small" style="max-width:36ch">Use these as a warm-up or a memory aid: watch one before practice, then play it from the long film in Series Three once it is in your hands.</p>
+          <p class="small" style="max-width:36ch; margin-top:0.8rem"><a href="https://www.youtube.com/@NovaPansHandpans" style="color:var(--accent)">The Full Channel</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section wrap" id="app">
     <div class="section-head">
       <h2>The NovaPans App</h2>
-      <p>The whole Patterns series, free for the public — on your phone, next to the pan.</p>
+      <p>The whole Patterns series, free for the public — on your phone, next to the handpan.</p>
     </div>
     <div class="card-grid">
       <article class="card-soft">
@@ -272,7 +389,7 @@ def learn_body():
       <article class="card-soft">
         <span class="tag">Android</span>
         <h3>For Android</h3>
-        <p>The same library on Google Play. Free to use with or without a pan of your own.</p>
+        <p>The same library on Google Play. Free to use with or without a handpan of your own.</p>
         <a class="more" href="https://play.google.com/store/apps/details?id=com.novapan.app">Play Store Download</a>
       </article>
       <article class="card-soft">
@@ -284,69 +401,16 @@ def learn_body():
     </div>
   </section>
 
-  <section class="section wrap" id="patterns">
-    <div class="lv">
-      <div class="lv-copy">
-        <p class="eyebrow">After The Course</p>
-        <h2>Thirty Patterns To Play</h2>
-        <p>Once the touch technique is under your hands, patterns are where the playing starts to sound like music. Each one is filmed slowly enough to copy.</p>
-        <ul class="lv-list">
-          <li><a href="learn.html#patterns">The Pattern Videos</a></li>
-          <li><a href="https://www.youtube.com/@NovaPansHandpans">The YouTube Channel</a></li>
-          <li><a href="videos.html">Every Scale, Played</a></li>
-        </ul>
-      </div>
-      <figure class="video-card">
-        <button class="video-poster" id="learnPoster" type="button" aria-label="Play the first lesson">
-          <img src="https://i.ytimg.com/vi/btuzkq9ziwI/hqdefault.jpg" alt="">
-          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
-        </button>
-        <figcaption>
-          <b>Lesson 0.1, The Touch Technique</b>
-          <a href="https://www.youtube.com/watch?v=btuzkq9ziwI" target="_blank" rel="noopener">Watch On YouTube</a>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section wrap" id="pros">
-    <div class="section-head">
-      <h2>Learn With Pros</h2>
-      <p>Players who teach for a living — three different roads into the instrument, all of them played on a NovaPans.</p>
-    </div>
-    <div class="card-grid">
-      <article class="card-soft">
-        <span class="tag">Italy · Rhythm And Groove</span>
-        <h3>Gabriele Pollina</h3>
-        <p>Busks, tours and teaches a masterclass on rhythm and style. “Exploration” and “Clessidra” were both played on a NovaPans.</p>
-        <a class="more" href="https://www.corsohandpan.com/en/masterclass-ritmi" target="_blank" rel="noopener">His Masterclass</a>
-      </article>
-      <article class="card-soft">
-        <span class="tag">Romania · Tone And Silence</span>
-        <h3>Nadayana</h3>
-        <p>Handpan and gong, albums and retreats. If you play slowly and want the sustain to carry, start here.</p>
-        <a class="more" href="https://www.nadayana.com/" target="_blank" rel="noopener">His Retreats And Albums</a>
-      </article>
-      <article class="card-soft">
-        <span class="tag">Reviews And First Steps</span>
-        <h3>Musical Molly Khan</h3>
-        <p>Buys the pans with her own money, opens them on camera and says what a beginner needs to hear first.</p>
-        <a class="more" href="https://www.youtube.com/watch?v=y2FpYmQuGT0" target="_blank" rel="noopener">Her First-Pan Film</a>
-      </article>
-    </div>
-    <p class="small" style="margin-top:1.6rem">Want names to watch rather than lessons to follow? <a href="index.html#players">Those Who Play NovaPans</a> is the wall.</p>
-  </section>
-
   <section class="section band tint">
     <div class="wrap" style="display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap">
       <div>
-        <p class="eyebrow">Then Choose The Pan</p>
-        <h2>Hear It First, Then Own It</h2>
-        <p class="lede" style="margin-top:0.8rem">Every scale in the shop has its own film, played on the pan you would be buying.</p>
+        <p class="eyebrow">Then Choose The Handpan</p>
+        <h2>Hear It First</h2>
+        <p class="lede" style="margin-top:0.8rem">Every scale in the NovaPans store has its own video, each with its own unique story.</p>
       </div>
       <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
-        <a class="btn" href="index.html#finder">Find Your Pan</a>
-        <a class="btn ghost" href="product.html">See The Pans</a>
+        <a class="btn" href="index.html#finder">Find Your Handpan</a>
+        <a class="btn ghost" href="product.html">See The Handpans</a>
       </div>
     </div>
   </section>
@@ -386,7 +450,7 @@ def videos_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Videos</span></nav>
     <p class="eyebrow">Every Scale, Played</p>
     <h1>Handpan Videos</h1>
-    <p class="lede">Every scale I sell, filmed on the pan itself — nine notes, no studio trickery. Press one and listen for the sustain before you choose. Want to try the layout yourself? <a href="play.html">Play the virtual handpan</a>.</p>
+    <p class="lede">Every scale I sell, filmed on the handpan itself — nine notes, no studio trickery. Press one and listen for the sustain before you choose. Want to try the layout yourself? <a href="play.html">Play the virtual handpan</a>.</p>
   </section>
 
   <section class="section wrap">
@@ -524,7 +588,7 @@ def videos_body():
       <p>Three questions, and the finder picks the model and note count for the way you play.</p>
     </div>
     <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
-      <a class="btn" href="index.html#finder">Find Your Pan</a>
+      <a class="btn" href="index.html#finder">Find Your Handpan</a>
       <a class="btn ghost" href="choose.html">How To Choose</a>
       <a class="btn ghost" href="learn.html">Learn It Free</a>
     </div>
@@ -543,7 +607,7 @@ def play_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="learn.html">Learn</a> <span>/</span> <span>The Virtual Handpan</span></nav>
     <p class="eyebrow">Play It In The Browser</p>
     <h1>The Virtual Handpan</h1>
-    <p class="lede">Every scale in the shop, on a pan you can tap right now. Pick the scale, then play the fields with your fingers — the ding in the middle, the notes around it.</p>
+    <p class="lede">Every scale in the shop, on a handpan you can tap right now. Pick the scale, then play the fields with your fingers — the ding in the middle, the notes around it.</p>
     <div class="head-meta">
       <span><b>9</b> Notes Per Scale</span>
       <span><b>7</b> Scales</span>
@@ -570,7 +634,7 @@ def play_body():
       </div>
 
       <p class="vp-hint">Tap a field, drag across several, or use the number keys — 1 to 8 for the ring, 0 for the ding. Headphones make the low notes easier to hear.</p>
-      <p class="vp-fine">The voice here is synthesised in your browser, as a sketch of the real pan. <a href="videos.html">Hear the real instruments</a> — every scale has its own film on the pan you would be buying.</p>
+      <p class="vp-fine">The voice here is synthesised in your browser, as a sketch of the real handpan. <a href="videos.html">Hear the real instruments</a> — every scale has its own film on the handpan you would be buying.</p>
     </div>
   </section>
 
@@ -581,7 +645,7 @@ def play_body():
         <h2>Own The Real Thing</h2>
         <p class="lede" style="margin-top:0.8rem">Same scale, same layout, tuned by hand and built to order in 2–3 weeks.</p>
       </div>
-      <a class="btn" href="shop.html">See The Pans</a>
+      <a class="btn" href="shop.html">See The Handpans</a>
     </div>
   </section>
 
@@ -606,7 +670,7 @@ def choose_body():
   <section class="section wrap">
     <div class="prose">
       <h2>1. The Scale</h2>
-      <p>The scale is the set of notes the pan is tuned to, and it decides the mood more than the price does. If you are still torn, almost everyone is happy starting on one of the two most popular scales — Kurd or Amara.</p>
+      <p>The scale is the set of notes the handpan is tuned to, and it decides the mood more than the price does. If you are still torn, almost everyone is happy starting on one of the two most popular scales — Kurd or Amara.</p>
       <p>Prefer to hear the difference first? Every scale in the shop has its own film on the <a href="videos.html">videos page</a>.</p>
 
       <h2>2. The Key</h2>
@@ -621,7 +685,7 @@ def choose_body():
       <article class="card-soft">
         <span class="tag">Starter</span>
         <h3>Generation 4</h3>
-        <p>Bright, forgiving, and the pan the free lessons are written for. Full scale, pitch bends and sustain, with 28 finishes and nine or twelve notes.</p>
+        <p>Bright, forgiving, and the handpan the free lessons are written for. Full scale, pitch bends and sustain, with 28 finishes and nine or twelve notes.</p>
         <div class="card-foot"><a class="more" href="product.html">See The Gen 4</a><span class="card-art" aria-hidden="true"><img src="assets/cut/silver-gd.webp" alt="" width="78" height="78" loading="lazy"></span></div>
       </article>
       <article class="card-soft">
@@ -633,14 +697,14 @@ def choose_body():
       <article class="card-soft">
         <span class="tag">If You Are Torn</span>
         <h3>Our Advice</h3>
-        <p>On a budget, take the Generation 4. With a couple of hundred more to spend, the Premium is the pan people keep for life.</p>
+        <p>On a budget, take the Generation 4. With a couple of hundred more to spend, the Premium is the handpan people keep for life.</p>
         <div class="card-foot"><a class="more" href="index.html#finder">Let The Finder Decide</a><span class="card-art duo" aria-hidden="true"><img src="assets/cut/silver-gd.webp" alt="" width="78" height="78" loading="lazy"><img src="assets/cut/g7-silver-polished.webp" alt="" width="78" height="78" loading="lazy"></span></div>
       </article>
     </div>
 
     <div class="prose" style="margin-top:2.4rem">
       <h2>4. The Size</h2>
-      <p>Size barely mattered until the mini handpan arrived in October 2024. It is 3–4 cm smaller across than a full pan and keeps the same projection, sustain and resonance — useful for smaller players, or for a pan that travels.</p>
+      <p>Size barely mattered until the mini handpan arrived in October 2024. It is 3–4 cm smaller across than a full handpan and keeps the same projection, sustain and resonance — useful for smaller players, or for a handpan that travels.</p>
       <p>Still unsure? <a href="contact.html">Ask us</a> and we will tell you what we would pick for the way you play.</p>
     </div>
   </section>
@@ -650,9 +714,9 @@ def choose_body():
       <div>
         <p class="eyebrow">Three Questions Instead</p>
         <h2>Not Sure Yet?</h2>
-        <p class="lede" style="margin-top:0.8rem">Answer three questions about your playing and your budget, and the finder puts you on one pan.</p>
+        <p class="lede" style="margin-top:0.8rem">Answer three questions about your playing and your budget, and the finder puts you on one handpan.</p>
       </div>
-      <a class="btn" href="index.html#finder">Find Your Pan</a>
+      <a class="btn" href="index.html#finder">Find Your Handpan</a>
     </div>
   </section>
 
@@ -669,7 +733,7 @@ def reviews_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Reviews</span></nav>
     <p class="eyebrow">209 Verified Owners</p>
     <h1>What Owners Say</h1>
-    <p class="lede">Judge.me collects these from people who bought a pan from me. The average has held at 4.99 out of 5 across 209 reviews — I read every one.</p>
+    <p class="lede">Judge.me collects these from people who bought a handpan from me. The average has held at 4.99 out of 5 across 209 reviews — I read every one.</p>
   </section>
 
   <section class="section wrap">
@@ -707,23 +771,23 @@ def reviews_body():
 # ---------------------------------------------------------------- FAQ
 FAQS = [
     ("How Long Until My Handpan Arrives?",
-     "Production takes two to three weeks, then shipping is free worldwide. You are not buying stock off a shelf — the pan is tuned for you and then sent."),
+     "Production takes two to three weeks, then shipping is free worldwide. You are not buying stock off a shelf — the handpan is tuned for you and then sent."),
     ("Do I Need To Read Music?",
      "No. The free sixteen-film course starts with the touch technique and the layout of the scale, and the app holds the patterns you can copy by eye."),
     ("Nine Notes Or More?",
      "Nine is enough for a first year of playing and is the layout every lesson uses. The Generation 4 comes in nine or twelve notes; the Premium goes from nine up to twenty-five."),
     ("432 Hz Or 440 Hz?",
-     "Both are offered, and you choose at checkout. The pan is tuned to your choice before it is packed — 440 Hz matches most recordings, 432 Hz is the calmer tuning many players prefer."),
+     "Both are offered, and you choose at checkout. The handpan is tuned to your choice before it is packed — 440 Hz matches most recordings, 432 Hz is the calmer tuning many players prefer."),
     ("What Comes In The Box?",
      "A padded softcase with backpack straps, a folding stool at playing height, a handpan stand, a cleaning cloth with care notes, a busking and recording microphone, and five entries in the NovaPans raffle."),
     ("Can I Choose The Finish?",
-     "Yes. The Generation 4 has 28 finishes and the Premium has 13, all shown on the product page. Where a finish has been photographed, the gallery swaps to that pan."),
+     "Yes. The Generation 4 has 28 finishes and the Premium has 13, all shown on the product page. Where a finish has been photographed, the gallery swaps to that handpan."),
     ("Is It Tuned Before It Ships?",
-     "Every pan is hand-tuned and played through its full scale by the tuner before it is packed."),
+     "Every handpan is hand-tuned and played through its full scale by the tuner before it is packed."),
     ("Do You Ship To My Country?",
      "Shipping is free worldwide. Local duties and taxes are set by your country rather than by us — ask and we will tell you what other buyers in your country have paid."),
     ("What If It Is Not Right For Me?",
-     "Returns are accepted on unplayed pans within the window set out in the returns policy on the live store."),
+     "Returns are accepted on unplayed handpans within the window set out in the returns policy on the live store."),
 ]
 
 
@@ -768,7 +832,7 @@ def contact_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Contact</span></nav>
     <p class="eyebrow">A Person, Not A Bot</p>
     <h1>Talk To Us</h1>
-    <p class="lede">Scale, key, shipping, or a pan that has been played for years and needs advice — ask. Most questions are answered the same day.</p>
+    <p class="lede">Scale, key, shipping, or a handpan that has been played for years and needs advice — ask. Most questions are answered the same day.</p>
   </section>
 
   <section class="section wrap">
@@ -802,12 +866,12 @@ def contact_body():
         <div class="card-soft">
           <span class="tag">Orders</span>
           <h3>An Order Already Placed</h3>
-          <p>Questions about a pan in production or on its way.</p>
+          <p>Questions about a handpan in production or on its way.</p>
           <a class="more" href="contact.html">Ask About An Order</a>
         </div>
         <div class="card-soft">
           <span class="tag">Before You Buy</span>
-          <h3>Choosing A Pan</h3>
+          <h3>Choosing A Handpan</h3>
           <p>Most of the choosing questions are already answered in one place.</p>
           <a class="more" href="choose.html">How To Choose</a>
         </div>
@@ -852,9 +916,9 @@ def orders_body():
 
   <section class="wrap page-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Orders</span></nav>
-    <p class="eyebrow">Track Your Pan</p>
+    <p class="eyebrow">Track Your Handpan</p>
     <h1>Where Is My Order?</h1>
-    <p class="lede">Every pan is built to order, so the wait is real — two to three weeks in the workshop. Follow it stage by stage from the moment you pay to the knock at the door.</p>
+    <p class="lede">Every handpan is built to order, so the wait is real — two to three weeks in the workshop. Follow it stage by stage from the moment you pay to the knock at the door.</p>
   </section>
 
   <section class="section wrap">
@@ -902,7 +966,7 @@ __STAGES__
   <section class="section wrap">
     <div class="section-head">
       <h2>Something Wrong With It?</h2>
-      <p>A pan that has not moved in a week, the wrong scale, a courier that missed you — tell us and it is sorted.</p>
+      <p>A handpan that has not moved in a week, the wrong scale, a courier that missed you — tell us and it is sorted.</p>
     </div>
     <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
       <a class="btn" href="contact.html">Contact Us About An Order</a>
@@ -912,6 +976,62 @@ __STAGES__
 
 </main>
 """.replace("__STAGES__", stage_html())
+
+
+
+# ---------------------------------------------------------------- Story
+def story_body():
+    return """
+<main>
+
+  <section class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Our Story</span></nav>
+    <p class="eyebrow">Since 2016</p>
+    <h1>Making The Handpan Ordinary</h1>
+    <p class="lede">A handpan used to be an instrument you saw in a video and never touched. Our whole job since 2016 has been to change that — to put a real, well-tuned pan within reach of anyone who wants one.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="story-grid">
+      <div class="prose">
+        <h2>It Started With A Price</h2>
+        <p>In 2016 a decent handpan cost more than a used car. The instrument had become something to admire in videos rather than something to own and play. We thought that was backwards: the handpan is one of the easiest instruments in the world to pick up, and one of the hardest to buy.</p>
+        <p>So NovaPans was built around a single, stubborn idea — make the handpan accessible and affordable to the greater public, and keep it that way.</p>
+
+        <h2>How The Price Stays Down</h2>
+        <p>Most handpans are made in tiny batches and sold through layers of dealers, and the price reflects that. We build in volume, tune every pan ourselves, and sell directly. There is no showroom and no middleman between the workshop and your door.</p>
+        <p>That is why the same nine notes cost $859 here rather than $2,000 and up elsewhere — not because something is missing from the pan, but because nothing is added to the price.</p>
+
+        <h2>What Never Gets Cut</h2>
+        <p>Stainless steel, hand tuning, a full scale played through before packing, free shipping worldwide, and a twenty-eight-finish catalogue on the starter model alone. Cheaper, not lesser.</p>
+        <p>And the teaching stays free — four series of films, the app, the patterns and the songs, whether or not you ever buy from us.</p>
+      </div>
+
+      <aside class="story-facts">
+        <div class="card-soft"><span class="tag">Players</span><h3>5,000+ Since 2016</h3><p>People who bought a pan and learned on it.</p></div>
+        <div class="card-soft"><span class="tag">Rating</span><h3>4.99 Out Of 5</h3><p>From 209 verified reviews, collected by Judge.me.</p></div>
+        <div class="card-soft"><span class="tag">Price</span><h3>From $859</h3><p>Free worldwide shipping, built in two to three weeks.</p></div>
+        <div class="card-soft"><span class="tag">Lessons</span><h3>Always Free</h3><p>Forty-eight films across four series, plus the app.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section band tint">
+    <div class="wrap" style="display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap">
+      <div>
+        <p class="eyebrow">The Point Of All Of It</p>
+        <h2>An Instrument For Everyone</h2>
+        <p class="lede" style="margin-top:0.8rem">Not a collector's piece, not a ceremony prop — a pan you can own, play badly at first, and keep for years.</p>
+      </div>
+      <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+        <a class="btn" href="shop.html">See The Handpans</a>
+        <a class="btn ghost" href="learn.html">Start Learning</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+"""
 
 
 
@@ -930,7 +1050,7 @@ def shop_body():
   <section class="section wrap" id="starter">
     <div class="section-head">
       <h2>Generation 4, Starter</h2>
-      <p>From $859. Bright, forgiving, and the pan the free lessons are written for. Nine or twelve notes.</p>
+      <p>From $859. Bright, forgiving, and the handpan the free lessons are written for. Nine or twelve notes.</p>
     </div>
     <div class="colour-grid" id="starterGrid"></div>
     <p class="small" style="margin-top:1rem">28 finishes in the catalogue — every one shown here has its own photograph.</p>
@@ -947,10 +1067,10 @@ def shop_body():
   <section class="section wrap">
     <div class="section-head">
       <h2>Not Sure Which?</h2>
-      <p>Three questions about your playing and your budget, and the finder puts you on one pan.</p>
+      <p>Three questions about your playing and your budget, and the finder puts you on one handpan.</p>
     </div>
     <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
-      <a class="btn" href="index.html#finder">Find Your Pan</a>
+      <a class="btn" href="index.html#finder">Find Your Handpan</a>
       <a class="btn ghost" href="choose.html">How To Choose</a>
       <a class="btn ghost" href="accessories.html">See Accessories</a>
     </div>
@@ -968,9 +1088,9 @@ def accessories_body():
 
   <section class="wrap page-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <span>Accessories</span></nav>
-    <p class="eyebrow">Where The Pan Goes</p>
+    <p class="eyebrow">Where The Handpan Goes</p>
     <h1>Handpan Accessories</h1>
-    <p class="lede">The case, the paper, the microphone — the things that make a pan travel and record. Every pan already ships with a softcase, a stool, a stand, a cloth and a mic.</p>
+    <p class="lede">The case, the paper, the microphone — the things that make a handpan travel and record. Every handpan already ships with a softcase, a stool, a stand, a cloth and a mic.</p>
   </section>
 
   <section class="section wrap">
@@ -980,7 +1100,7 @@ def accessories_body():
   <section class="section wrap">
     <div class="reviews-band" style="border-top:1px solid var(--line); border-bottom:0">
       <p><strong>70% off a hardcase</strong> when it is bought with any handpan.</p>
-      <a class="btn ghost" href="shop.html">See The Pans</a>
+      <a class="btn ghost" href="shop.html">See The Handpans</a>
     </div>
   </section>
 
@@ -1015,15 +1135,15 @@ def policy_body(title, lede, rows):
 
 
 RETURNS_ROWS = [
-    ("Return Window", "Request a return within 30 days of receiving the pan. Write to us first and we arrange the rest."),
-    ("Condition", "The pan comes back unplayed, in the case it arrived in. If something is wrong with the tuning, tell us — that is on us, not on the 30 days."),
-    ("Refunds", "The refund goes back to the way you paid, once the pan is with us again. Shipping back is at cost unless the fault was ours."),
+    ("Return Window", "Request a return within 30 days of receiving the handpan. Write to us first and we arrange the rest."),
+    ("Condition", "The handpan comes back unplayed, in the case it arrived in. If something is wrong with the tuning, tell us — that is on us, not on the 30 days."),
+    ("Refunds", "The refund goes back to the way you paid, once the handpan is with us again. Shipping back is at cost unless the fault was ours."),
     ("Customs And Duties", "If an unforeseen customs charge appears on delivery, send us the receipt and we reimburse it in full."),
-    ("Something Damaged", "Send a photograph of the pan and the packaging within 48 hours of delivery and we replace or repair it."),
+    ("Something Damaged", "Send a photograph of the handpan and the packaging within 48 hours of delivery and we replace or repair it."),
 ]
 
 PRIVACY_ROWS = [
-    ("What We Keep", "Your name, address, email and the details of your order, so the pan can be built, shipped and supported."),
+    ("What We Keep", "Your name, address, email and the details of your order, so the handpan can be built, shipped and supported."),
     ("What We Do Not Keep", "No card numbers and no passwords. Payment is handled by the payment provider, and we never see the card."),
     ("Marketing", "You are on the list only if you asked to be. Every message has a way off it."),
     ("Your Data", "Ask and we will show you what we hold, correct it, or delete what the law lets us delete."),
@@ -1031,7 +1151,7 @@ PRIVACY_ROWS = [
 ]
 
 TERMS_ROWS = [
-    ("The Pans", "Every pan is built to order and hand-tuned. Two to three weeks is the normal production time; a rare key can take longer and we will tell you."),
+    ("The Handpans", "Every handpan is built to order and hand-tuned. Two to three weeks is the normal production time; a rare key can take longer and we will tell you."),
     ("Prices", "Prices are shown in US dollars and include free worldwide shipping. Local duties are set by your country."),
     ("Orders", "An order is accepted when it is confirmed by email. If a finish turns out to be unavailable we offer the nearest, or refund it."),
     ("Returns", "The 30-day window and its conditions are set out on the returns page."),
@@ -1048,7 +1168,7 @@ def cart_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Cart</span></nav>
     <p class="eyebrow">Your Cart</p>
     <h1>Cart</h1>
-    <p class="lede">A design mock: nothing here charges anything. On the live store this page holds the pan you configured, with shipping and duties before you pay.</p>
+    <p class="lede">A design mock: nothing here charges anything. On the live store this page holds the handpan you configured, with shipping and duties before you pay.</p>
   </section>
 
   <section class="section wrap">
@@ -1057,14 +1177,14 @@ def cart_body():
         <h2>Your Cart Is Empty</h2>
         <p>Pick a model, a finish and a scale, and it lands here.</p>
         <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-top:1.2rem">
-          <a class="btn" href="shop.html">See The Pans</a>
+          <a class="btn" href="shop.html">See The Handpans</a>
           <a class="btn ghost" href="accessories.html">See Accessories</a>
         </div>
       </div>
       <div class="cart-lines">
-        <h3>A Pan In The Cart Looks Like This</h3>
+        <h3>A Handpan In The Cart Looks Like This</h3>
         <ul class="order-lines">
-          <li><span>Pan</span><span>Premium Handpan</span></li>
+          <li><span>Handpan</span><span>Premium Handpan</span></li>
           <li><span>Finish</span><span>Gold (Polished)</span></li>
           <li><span>Scale</span><span>D Hijaz</span></li>
           <li><span>Notes</span><span>9</span></li>
@@ -1072,7 +1192,7 @@ def cart_body():
           <li><span>Shipping</span><span>Free worldwide</span></li>
         </ul>
         <div class="cart-total"><span>Total</span><b>$1,419</b></div>
-        <a class="btn" href="product.html?model=premium" style="width:100%">Configure A Pan</a>
+        <a class="btn" href="product.html?model=premium" style="width:100%">Configure A Handpan</a>
       </div>
     </div>
   </section>
@@ -1086,7 +1206,7 @@ if __name__ == "__main__":
          "Sixteen free handpan lessons, the NovaPans app, sheet music and thirty patterns. Learn the touch technique before you buy.",
          "learn.html", learn_body())
     page("videos.html", "Handpan Videos — Every Scale, Played | NovaPans",
-         "Hear every handpan scale we sell, filmed on the pans themselves. D Hijaz, C Sabye, D Sabye, G Lake, B Natural Minor, F# Pygmy, G# Kurd and F Halcyon.",
+         "Hear every handpan scale we sell, filmed on the handpans themselves. D Hijaz, C Sabye, D Sabye, G Lake, B Natural Minor, F# Pygmy, G# Kurd and F Halcyon.",
          "videos.html", videos_body())
     page("play.html", "The Virtual Handpan — Play Every Scale | NovaPans",
          "Play every NovaPans scale in the browser: tap the fields, switch scales, try 440 or 432 Hz.",
@@ -1114,6 +1234,9 @@ if __name__ == "__main__":
          "Follow your handpan from the workshop to your door, stage by stage.",
          "orders.html", orders_body())
 
+    page("story.html", "Our Story — Making The Handpan Ordinary | NovaPans Handpans",
+         "Since 2016 NovaPans has worked to make the handpan accessible and affordable — built in volume, tuned by hand and sold directly.",
+         "story.html", story_body())
     page("shop.html", "All Handpans — Every Finish | NovaPans Handpans",
          "Every NovaPans finish with its own photograph, across the Generation 4 and the Premium Handpan.",
          "shop.html", shop_body())
