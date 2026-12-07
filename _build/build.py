@@ -1250,7 +1250,7 @@ def shop_body():
       <section class="shop-cat" id="starter">
         <div class="shop-cat-head">
           <h2>Starter Handpans</h2>
-          <span class="sales">5,000+ Sold Since 2016</span>
+          <span class="sales">Part Of 5,000+ Players Since 2016</span>
         </div>
         <p class="shop-cat-copy">From $859. Bright, forgiving, and the handpan the free lessons are written for. Nine or twelve notes.</p>
         <a class="btn small" href="product.html?model=starter">Go To Product Page</a>
@@ -1271,7 +1271,7 @@ def shop_body():
       <section class="shop-cat" id="premium">
         <div class="shop-cat-head">
           <h2>Premium Handpans</h2>
-          <span class="sales">5,000+ Sold Since 2016</span>
+          <span class="sales">Part Of 5,000+ Players Since 2016</span>
         </div>
         <p class="shop-cat-copy">From $1,419. Stainless steel, longer sustain, more overtones — nine notes up to twenty-five.</p>
         <a class="btn small" href="product.html?model=g7">Go To Product Page</a>
