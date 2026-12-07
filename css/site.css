@@ -270,6 +270,8 @@ table.compare tr:last-child td, table.compare tr:last-child th { border-bottom: 
 
 /* comparison */
 .cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 0.4rem + 2vw, 2.4rem); }
+.cmp--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; margin-inline: auto; gap: clamp(1.6rem, 0.8rem + 4vw, 4rem); }
+.cmp--two .cmp-pan { width: min(100%, 13rem); }
 .cmp-col { border-top: 1px solid var(--line); padding-top: 1.3rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
 .cmp-col.hi { border-top-color: var(--accent); }
 .cmp-col h3 { font-family: var(--display); font-size: clamp(1.22rem, 1.05rem + 0.55vw, 1.5rem); font-weight: 700; letter-spacing: -0.03em; }
