@@ -67,7 +67,7 @@
   }
 
   /* ---------- sound ---------- */
-  var AC = null, master = null, verb = null, verbGain = null;
+  var AC = null, master = null, verb = null, verbGain = null, FX = null;
 
   /* ---------- the real voice: D W's own note files ----------
      Each file is one struck field of a NovaPans. A note is played by the
@@ -150,7 +150,60 @@
       comp.attack.value = 0.003;
       comp.release.value = 0.25;
       comp.connect(AC.destination);
-      master.connect(comp);
+
+      /* master -> tremolo -> dry + effect sends -> limiter */
+      FX = {};
+      var trem = AC.createGain(); trem.gain.value = 1;
+      master.connect(trem);
+      var lfo = AC.createOscillator(), depth = AC.createGain();
+      lfo.frequency.value = 4.5; depth.gain.value = 0;
+      lfo.connect(depth); depth.connect(trem.gain); lfo.start();
+      FX.trem = depth;
+
+      var dry = AC.createGain(); dry.gain.value = 1;
+      trem.connect(dry); dry.connect(comp);
+
+      /* room */
+      var rv = AC.createGain(); rv.gain.value = 0;
+      var conv = AC.createConvolver();
+      var rlen = Math.floor(AC.sampleRate * 2.2);
+      var rbuf = AC.createBuffer(2, rlen, AC.sampleRate);
+      for (var c2 = 0; c2 < 2; c2++) {
+        var dd = rbuf.getChannelData(c2);
+        for (var j = 0; j < rlen; j++) dd[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / rlen, 3);
+      }
+      conv.buffer = rbuf;
+      trem.connect(rv); rv.connect(conv); conv.connect(comp);
+      FX.reverb = rv;
+
+      /* delay */
+      var ds = AC.createGain(); ds.gain.value = 0;
+      var dl = AC.createDelay(1.0); dl.delayTime.value = 0.3;
+      var fb = AC.createGain(); fb.gain.value = 0.34;
+      trem.connect(ds); ds.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(comp);
+      FX.delay = ds;
+
+      /* chorus */
+      var cs = AC.createGain(); cs.gain.value = 0;
+      var cd = AC.createDelay(0.1); cd.delayTime.value = 0.022;
+      var clfo = AC.createOscillator(), cdepth = AC.createGain();
+      clfo.frequency.value = 0.55; cdepth.gain.value = 0.004;
+      clfo.connect(cdepth); cdepth.connect(cd.delayTime); clfo.start();
+      trem.connect(cs); cs.connect(cd); cd.connect(comp);
+      FX.chorus = cs;
+
+      /* drive */
+      var drs = AC.createGain(); drs.gain.value = 0;
+      var shaper = AC.createWaveShaper();
+      var curve = new Float32Array(1024);
+      for (var k2 = 0; k2 < curve.length; k2++) {
+        var xx = k2 / (curve.length - 1) * 2 - 1;
+        curve[k2] = Math.tanh(xx * 2.4);
+      }
+      shaper.curve = curve;
+      var tone = AC.createBiquadFilter(); tone.type = "lowpass"; tone.frequency.value = 5200;
+      trem.connect(drs); drs.connect(shaper); shaper.connect(tone); tone.connect(comp);
+      FX.drive = drs;
 
       /* a small, warm room: exponentially decaying noise as the impulse */
       verb = AC.createConvolver();
@@ -266,9 +319,15 @@
   /* the nine regions of the photograph itself, clockwise from the top:
      ding, then T, TR, R, BR, B, BL, L, TL (600-unit space) */
   var POS = [
-    [300, 225, 54],
-    [300, 90, 40], [465, 150, 44], [510, 265, 46], [455, 400, 48],
-    [295, 470, 52], [125, 370, 50], [95, 235, 46], [170, 120, 42]
+    [300, 232, 54],
+    [300, 95, 40], [465, 155, 44], [510, 268, 46], [455, 402, 48],
+    [295, 472, 52], [125, 372, 50], [95, 237, 46], [170, 122, 42]
+  ];
+  /* the same nine regions on the Mini photograph */
+  var POS_MINI = [
+    [300, 240, 58],
+    [245, 78, 40], [400, 98, 42], [490, 185, 42], [495, 335, 44],
+    [355, 450, 48], [155, 415, 46], [65, 265, 46], [122, 130, 42]
   ];
 
   function el(tag, attrs) {
@@ -280,8 +339,9 @@
   function draw() {
     var notes = currentNotes();
     host.innerHTML = "";
+    var mini = state.size === "mini";
+    var pos = mini ? POS_MINI : POS;
     var root = el("g", {});
-    if (state.size === "mini") root.setAttribute("transform", "translate(300 300) scale(0.84) translate(-300 -300)");
     host.appendChild(root);
     var defs = el("defs", {});
     defs.innerHTML =
@@ -300,24 +360,24 @@
     root.appendChild(defs);
     /* the instrument itself: NovaPans' own photograph of a Premium Handpan */
     root.appendChild(el("image", {
-      href: "assets/shop/premium/cut/gold-polished.webp",
+      href: mini ? "assets/shop/premium/cut/mini-handpan.webp" : "assets/shop/premium/cut/gold-polished.webp",
       x: 6, y: 6, width: 588, height: 588, class: "vp-photo",
       preserveAspectRatio: "xMidYMid meet"
     }));
 
     /* the ding */
     var ding = el("g", { class: "vp-field vp-ding", tabindex: "0", role: "button", "aria-label": "Ding, " + notes[0] });
-    ding.appendChild(el("circle", { cx: POS[0][0], cy: POS[0][1], r: POS[0][2] + 4, class: "vp-hit" }));
-    ding.appendChild(el("circle", { cx: POS[0][0], cy: POS[0][1], r: POS[0][2], class: "vp-bowl" }));
-    var dt = el("text", { x: POS[0][0], y: POS[0][1] + 7, class: "vp-note", "text-anchor": "middle" });
+    ding.appendChild(el("circle", { cx: pos[0][0], cy: pos[0][1], r: pos[0][2] + 4, class: "vp-hit" }));
+    ding.appendChild(el("circle", { cx: pos[0][0], cy: pos[0][1], r: pos[0][2], class: "vp-bowl" }));
+    var dt = el("text", { x: pos[0][0], y: pos[0][1] + 7, class: "vp-note", "text-anchor": "middle" });
     dt.textContent = notes[0];
     ding.appendChild(dt);
     root.appendChild(ding);
 
     /* the tone fields, all the way round */
     for (var i = 1; i < notes.length; i++) {
-      var pos = POS[i] || [CX, CY, FIELD];
-      var x = pos[0], y = pos[1], rad = pos[2];
+      var pp = pos[i] || [CX, CY, FIELD];
+      var x = pp[0], y = pp[1], rad = pp[2];
       var g = el("g", { class: "vp-field", tabindex: "0", role: "button", "aria-label": notes[i] });
       g.appendChild(el("circle", { cx: x, cy: y, r: rad + 4, class: "vp-hit" }));
       g.appendChild(el("circle", { cx: x, cy: y, r: rad, class: "vp-bowl" }));
@@ -368,6 +428,10 @@
   var keyBar = document.getElementById("vpKeys");
   var sizeBar = document.getElementById("vpSize");
   var songBtn = document.getElementById("vpSong");
+  var fxBar = document.getElementById("vpFx");
+  var micBtn = document.getElementById("vpMic");
+  var micState = document.getElementById("vpMicState");
+  var fxOn = {};
   var tuneBar = document.getElementById("vpTune");
   var title = document.getElementById("vpTitle");
   var sub = document.getElementById("vpNotes");
@@ -407,6 +471,76 @@
         draw();
       });
       sizeBar.appendChild(b);
+    });
+  }
+
+  /* ---------- effects + audio in ---------- */
+  var FX_LIST = [["reverb", "Reverb"], ["delay", "Delay"], ["chorus", "Chorus"],
+                 ["drive", "Drive"], ["tremolo", "Tremolo"]];
+
+  function applyFx() {
+    if (!FX) return;
+    FX.reverb.gain.value = fxOn.reverb ? 0.5 : 0;
+    FX.delay.gain.value = fxOn.delay ? 0.38 : 0;
+    FX.chorus.gain.value = fxOn.chorus ? 0.6 : 0;
+    FX.drive.gain.value = fxOn.drive ? 0.45 : 0;
+    FX.trem.gain.value = fxOn.tremolo ? 0.55 : 0;
+  }
+
+  function paintFx() {
+    if (!fxBar) return;
+    fxBar.innerHTML = "";
+    FX_LIST.forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.fx = f[0];
+      b.textContent = f[1];
+      b.setAttribute("aria-pressed", fxOn[f[0]] ? "true" : "false");
+      b.addEventListener("click", function () {
+        audio();
+        fxOn[f[0]] = !fxOn[f[0]];
+        applyFx();
+        paintFx();
+      });
+      fxBar.appendChild(b);
+    });
+  }
+
+  var micStream = null, micGain = null;
+  function micOn() {
+    var ac = audio();
+    if (!ac || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      micState.textContent = "This browser cannot open a microphone. A recent Chrome, Safari or Firefox can.";
+      return;
+    }
+    micState.textContent = "Asking for the microphone…";
+    navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    }).then(function (stream) {
+      micStream = stream;
+      var src = ac.createMediaStreamSource(stream);
+      micGain = ac.createGain();
+      micGain.gain.value = 0.9;
+      src.connect(micGain);
+      micGain.connect(master);
+      micBtn.textContent = "Audio In — Stop The Microphone";
+      micState.textContent = "Listening. Play your handpan into the microphone — the effects above apply to it too.";
+    }).catch(function () {
+      micState.textContent = "The microphone was blocked. Allow it for this site, then try again.";
+    });
+  }
+  function micOff() {
+    if (micStream) micStream.getTracks().forEach(function (t) { t.stop(); });
+    micStream = null;
+    if (micGain) { try { micGain.disconnect(); } catch (e) {} }
+    micGain = null;
+    micBtn.textContent = "Audio In — Use My Microphone";
+    micState.textContent = "Microphone off. Use headphones so the speakers do not feed back.";
+  }
+  if (micBtn) {
+    micBtn.addEventListener("click", function () {
+      if (micStream) micOff(); else micOn();
     });
   }
 
@@ -459,13 +593,12 @@
     });
   }
 
-  /* keys: 0 plays the ding, 1 to 8 walk the ring */
+  /* keys: 1 is the ding, 2 to 9 walk the ring */
   document.addEventListener("keydown", function (e) {
     if (e.target.closest && e.target.closest("input, textarea, select")) return;
     var fields = host.querySelectorAll(".vp-field");
     var n = -1;
-    if (e.key === "0") n = 0;
-    else if (/^[1-9]$/.test(e.key)) n = parseInt(e.key, 10);
+    if (/^[1-9]$/.test(e.key)) n = parseInt(e.key, 10) - 1;
     if (n > -1 && fields[n]) { e.preventDefault(); hit(fields[n]); }
   });
 
@@ -475,6 +608,7 @@
 
   paintChips();
   paintSizes();
+  paintFx();
   paintKeys();
   draw();
   paintHead();

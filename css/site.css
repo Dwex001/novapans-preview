@@ -1390,3 +1390,8 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
   box-shadow: 0 12px 24px -12px rgba(0,0,0,.5); transition: transform .2s, background .2s; z-index: 3; }
 .vp-song:hover { transform: scale(1.06); }
 .vp-song svg { width: 16px; height: 16px; fill: currentColor; margin-left: 2px; }
+
+/* virtual handpan: effects and audio in */
+.vp-fx { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.vp-in { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.vp-in-state { font-size: 0.88rem; color: var(--muted); max-width: 56ch; }

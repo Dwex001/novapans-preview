@@ -188,8 +188,24 @@ FOOTER = """
 """
 
 
+def swap_film(html):
+    import re as _re
+    def rep(m):
+        t = m.group(0)
+        t = _re.sub(r"\bFilms\b", "Videos", t)
+        t = _re.sub(r"\bfilms\b", "videos", t)
+        t = _re.sub(r"\bFilm\b", "Video", t)
+        t = _re.sub(r"\bfilm\b", "video", t)
+        t = _re.sub(r"\bFilmed\b", "Recorded", t)
+        t = _re.sub(r"\bfilmed\b", "recorded", t)
+        return t
+    html = _re.sub(r">[^<>]+<", rep, html)
+    html = _re.sub(r'(aria-label|alt|title)="[^"]*"', rep, html)
+    return html
+
+
 def page(filename, title, description, current, body):
-    html = head(title, description) + header(current) + body + FOOTER
+    html = swap_film(head(title, description) + header(current) + body + FOOTER)
     (ROOT / filename).write_text(html, encoding="utf-8")
     print("wrote", filename)
 
@@ -774,8 +790,20 @@ def play_body():
         </div>
       </div>
 
-      <p class="vp-hint">Tap a field, drag across several, or use the number keys — 1 to 8 for the ring, 0 for the ding. Headphones make the low notes easier to hear.</p>
-      <p class="vp-fine">The scale sets the shape of the nine notes; the key moves all nine to a new root. Every note is a real recording from a NovaPans, moved to the key and tuning you choose. <a href="videos.html">Hear the instruments</a> — every scale has its own film on the handpan you would be buying.</p>
+      <p class="vp-hint">Tap a field, drag across several, or use the number keys — 1 is the ding, 2 to 9 walk the ring. Headphones make the low notes easier to hear.</p>
+      <p class="vp-fine">The scale sets the shape of the nine notes; the key moves all nine to a new root. Every note is a real recording from a NovaPans, moved to the key and tuning you choose. <a href="videos.html">Hear the instruments</a> in real life — every scale has its own video online.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="effects">
+    <div class="section-head">
+      <h2>Effects</h2>
+      <p>Add some effects to the handpan sound to hear what your NovaPans would sound like if run through any of these effects (done quite easily with a microphone and software).</p>
+    </div>
+    <div class="chips vp-fx" id="vpFx" role="group" aria-label="Add effects to the handpan"></div>
+    <div class="vp-in">
+      <button class="btn ghost small" id="vpMic" type="button">Audio In — Use My Microphone</button>
+      <span class="vp-in-state" id="vpMicState" role="status">Microphone off. Use headphones so the speakers do not feed back.</span>
     </div>
   </section>
 
