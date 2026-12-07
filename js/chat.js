@@ -11,6 +11,7 @@
   if (document.body && document.body.classList.contains("np-portal")) return;
 
   var TEASER_KEY = "npchat.v1.teaser";
+  var NP_RECAPTCHA = "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI";
   var pagePath = location.pathname.replace(/^.*\//, "") + location.search;
   var state = { open: false, thread: null, lastAt: "", busy: false, seenAt: "" };
 
@@ -56,10 +57,7 @@
       '<p>Your name and email, so we can write back even if you close the page.</p>' +
       '<input class="npch-g-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Your name" required>' +
       '<input class="npch-g-mail" name="email" type="email" maxlength="80" autocomplete="email" placeholder="Your email" required>' +
-      '<div class="npch-check">' +
-        '<span>What is <b class="npch-sum">3 + 4</b>?</span>' +
-        '<input class="npch-g-answer" name="answer" type="text" inputmode="numeric" maxlength="3" placeholder="Answer" required>' +
-      '</div>' +
+      '<div class="npch-recaptcha"><div class="g-recaptcha" data-sitekey="' + NP_RECAPTCHA + '"></div></div>' +
       '<input class="npch-honey" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button class="npch-gate-go" type="submit">Start The Chat</button>' +
       '<span class="npch-gate-err" role="alert"></span>' +
@@ -71,6 +69,13 @@
     '<p class="npch-fine"><span>Preview build — messages stay in this browser.</span>' +
       '<a href="portal.html">Team Inbox</a></p>';
 
+  if (!document.querySelector('script[src*="recaptcha/api.js"]')) {
+    var rc = document.createElement("script");
+    rc.src = "https://www.google.com/recaptcha/api.js";
+    rc.async = true; rc.defer = true;
+    document.head.appendChild(rc);
+  }
+
   document.body.appendChild(bubble);
   document.body.appendChild(teaser);
   document.body.appendChild(panel);
@@ -79,11 +84,8 @@
   var gate = panel.querySelector(".npch-gate");
   var gName = panel.querySelector(".npch-g-name");
   var gMail = panel.querySelector(".npch-g-mail");
-  var gAnswer = panel.querySelector(".npch-g-answer");
   var gHoney = panel.querySelector(".npch-honey");
-  var gSum = panel.querySelector(".npch-sum");
   var gErr = panel.querySelector(".npch-gate-err");
-  var check = { a: 0, b: 0 };
   var form = panel.querySelector(".npch-compose");
   var input = panel.querySelector("textarea");
   var sendBtn = panel.querySelector(".npch-send");
@@ -189,12 +191,6 @@
     });
   }
 
-  function newSum() {
-    check.a = 2 + Math.floor(Math.random() * 8);
-    check.b = 2 + Math.floor(Math.random() * 8);
-    gSum.textContent = check.a + " + " + check.b;
-  }
-
   function verified() {
     var m = S.me();
     return !!(m.name && m.email);
@@ -207,11 +203,10 @@
     gate.hidden = !needs;
     body.style.display = needs ? "none" : "";
     if (needs) {
-      if (!check.a) newSum();
       if (!gName.value) gName.value = m.name || "";
       if (!gMail.value) gMail.value = m.email || "";
       sendBtn.disabled = true;
-      input.setAttribute("placeholder", "Leave your details first");
+      input.setAttribute("placeholder", "Ask about a scale, a finish, or which pan suits you…");
     } else {
       input.setAttribute("placeholder", "Write a message…");
       sendBtn.disabled = !input.value.trim() || state.busy;
@@ -312,16 +307,11 @@
       if (gHoney.value) return;
       if (!name) { gErr.textContent = "Your name, please."; gName.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { gErr.textContent = "That email does not look right."; gMail.focus(); return; }
-      if (parseInt(gAnswer.value, 10) !== check.a + check.b) {
-        gErr.textContent = "That is not the sum — try again.";
-        gAnswer.value = "";
-        newSum();
-        gAnswer.focus();
+      if (window.grecaptcha && window.grecaptcha.getResponse && !window.grecaptcha.getResponse()) {
+        gErr.textContent = "Tick the Google box first, please.";
         return;
       }
       S.ready().then(function () { return S.setName(name, mail); }).then(function () {
-        gAnswer.value = "";
-        check.a = 0;
         paintGate();
         render(true);
         input.focus();

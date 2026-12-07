@@ -241,6 +241,8 @@
 }
 .npch-gate input::placeholder { color: var(--muted); }
 .npch-gate input:focus { outline: none; border-color: var(--accent); }
+.npch-recaptcha { display: flex; justify-content: flex-start; margin: 0.2rem 0 0.1rem; }
+.npch-recaptcha .g-recaptcha { transform: scale(0.92); transform-origin: left top; margin-bottom: -6px; }
 .npch-check { display: flex; align-items: center; gap: 0.6rem; }
 .npch-check span { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
 .npch-check span b { color: var(--ink); font-weight: 700; letter-spacing: 0.06em; }
