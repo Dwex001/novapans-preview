@@ -755,7 +755,7 @@ def choose_body():
         <span class="tag">Starter</span>
         <h3>Starter Handpan</h3>
         <p>Bright, forgiving, and the handpan the free lessons are written for. Full scale, pitch bends and sustain, with 28 finishes and nine or twelve notes.</p>
-        <div class="card-foot"><a class="more" href="product.html">See The Gen 4</a><span class="card-art" aria-hidden="true"><img src="assets/cut/silver-gd.webp" alt="" width="78" height="78" loading="lazy"></span></div>
+        <div class="card-foot"><a class="more" href="product.html">See The Starter Handpan</a><span class="card-art" aria-hidden="true"><img src="assets/cut/silver-gd.webp" alt="" width="78" height="78" loading="lazy"></span></div>
       </article>
       <article class="card-soft">
         <span class="tag">Premium</span>
