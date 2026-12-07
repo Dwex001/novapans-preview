@@ -773,7 +773,7 @@
         (was ? ' <s class="was">' + money(was) + '</s><b class="save">Save ' + money(was - now) + '</b>' : '') +
         " <small>" + state.notes + " notes, free worldwide shipping</small>";
       var steel = document.getElementById("specSteel");
-      if (steel) steel.textContent = state.model === "premium" ? "stainless steel" : "nitrided steel";
+      if (steel) steel.textContent = state.model === "premium" ? "stainless steel" : "Nitrided Steel";
       document.getElementById("stickyMeta").textContent =
         m.crumb + " · " + PANS[state.scale].label + " · " + state.key + " · " + state.notes + " notes · " + state.tune + " Hz";
     }
