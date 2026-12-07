@@ -949,8 +949,10 @@
       viewer.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
-    viewer.querySelector(".prev").addEventListener("click", function () { paintViewer(at - 1); });
-    viewer.querySelector(".next").addEventListener("click", function () { paintViewer(at + 1); });
+    var prevBtn = viewer.querySelector(".prev");
+    var nextBtn = viewer.querySelector(".next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { paintViewer(at - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { paintViewer(at + 1); });
 
     /* arrow keys walk the finishes while the viewer has focus */
     viewer.tabIndex = 0;

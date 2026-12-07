@@ -63,7 +63,7 @@ ACCOUNT_BUTTON = """      <a class="account" href="login.html" id="accountBtn" a
       </a>"""
 
 MENU = {
-    "shop.html": [("All Handpans", "shop.html"), ("Starter Handpan", "product.html?model=starter"),
+    "shop.html": [("All Handpans", "shop.html"), ("Starter Handpans", "starter.html"), ("Starter Handpan", "product.html?model=starter"),
                   ("Premium Handpan", "product.html?model=g7"), ("Accessories", "accessories.html"),
                   ("Compare Models", "index.html#compare")],
     "learn.html": [("Learn The Handpan", "learn.html"), ("How To Choose", "choose.html"),
@@ -75,7 +75,7 @@ MENU = {
                     ("Returns", "returns.html"), ("Contact", "contact.html")],
 }
 
-MOBILE_LINKS = [("All Handpans", "shop.html"), ("Accessories", "accessories.html"),
+MOBILE_LINKS = [("All Handpans", "shop.html"), ("Starter Handpans", "starter.html"), ("Accessories", "accessories.html"),
                 ("Learn The Handpan", "learn.html"), ("How To Choose", "choose.html"),
                 ("Handpan Videos", "videos.html"), ("The Virtual Handpan", "play.html"), ("The Journal", "blog.html"), ("Reviews", "reviews.html"), ("Our Story", "story.html"),
                 ("Those Who Play NovaPans", "players.html"),
@@ -1407,6 +1407,71 @@ def story_body():
 
 
 # ---------------------------------------------------------------- Shop
+def starter_body():
+    return """
+<main>
+
+  <section class="wrap" style="padding-bottom:0">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <span>Starter Handpans</span></nav>
+  </section>
+
+  <section class="wrap np-intro">
+    <div class="np-intro__copy">
+      <p class="eyebrow">The One Most People Start On</p>
+      <h1>Introducing Our Starter Handpans</h1>
+      <p class="np-intro__lead">Nine notes, or twelve with three an octave down — the handpan the free lessons are written on, in twenty-five finishes.</p>
+      <p>Nitrided steel, tuned by hand to 432 or 440 Hz before it leaves the workshop, and $859 to start. Every handpan in the ring is a real photograph of that finish: tap one to bring it round, or let it turn.</p>
+
+      <figure class="np-intro__figure">
+        <button class="video-poster" type="button" aria-label="Play the twelve-note D Kurd film" data-video="CVh5VEmO0QM">
+          <img src="https://i.ytimg.com/vi/CVh5VEmO0QM/sddefault.jpg" alt="" width="640" height="480" loading="lazy">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+        </button>
+        <figcaption>Twelve notes, D Kurd in 432 Hz, played on a gold Starter.</figcaption>
+      </figure>
+
+      <div class="np-intro__cta">
+        <a class="btn" href="product.html?model=starter">See The Starter Handpan</a>
+        <a class="btn ghost" href="shop.html#starter">Every Finish</a>
+      </div>
+    </div>
+
+    <div class="np-intro__media">
+      <div class="np-rotor" data-rotor>
+        <div class="np-rotor__disc"><div class="np-rotor__stage"></div></div>
+        <div class="np-rotor__orbit" aria-label="Starter finishes"></div>
+        <p class="np-rotor__cap" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:clamp(2rem, 1.4rem + 3vw, 4rem)">
+    <div class="np-intro__facts">
+      <div><b>From $859</b><span>Nine notes; $949 in twelve</span></div>
+      <div><b>9 Or 12 Notes</b><span>D Kurd, D Hijaz and more</span></div>
+      <div><b>25 Finishes</b><span>Every one photographed</span></div>
+      <div><b>Free Shipping</b><span>Built in 2–3 weeks</span></div>
+    </div>
+  </section>
+
+  <section class="band wrap">
+    <div class="section-head">
+      <h2>Not Sure It Is For You?</h2>
+      <p>Three questions, and the finder puts you on the right handpan — Starter or Premium, nine notes or twelve.</p>
+    </div>
+    <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+      <a class="btn" href="index.html#finder">Find Your Handpan</a>
+      <a class="btn ghost" href="choose.html">How To Choose</a>
+      <a class="btn ghost" href="learn.html">Learn For Free</a>
+    </div>
+  </section>
+
+</main>
+<script src="js/shop-data.js"></script>
+<script src="js/rotor.js"></script>
+"""
+
+
 def shop_body():
     return """
 <main>
@@ -1415,8 +1480,8 @@ def shop_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Shop</span></nav>
     <p class="eyebrow">Two Models, Every Finish</p>
     <h1>All Handpans</h1>
-    <p class="lede">We make two models, in every finish you see here. Tell us 432, 440, 442 or 444 Hz at checkout and we tune yours to it before it leaves the workshop, shipped free anywhere.</p>
-    <p class="lede">If the handpan that brought you here was a video, that is how almost everyone started: order one, and you are playing a pattern the same week. Nine notes is enough for your first year — take the Premium when you want the deeper voice.</p>
+    <p class="lede lede--tight">We make two models, in every finish you see here. Tell us 432, 440, 442 or 444 Hz at checkout and we tune yours to it before it leaves the workshop, shipped free anywhere.</p>
+    <p class="lede lede--tight">If the handpan that brought you here was a video, that is how almost everyone started: order one, and you are playing a pattern the same week. Nine notes is enough for your first year — take the Premium when you want the deeper voice.</p>
   </section>
 
   <section class="section wrap">
@@ -1427,20 +1492,18 @@ def shop_body():
           <h2>Starter Handpans</h2>
           <span class="sales">Part Of 5,000+ Players Since 2016</span>
         </div>
-        <p class="shop-cat-copy">From $859 in 9 notes, $949 in 12. Nitrided steel, twenty-eight finishes, and the handpan the free lessons are written for — the model we hand to first-time players.</p>
+        <p class="shop-cat-copy">From $859 in 9 notes, $949 in 12. Nitrided steel, 24 × 57 cm, 25 finishes — the handpan the free lessons are written for, and the one we put in a first-time player's hands.</p>
         <a class="btn small" href="product.html?model=starter">Go To Product Page</a>
 
         <div class="shop-viewer" data-model="starter">
           <div class="shop-stage">
             <img class="shop-big" alt="" width="720" height="720">
-            <button class="shop-nav prev" type="button" aria-label="Previous finish">&#8249;</button>
-            <button class="shop-nav next" type="button" aria-label="Next finish">&#8250;</button>
           </div>
           <p class="shop-stage-meta"><b class="shop-name">Starter Handpan</b><span class="shop-count"></span></p>
         </div>
 
         <div class="colour-grid" id="starterGrid"></div>
-        <p class="small" style="margin-top:0.9rem">28 finishes in the catalogue — every one shown here has its own photograph.</p>
+        <p class="small" style="margin-top:0.9rem">All 25 finishes, each with its own photograph.</p>
       </section>
 
       <section class="shop-cat" id="premium">
@@ -1448,20 +1511,18 @@ def shop_body():
           <h2>Premium Handpans</h2>
           <span class="sales">Part Of 5,000+ Players Since 2016</span>
         </div>
-        <p class="shop-cat-copy">From $1,419 in 9 notes, up to $2,329 at 25. Standard 24 × 57 cm or Mini 24 × 46 cm, stainless steel with longer sustain.</p>
+        <p class="shop-cat-copy">From $1,419 in 9 notes, up to $2,329 at 25. Stainless steel, Standard at 24 × 57 cm or Mini at 24 × 46 cm, 13 finishes — the deeper voice, for players who record.</p>
         <a class="btn small" href="product.html?model=g7">Go To Product Page</a>
 
         <div class="shop-viewer" data-model="premium">
           <div class="shop-stage">
             <img class="shop-big" alt="" width="720" height="720">
-            <button class="shop-nav prev" type="button" aria-label="Previous finish">&#8249;</button>
-            <button class="shop-nav next" type="button" aria-label="Next finish">&#8250;</button>
           </div>
           <p class="shop-stage-meta"><b class="shop-name">Premium Handpan</b><span class="shop-count"></span></p>
         </div>
 
         <div class="colour-grid" id="premiumGrid"></div>
-        <p class="small" style="margin-top:0.9rem">13 finishes, from the polished gold to the striped and the mandala plates.</p>
+        <p class="small" style="margin-top:0.9rem">All 13 finishes, each with its own photograph.</p>
       </section>
 
     </div>
@@ -1689,6 +1750,9 @@ if __name__ == "__main__":
     page("story.html", "Our Story — Making The Handpan Accessible | NovaPans Handpans",
          "Since 2016 NovaPans has worked to make the handpan accessible and affordable — built in volume, tuned by hand and sold directly.",
          "story.html", story_body())
+    page("starter.html", "Starter Handpans — Every Finish, From $859 | NovaPans Handpans",
+         "The NovaPans Starter Handpan in every finish: nine or twelve notes, nitrided steel, tuned by hand to 432 or 440. From $859.",
+         "shop.html", starter_body())
     page("shop.html", "All Handpans — Every Finish | NovaPans Handpans",
          "Every NovaPans finish with its own photograph, across the Starter Handpan and the Premium Handpan.",
          "shop.html", shop_body())

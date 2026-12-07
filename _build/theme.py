@@ -22,7 +22,7 @@ ZIP = ROOT / "build" / "NovaPans Design Preview.zip"
 
 # page file -> (snippet slug) for everything that is not one of the four routes
 SNIPPETS = [
-    "accessories", "blog", "learn", "videos", "choose", "faq", "contact",
+    "starter", "accessories", "blog", "learn", "videos", "choose", "faq", "contact",
     "orders", "play", "players", "reviews", "story", "login", "privacy",
     "terms", "returns",
 ]
@@ -162,7 +162,7 @@ LAYOUT = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NovaPans Handpans — Design Preview</title>
+<title>NovaPans 2027 — Design Preview</title>
 <meta name="description" content="Design proposal for NovaPans Handpans.">
 {{ content_for_header }}
 <link rel="icon" href="{{ 'favicon-32.png' | asset_url }}" sizes="32x32" type="image/png">
@@ -198,9 +198,9 @@ NOT_FOUND = """<section class="wrap page-head">
 </section>"""
 
 
-def snippet_router():
+def snippet_router(assign="{% assign np_seg = request.path | split: '/' | last %}"):
     lines = ["<div class=\"np-route\">",
-             "{% assign np_seg = request.path | split: '/' | last %}",
+             assign,
              "{% case np_seg %}"]
     for name in SNIPPETS + BLOG_POSTS:
         lines.append("{% when '" + name + "' %}{% render 'np-" + name + "' %}")
@@ -261,9 +261,9 @@ def main():
 
     (OUT / "templates" / "404.liquid").write_text(snippet_router() + "\n")
 
-    # a page that exists in the store renders its own content
+    # a page that exists in the store gets the same design, matched on its handle
     (OUT / "templates" / "page.liquid").write_text(
-        '<section class="wrap page-head">\n<h1>{{ page.title }}</h1>\n<div class="lede">{{ page.content }}</div>\n</section>\n'
+        snippet_router("{% assign np_seg = page.handle %}") + "\n"
     )
 
     for name, title in [
@@ -280,7 +280,7 @@ def main():
 
     (OUT / "config" / "settings_schema.json").write_text(json.dumps([{
         "name": "theme_info",
-        "theme_name": "NovaPans Design Preview",
+        "theme_name": "NovaPans 2027",
         "theme_version": "1.0.0",
         "theme_author": "NovaPans",
         "theme_documentation_url": "https://www.novapans.com",
