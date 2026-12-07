@@ -107,52 +107,75 @@
     if (!ac) return;
     var t0 = ac.currentTime;
     var f = freqOf(name);
+    var midi = 69 + 12 * Math.log2(f / 440);
+    /* low notes ring for the better part of six seconds, the top note about three */
+    var tail = Math.max(2.4, 6.2 - (midi - 48) * 0.14);
+
     var out = ac.createGain();
     out.gain.value = 1;
     out.connect(master);
     out.connect(verb);
 
+    /* the shell: a low-pass that closes as the note dies, plus a little body */
     var body = ac.createBiquadFilter();
     body.type = "lowpass";
-    body.frequency.setValueAtTime(Math.min(9000, f * 9), t0);
-    body.frequency.exponentialRampToValueAtTime(Math.max(600, f * 3), t0 + 1.4);
-    body.Q.value = 0.4;
-    body.connect(out);
+    body.frequency.setValueAtTime(Math.min(9000, f * 10), t0);
+    body.frequency.exponentialRampToValueAtTime(Math.max(520, f * 2.6), t0 + tail * 0.55);
+    body.Q.value = 0.35;
 
-    /* the note and its overtones — handpan partials sit close to 1 : 2 : 3 : 4.2 */
+    var warm = ac.createBiquadFilter();
+    warm.type = "peaking";
+    warm.frequency.value = Math.max(140, f * 1.5);
+    warm.Q.value = 1.1;
+    warm.gain.value = midi < 60 ? 4.5 : 2.2;
+
+    body.connect(warm);
+    warm.connect(out);
+
+    /* the dome's partials: 1 : 2 : 3 : 4.18 : 5.43, each dying faster than the last */
     var parts = [
-      [1, 1.0, 3.1],
-      [2.003, 0.34, 1.5],
-      [3.008, 0.16, 0.9],
-      [4.21, 0.07, 0.55]
+      [1.000, 1.00, 1.00],
+      [2.001, 0.30, 0.62],
+      [2.997, 0.13, 0.40],
+      [4.185, 0.060, 0.26],
+      [5.430, 0.030, 0.16]
     ];
-    parts.forEach(function (p) {
-      var o = ac.createOscillator();
-      var g = ac.createGain();
-      o.type = "sine";
-      o.frequency.setValueAtTime(f * p[0], t0);
-      o.frequency.exponentialRampToValueAtTime(f * p[0] * 0.9985, t0 + p[2]);
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(0.5 * p[1] * (soft ? 0.6 : 1), t0 + 0.006);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + p[2]);
-      o.connect(g);
-      g.connect(body);
-      o.start(t0);
-      o.stop(t0 + p[2] + 0.05);
+    var level = (soft ? 0.5 : 1) * 0.42;
+
+    parts.forEach(function (part) {
+      var voices = part[0] === 1 ? [-1, 1] : [0];
+      voices.forEach(function (detuneCents) {
+        var o = ac.createOscillator();
+        var g = ac.createGain();
+        var life = tail * part[2];
+        o.type = "sine";
+        o.frequency.setValueAtTime(f * part[0] * 1.006, t0);
+        o.frequency.exponentialRampToValueAtTime(f * part[0], t0 + 0.055);
+        o.frequency.exponentialRampToValueAtTime(f * part[0] * 0.9992, t0 + life);
+        if (detuneCents) o.detune.value = detuneCents;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(level * (detuneCents ? 0.5 : 1) * part[1], t0 + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + life);
+        o.connect(g);
+        g.connect(body);
+        o.start(t0);
+        o.stop(t0 + life + 0.05);
+      });
     });
 
-    /* the finger: a very short noise tick that gives the strike its edge */
+    /* the finger: a very short band of noise where the hand lands */
     var tick = ac.createBufferSource();
-    var buf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.03), ac.sampleRate);
+    var buflen = Math.floor(ac.sampleRate * 0.026);
+    var buf = ac.createBuffer(1, buflen, ac.sampleRate);
     var data = buf.getChannelData(0);
-    for (var i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 4);
+    for (var i = 0; i < buflen; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / buflen, 3.2);
     tick.buffer = buf;
     var hp = ac.createBiquadFilter();
     hp.type = "bandpass";
-    hp.frequency.value = Math.min(7000, f * 5);
-    hp.Q.value = 0.9;
+    hp.frequency.value = Math.min(8000, f * 6);
+    hp.Q.value = 0.8;
     var tg = ac.createGain();
-    tg.gain.value = 0.1;
+    tg.gain.value = soft ? 0.05 : 0.085;
     tick.connect(hp); hp.connect(tg); tg.connect(out);
     tick.start(t0);
   }
@@ -197,7 +220,7 @@
     ding.appendChild(el("circle", { cx: CX, cy: CY, r: 54, class: "vp-hit" }));
     ding.appendChild(el("circle", { cx: CX, cy: CY, r: 47, class: "vp-bowl" }));
     ding.appendChild(el("circle", { cx: CX, cy: CY - 6, r: 14, class: "vp-dimple" }));
-    var dt = el("text", { x: CX, y: CY + 32, class: "vp-note", "text-anchor": "middle" });
+    var dt = el("text", { x: CX, y: CY + 40, class: "vp-note", "text-anchor": "middle" });
     dt.textContent = notes[0];
     ding.appendChild(dt);
     host.appendChild(ding);
@@ -211,7 +234,7 @@
       g.appendChild(el("circle", { cx: x, cy: y, r: FIELD + 4, class: "vp-hit" }));
       g.appendChild(el("circle", { cx: x, cy: y, r: FIELD, class: "vp-bowl" }));
       g.appendChild(el("circle", { cx: x, cy: y - 8, r: 14, class: "vp-dimple" }));
-      var t = el("text", { x: x, y: y + 22, class: "vp-note", "text-anchor": "middle" });
+      var t = el("text", { x: x, y: y + 6, class: "vp-note", "text-anchor": "middle" });
       t.textContent = notes[i];
       g.appendChild(t);
       g.dataset.note = notes[i];

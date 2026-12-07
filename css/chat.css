@@ -103,6 +103,8 @@
   flex: none;
 }
 .npch-head img { width: 34px; height: 34px; flex: none; opacity: 0.95; }
+:root[data-theme="light"] .npch-head img,
+:root[data-theme="light"] .npp-brand img { filter: invert(1); }
 .npch-head-txt { flex: 1; min-width: 0; }
 .npch-head-txt b { display: block; font-size: 0.95rem; letter-spacing: -0.01em; line-height: 1.25; }
 .npch-head-txt span { display: flex; align-items: center; gap: 0.35rem; font-size: 0.74rem; color: var(--muted); }
@@ -219,6 +221,37 @@
 .npch-who input::placeholder { color: var(--muted); }
 .npch-who input:focus { outline: none; border-color: var(--accent); }
 .npch-who[hidden] { display: none; }
+
+.npch-gate {
+  flex: none;
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.85rem 0.95rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--raised);
+}
+.npch-gate[hidden] { display: none; }
+.npch-gate > b { font-size: 0.92rem; letter-spacing: -0.01em; }
+.npch-gate > p { font-size: 0.78rem; color: var(--muted); line-height: 1.45; margin: 0 0 0.15rem; }
+.npch-gate input {
+  width: 100%; font: inherit; font-size: 0.84rem;
+  color: var(--ink); background: var(--ground);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+}
+.npch-gate input::placeholder { color: var(--muted); }
+.npch-gate input:focus { outline: none; border-color: var(--accent); }
+.npch-check { display: flex; align-items: center; gap: 0.6rem; }
+.npch-check span { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+.npch-check span b { color: var(--ink); font-weight: 700; letter-spacing: 0.06em; }
+.npch-check input { width: 5.4rem; text-align: center; }
+.npch-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.npch-gate-go {
+  border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-ink);
+  font-weight: 700; font-size: 0.86rem; padding: 0.55rem 0.9rem; margin-top: 0.15rem;
+}
+.npch-gate-go:hover { filter: brightness(1.05); }
+.npch-gate-err { font-size: 0.74rem; color: var(--rose); min-height: 0.9em; }
 
 .npch-compose {
   flex: none;

@@ -51,7 +51,19 @@
       "</button>" +
     "</header>" +
     '<div class="npch-body" role="log" aria-live="polite"></div>' +
-    '<div class="npch-who" hidden><input type="text" maxlength="60" autocomplete="name" placeholder="Your name, so we know who we are talking to"></div>' +
+    '<form class="npch-gate" hidden novalidate>' +
+      '<b>Before you write</b>' +
+      '<p>Your name and email, so we can write back even if you close the page.</p>' +
+      '<input class="npch-g-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Your name" required>' +
+      '<input class="npch-g-mail" name="email" type="email" maxlength="80" autocomplete="email" placeholder="Your email" required>' +
+      '<div class="npch-check">' +
+        '<span>What is <b class="npch-sum">3 + 4</b>?</span>' +
+        '<input class="npch-g-answer" name="answer" type="text" inputmode="numeric" maxlength="3" placeholder="Answer" required>' +
+      '</div>' +
+      '<input class="npch-honey" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<button class="npch-gate-go" type="submit">Start The Chat</button>' +
+      '<span class="npch-gate-err" role="alert"></span>' +
+    '</form>' +
     '<form class="npch-compose">' +
       '<textarea rows="1" placeholder="Write a message…" aria-label="Your message"></textarea>' +
       '<button class="npch-send" type="submit" aria-label="Send message" disabled>' + svgSend() + "</button>" +
@@ -64,8 +76,14 @@
   document.body.appendChild(panel);
 
   var body = panel.querySelector(".npch-body");
-  var who = panel.querySelector(".npch-who");
-  var whoInput = who.querySelector("input");
+  var gate = panel.querySelector(".npch-gate");
+  var gName = panel.querySelector(".npch-g-name");
+  var gMail = panel.querySelector(".npch-g-mail");
+  var gAnswer = panel.querySelector(".npch-g-answer");
+  var gHoney = panel.querySelector(".npch-honey");
+  var gSum = panel.querySelector(".npch-sum");
+  var gErr = panel.querySelector(".npch-gate-err");
+  var check = { a: 0, b: 0 };
   var form = panel.querySelector(".npch-compose");
   var input = panel.querySelector("textarea");
   var sendBtn = panel.querySelector(".npch-send");
@@ -87,10 +105,10 @@
     var nearBottom = body.scrollHeight - body.scrollTop - body.clientHeight < 60;
     body.innerHTML = "";
 
-    if (!th.messages.length) {
+    if (!th.messages.length && verified()) {
       var hello = el("div", "npch-hello");
       hello.innerHTML = "<b>Hi — ask us anything.</b>" +
-        "<p>Scales, sizes, shipping, how a handpan is made. A person on the team reads every message, usually within a few hours.</p>";
+        "<p>Scales, sizes, shipping, how a handpan is made. A person on the team reads every message, usually within a few hours — and if you would rather be answered by email, leave your details and say so.</p>";
       var quick = el("div", "npch-quick");
       [
         "Which handpan suits a total beginner?",
@@ -167,16 +185,37 @@
         void bubble.offsetWidth;
         bubble.classList.add("ping");
       }
-      if (!silent) paintWho();
+      if (!silent) paintGate();
     });
   }
 
-  function paintWho() {
+  function newSum() {
+    check.a = 2 + Math.floor(Math.random() * 8);
+    check.b = 2 + Math.floor(Math.random() * 8);
+    gSum.textContent = check.a + " + " + check.b;
+  }
+
+  function verified() {
     var m = S.me();
-    var needs = !m.name;
-    who.hidden = !needs;
-    if (needs) whoInput.value = "";
-    else whoInput.value = m.name;
+    return !!(m.name && m.email);
+  }
+
+  function paintGate() {
+    if (!gate) return;
+    var m = S.me();
+    var needs = !verified();
+    gate.hidden = !needs;
+    body.style.display = needs ? "none" : "";
+    if (needs) {
+      if (!check.a) newSum();
+      if (!gName.value) gName.value = m.name || "";
+      if (!gMail.value) gMail.value = m.email || "";
+      sendBtn.disabled = true;
+      input.setAttribute("placeholder", "Leave your details first");
+    } else {
+      input.setAttribute("placeholder", "Write a message…");
+      sendBtn.disabled = !input.value.trim() || state.busy;
+    }
   }
 
   function open() {
@@ -185,7 +224,7 @@
     bubble.setAttribute("aria-expanded", "true");
     teaser.hidden = true;
     try { localStorage.setItem(TEASER_KEY, "1"); } catch (e) {}
-    paintWho();
+    paintGate();
     refresh(true).then(function () {
       render(true);
       markSeen();
@@ -205,19 +244,21 @@
   function send(text) {
     text = (text || input.value || "").trim();
     if (!text || state.busy) return;
-    var name = whoInput.value.trim();
+    if (!verified()) {
+      gate.hidden = false;
+      gName.focus();
+      return;
+    }
     state.busy = true;
     sendBtn.disabled = true;
-    S.ready().then(function () {
-      return name ? S.setName(name) : null;
-    }).then(function () { return S.send(text); }).then(function (th) {
+    S.ready().then(function () { return S.send(text); }).then(function (th) {
       input.value = "";
       input.style.height = "auto";
       state.thread = th;
       state.lastAt = th.messages.length ? th.messages[th.messages.length - 1].at : state.lastAt;
       state.busy = false;
       sendBtn.disabled = !input.value.trim();
-      paintWho();
+      paintGate();
       render(true);
       markSeen();
       paintUnread();
@@ -253,9 +294,31 @@
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
   });
 
-  whoInput.addEventListener("change", function () {
-    if (whoInput.value.trim()) S.setName(whoInput.value.trim()).then(function () { paintWho(); });
-  });
+  if (gate) {
+    gate.addEventListener("submit", function (e) {
+      e.preventDefault();
+      gErr.textContent = "";
+      var name = gName.value.trim();
+      var mail = gMail.value.trim();
+      if (gHoney.value) return;
+      if (!name) { gErr.textContent = "Your name, please."; gName.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { gErr.textContent = "That email does not look right."; gMail.focus(); return; }
+      if (parseInt(gAnswer.value, 10) !== check.a + check.b) {
+        gErr.textContent = "That is not the sum — try again.";
+        gAnswer.value = "";
+        newSum();
+        gAnswer.focus();
+        return;
+      }
+      S.ready().then(function () { return S.setName(name, mail); }).then(function () {
+        gAnswer.value = "";
+        check.a = 0;
+        paintGate();
+        render(true);
+        input.focus();
+      });
+    });
+  }
 
   /* ------------------------------------------------------------ boot */
   S.ready().then(function () {
@@ -263,7 +326,7 @@
       state.thread = th;
       state.lastAt = th && th.messages.length ? th.messages[th.messages.length - 1].at : "";
       paintUnread();
-      paintWho();
+      paintGate();
     });
 
     S.onChange(function () { refresh(true); });

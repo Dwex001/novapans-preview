@@ -37,7 +37,7 @@ POSTS = [
 <p>Nine notes is a full scale and enough for a first year of playing. Twelve adds three notes an octave lower, so you can hold a bass note under the melody. It costs a little more and it is the upgrade people notice most when they get it. <a href="blog-nine-or-twelve.html">I wrote the long version here</a>.</p>
 
 <h2>What You Are Paying For</h2>
-<p>Not size. A pan is roughly the same diameter across the range; what changes is the tuning work. The <a href="product.html">Generation 4</a> is nitrided steel, tuned to full scale with pitch bends and sustain, and it is the pan my free lessons are written for — from $859. The <a href="product.html?model=g7">Premium Handpan</a> is stainless steel with longer sustain and more overtones, built for recording and sound work — from $1,419.</p>
+<p>Not size. A pan is roughly the same diameter across the range; what changes is the tuning work. The <a href="product.html">Starter Handpan</a> is nitrided steel, tuned to full scale with pitch bends and sustain, and it is the pan my free lessons are written for — from $859. The <a href="product.html?model=g7">Premium Handpan</a> is stainless steel with longer sustain and more overtones, built for recording and sound work — from $1,419.</p>
 <p>If you have never played an instrument, take the smaller pan. I have not met anyone who regretted buying the cheaper pan first, and I have met plenty who bought a professional instrument before they could play it and then felt guilty about the money.</p>
 
 <h2>What Comes In The Box</h2>
@@ -140,7 +140,7 @@ POSTS = [
 
 <h2>The Shells</h2>
 <p>A handpan starts as two round steel shells, dimpled in the middle to form the ding. The top shell carries the tone fields; the bottom shell has a hole in it, the gu, which lets the air move and gives the pan its low resonance. The two are joined into one sealed body.</p>
-<p>The steel matters. Nitrided steel is the standard for a reason: the surface hardens, so the pan resists rust and holds its tuning longer. It is what the Generation 4 is made from. Stainless steel is harder to work and more expensive, but it rings longer and gives more overtones — that is the Premium Handpan.</p>
+<p>The steel matters. Nitrided steel is the standard for a reason: the surface hardens, so the pan resists rust and holds its tuning longer. It is what the Starter Handpan is made from. Stainless steel is harder to work and more expensive, but it rings longer and gives more overtones — that is the Premium Handpan.</p>
 
 <h2>The Tone Fields</h2>
 <p>Each note is a shallow dish hammered into the top shell, with a raised centre. The shape of that dish sets the pitch, and the hammer work around it sets the overtones. A tuner shows the note; the ear decides whether it sounds right.</p>
@@ -187,7 +187,7 @@ POSTS = [
 <p>If you are starting out, nine is genuinely enough — the whole free course on the <a href="learn.html">learn page</a> is written on a nine-note pan, and most of the music people play on a handpan lives in the upper ring anyway. Buy nine, play for a year, and if you find yourself reaching for a note that is not there, you will know exactly what to order next.</p>
 
 <h2>The Cost Of The Upgrade</h2>
-<p>On the Generation 4, twelve notes costs $90 more than nine — $949 against $859. That is the cheapest upgrade in the whole catalogue, and it is why most people take it when they order. On the Premium Handpan the range runs from nine notes up to twenty-five, and the price climbs with the tuning work.</p>
+<p>On the Starter Handpan, twelve notes costs $90 more than nine — $949 against $859. That is the cheapest upgrade in the whole catalogue, and it is why most people take it when they order. On the Premium Handpan the range runs from nine notes up to twenty-five, and the price climbs with the tuning work.</p>
 
 <h2>What I Would Do</h2>
 <p>If this is your first pan and the $90 is easy, take twelve. If it is not easy, take nine and put the difference towards a case or a lesson. Both are real instruments; the extra octave is a tool, not a requirement.</p>
@@ -371,7 +371,7 @@ def post_body(post, prev_post, next_post):
       <div>
         <p class="eyebrow">Two Pans, One Decision</p>
         <h2>See The Pans</h2>
-        <p class="lede" style="margin-top:0.8rem">The Generation 4 from $859, the Premium Handpan from $1,419. Free shipping, built in 2–3 weeks.</p>
+        <p class="lede" style="margin-top:0.8rem">The Starter Handpan from $859, the Premium Handpan from $1,419. Free shipping, built in 2–3 weeks.</p>
       </div>
       <a class="btn" href="shop.html">See The Pans</a>
     </div>

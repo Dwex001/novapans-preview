@@ -63,7 +63,7 @@ ACCOUNT_BUTTON = """      <a class="account" href="login.html" id="accountBtn" a
       </a>"""
 
 MENU = {
-    "shop.html": [("All Handpans", "shop.html"), ("Generation 4", "shop.html#starter"),
+    "shop.html": [("All Handpans", "shop.html"), ("Starter Handpan", "shop.html#starter"),
                   ("Premium Handpan", "shop.html#premium"), ("Accessories", "accessories.html"),
                   ("Compare Models", "index.html#compare")],
     "learn.html": [("Learn The Handpan", "learn.html"), ("How To Choose", "choose.html"),
@@ -753,7 +753,7 @@ def choose_body():
     <div class="card-grid" style="margin-top:2rem">
       <article class="card-soft">
         <span class="tag">Starter</span>
-        <h3>Generation 4</h3>
+        <h3>Starter Handpan</h3>
         <p>Bright, forgiving, and the handpan the free lessons are written for. Full scale, pitch bends and sustain, with 28 finishes and nine or twelve notes.</p>
         <div class="card-foot"><a class="more" href="product.html">See The Gen 4</a><span class="card-art" aria-hidden="true"><img src="assets/cut/silver-gd.webp" alt="" width="78" height="78" loading="lazy"></span></div>
       </article>
@@ -766,7 +766,7 @@ def choose_body():
       <article class="card-soft">
         <span class="tag">If You Are Torn</span>
         <h3>Our Advice</h3>
-        <p>On a budget, take the Generation 4. With a couple of hundred more to spend, the Premium is the handpan people keep for life.</p>
+        <p>On a budget, take the Starter Handpan. With a couple of hundred more to spend, the Premium is the handpan people keep for life.</p>
         <div class="card-foot"><a class="more" href="index.html#finder">Let The Finder Decide</a><span class="card-art duo" aria-hidden="true"><img src="assets/cut/silver-gd.webp" alt="" width="78" height="78" loading="lazy"><img src="assets/cut/g7-silver-polished.webp" alt="" width="78" height="78" loading="lazy"></span></div>
       </article>
     </div>
@@ -844,13 +844,13 @@ FAQS = [
     ("Do I Need To Read Music?",
      "No. The free sixteen-film course starts with the touch technique and the layout of the scale, and the app holds the patterns you can copy by eye."),
     ("Nine Notes Or More?",
-     "Nine is enough for a first year of playing and is the layout every lesson uses. The Generation 4 comes in nine or twelve notes; the Premium goes from nine up to twenty-five."),
+     "Nine is enough for a first year of playing and is the layout every lesson uses. The Starter Handpan comes in nine or twelve notes; the Premium goes from nine up to twenty-five."),
     ("432 Hz Or 440 Hz?",
      "Both are offered, and you choose at checkout. The handpan is tuned to your choice before it is packed — 440 Hz matches most recordings, 432 Hz is the calmer tuning many players prefer."),
     ("What Comes In The Box?",
      "A padded softcase with backpack straps, a folding stool at playing height, a handpan stand, a cleaning cloth with care notes, a busking and recording microphone, and five entries in the NovaPans raffle."),
     ("Can I Choose The Finish?",
-     "Yes. The Generation 4 has 28 finishes and the Premium has 13, all shown on the product page. Where a finish has been photographed, the gallery swaps to that handpan."),
+     "Yes. The Starter Handpan has 28 finishes and the Premium has 13, all shown on the product page. Where a finish has been photographed, the gallery swaps to that handpan."),
     ("Is It Tuned Before It Ships?",
      "Every handpan is hand-tuned and played through its full scale by the tuner before it is packed."),
     ("Do You Ship To My Country?",
@@ -1132,14 +1132,14 @@ def story_body():
   <section class="wrap page-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Our Story</span></nav>
     <p class="eyebrow">Since 2016</p>
-    <h1>Making The Handpan Ordinary</h1>
+    <h1>Making The Handpan Accessible</h1>
     <p class="lede">I play most days, and I still remember the first handpan I touched — it belonged to somebody else, and I was almost afraid to hit it. Everything since 2016 has been an attempt to make that moment ordinary, and to make the instrument itself something an ordinary person can afford.</p>
   </section>
 
   <section class="wrap">
     <figure class="story-portrait">
-      <img src="assets/story-david.jpg" alt="David playing a Premium Handpan in the garden behind the workshop" width="864" height="506">
-      <figcaption>Playing the Premium Handpan in the garden behind the workshop — the same garden every NovaPans film is shot in.</figcaption>
+      <img src="assets/story-david.jpg" alt="David holding a handpan in front of a waterfall" width="1687" height="1125">
+      <figcaption>The photograph from the first NovaPans site — David, a handpan, a waterfall.</figcaption>
     </figure>
   </section>
 
@@ -1169,6 +1169,47 @@ def story_body():
         <div class="card-soft"><span class="tag">Price</span><h3>From $859</h3><p>Free worldwide shipping, built in two to three weeks.</p></div>
         <div class="card-soft"><span class="tag">Lessons</span><h3>Always Free</h3><p>Forty-eight films across four series, plus the app.</p></div>
       </aside>
+    </div>
+  </section>
+
+  <section class="section wrap" id="raffle">
+    <div class="raffle">
+      <div>
+        <p class="eyebrow">The Giveaway</p>
+        <h2>A Handpan Every Month, For Three Years</h2>
+        <p style="margin-top:1rem">From 2020 to 2023 a handpan left the workshop every month for someone who had entered, not bought. The raffle ran through <b>Ethereal in E</b> — three years of it, month after month, while the shop was still small.</p>
+        <p style="margin-top:0.9rem">That run has ended, but the giving has not. We still put handpans into giveaways on our YouTube channel from time to time. If you want to be in the next one, follow along — it costs nothing to enter, and that was always the point.</p>
+        <div class="raffle-actions">
+          <a class="btn ghost small" href="https://www.youtube.com/@NovaPansHandpans" target="_blank" rel="noopener">Follow The Channel</a>
+          <a class="btn ghost small" href="learn.html">Learn It Free First</a>
+        </div>
+      </div>
+      <div class="raffle-stats">
+        <div><b>2020–2023</b><span>Three years, unbroken</span></div>
+        <div><b>One A Month</b><span>Given, never sold</span></div>
+        <div><b>Ethereal In E</b><span>Where the raffle ran</span></div>
+        <div><b>Now</b><span>Occasional YouTube giveaways</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band tint" id="pledge">
+    <div class="wrap">
+      <div class="pledge-grid">
+        <div>
+          <p class="eyebrow">What This Is Really About</p>
+          <h2>Read The Intentions, Not The Layout</h2>
+          <p style="margin-top:1rem">The handpan used to be a guarded thing — a small scene, a high price, and a way of treating newcomers that made you feel you had walked into the wrong room. Some of the people selling you a pan today came out of that room. The shopfront is simply prettier now.</p>
+          <p style="margin-top:0.9rem">A site can look lovely and still want only your money. Design proves nothing. What a brand does when nobody is watching is the only evidence that counts: whether it teaches you for free, whether it answers you on a day when there is nothing to sell you, whether it tells you that the pan you like is the wrong one for you.</p>
+          <p style="margin-top:0.9rem">So read the intention before you read the price. Money is a fine thing to want and a poor thing to serve. Support a brand which you know supports others. Always.</p>
+        </div>
+        <ul class="pledge-list">
+          <li><b>Teach First</b><span>Forty-eight films, the app, the patterns and the songs stay free whether you buy from us or not.</span></li>
+          <li><b>Say No When The Answer Is No</b><span>If a nine-note pan is the right one for you, we will say so — even when the twelve costs more.</span></li>
+          <li><b>Answer Like A Person</b><span>A human replies to every message. No scripts, no chasing, no funnel.</span></li>
+          <li><b>No Fear Selling</b><span>We will not tell you the instrument is scarce, or that you must decide tonight. It is not, and you must not.</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -1203,21 +1244,52 @@ def shop_body():
     <p class="lede">I make two models, in every finish you see here. Tell me 432, 440, 442 or 444 Hz at checkout and I tune yours to it before it leaves the workshop, shipped free anywhere.</p>
   </section>
 
-  <section class="section wrap" id="starter">
-    <div class="section-head">
-      <h2>Generation 4, Starter</h2>
-      <p>From $859. Bright, forgiving, and the handpan the free lessons are written for. Nine or twelve notes.</p>
-    </div>
-    <div class="colour-grid" id="starterGrid"></div>
-    <p class="small" style="margin-top:1rem">28 finishes in the catalogue — every one shown here has its own photograph.</p>
-  </section>
+  <section class="section wrap">
+    <div class="shop-split">
 
-  <section class="section wrap" id="premium">
-    <div class="section-head">
-      <h2>Premium Handpan</h2>
-      <p>From $1,419. Stainless steel, longer sustain, more overtones — nine notes up to twenty-five.</p>
+      <section class="shop-cat" id="starter">
+        <div class="shop-cat-head">
+          <h2>Starter Handpans</h2>
+          <span class="sales">5,000+ Sold Since 2016</span>
+        </div>
+        <p class="shop-cat-copy">From $859. Bright, forgiving, and the handpan the free lessons are written for. Nine or twelve notes.</p>
+        <a class="btn small" href="product.html?model=starter">Go To Product Page</a>
+
+        <div class="shop-viewer" data-model="starter">
+          <div class="shop-stage">
+            <img class="shop-big" alt="" width="720" height="720">
+            <button class="shop-nav prev" type="button" aria-label="Previous finish">&#8249;</button>
+            <button class="shop-nav next" type="button" aria-label="Next finish">&#8250;</button>
+          </div>
+          <p class="shop-stage-meta"><b class="shop-name">Starter Handpan</b><span class="shop-count"></span></p>
+        </div>
+
+        <div class="colour-grid" id="starterGrid"></div>
+        <p class="small" style="margin-top:0.9rem">28 finishes in the catalogue — every one shown here has its own photograph.</p>
+      </section>
+
+      <section class="shop-cat" id="premium">
+        <div class="shop-cat-head">
+          <h2>Premium Handpans</h2>
+          <span class="sales">5,000+ Sold Since 2016</span>
+        </div>
+        <p class="shop-cat-copy">From $1,419. Stainless steel, longer sustain, more overtones — nine notes up to twenty-five.</p>
+        <a class="btn small" href="product.html?model=g7">Go To Product Page</a>
+
+        <div class="shop-viewer" data-model="premium">
+          <div class="shop-stage">
+            <img class="shop-big" alt="" width="720" height="720">
+            <button class="shop-nav prev" type="button" aria-label="Previous finish">&#8249;</button>
+            <button class="shop-nav next" type="button" aria-label="Next finish">&#8250;</button>
+          </div>
+          <p class="shop-stage-meta"><b class="shop-name">Premium Handpan</b><span class="shop-count"></span></p>
+        </div>
+
+        <div class="colour-grid" id="premiumGrid"></div>
+        <p class="small" style="margin-top:0.9rem">13 finishes, from the polished gold to the striped and the mandala plates.</p>
+      </section>
+
     </div>
-    <div class="colour-grid" id="premiumGrid"></div>
   </section>
 
   <section class="section wrap">
@@ -1394,11 +1466,11 @@ if __name__ == "__main__":
          "Sign in to see every handpan you have ordered, its stage in the workshop and its tracking.",
          "login.html", login_body())
 
-    page("story.html", "Our Story — Making The Handpan Ordinary | NovaPans Handpans",
+    page("story.html", "Our Story — Making The Handpan Accessible | NovaPans Handpans",
          "Since 2016 NovaPans has worked to make the handpan accessible and affordable — built in volume, tuned by hand and sold directly.",
          "story.html", story_body())
     page("shop.html", "All Handpans — Every Finish | NovaPans Handpans",
-         "Every NovaPans finish with its own photograph, across the Generation 4 and the Premium Handpan.",
+         "Every NovaPans finish with its own photograph, across the Starter Handpan and the Premium Handpan.",
          "shop.html", shop_body())
     page("accessories.html", "Handpan Accessories | NovaPans Handpans",
          "Hardcases, softcases, busking microphones and sheet music for the handpan.",

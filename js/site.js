@@ -167,13 +167,13 @@
 
     var outcomes = {
       g4n: {
-        title: "Start With The Generation 4, Nine Notes",
+        title: "Start With The Starter Handpan, Nine Notes",
         body: "It is the handpan the free lessons are written for, and the one most people keep even after they upgrade. From $859.",
         cta: "See The 9-Note Handpan", href: "product.html",
         why: "Nine notes is enough for a first year of playing, and it is the same scale every lesson uses."
       },
       g4t: {
-        title: "The Generation 4 With Twelve Notes",
+        title: "The Starter Handpan With Twelve Notes",
         body: "Three extra notes an octave down, so you can hold a bass note under a melody. From $949.",
         cta: "See The 12-Note Handpan", href: "product.html",
         why: "The extra octave is the upgrade people notice most, and it costs $90 more."
@@ -229,7 +229,7 @@
     var SD = window.SHOP_DATA.models;
     var META = {
       starter: {
-        crumb: "Generation 4", title: "Generation 4 Handpan",
+        crumb: "Starter Handpan", title: "Starter Handpan",
         price: "$859", priceNote: "9 or 12 notes, free worldwide shipping",
         intro: "The handpan most people start on. Bright, forgiving, and the one the free lessons are written for."
       },
@@ -596,15 +596,63 @@
   function colourGrid(el, modelKey, modelParam) {
     if (!el) return;
     var data = window.SHOP_DATA.models[modelKey];
+    var tiles = [];
     data.colours.forEach(function (c) {
-      var a = document.createElement("a");
+      var a = document.createElement("button");
+      a.type = "button";
       a.className = "colour-tile";
-      a.href = "product.html?model=" + modelParam + "&colour=" + encodeURIComponent(prettyName(c.colour));
+      a.dataset.colour = prettyName(c.colour);
       a.innerHTML =
         '<img src="' + c.img + '" alt="' + prettyName(c.colour) + '" loading="lazy">' +
         "<span>" + prettyName(c.colour) + "</span>";
       el.appendChild(a);
+      tiles.push(a);
     });
+
+    /* the big view above the grid: click a finish, or walk them with the arrows */
+    var cat = el.closest(".shop-cat");
+    var viewer = cat ? cat.querySelector(".shop-viewer") : null;
+    if (!viewer) {
+      el.addEventListener("click", function (e) {
+        var t = e.target.closest(".colour-tile");
+        if (t) location.href = "product.html?model=" + modelParam + "&colour=" + encodeURIComponent(t.dataset.colour);
+      });
+      return;
+    }
+
+    var big = viewer.querySelector(".shop-big");
+    var name = viewer.querySelector(".shop-name");
+    var count = viewer.querySelector(".shop-count");
+    var at = 0;
+
+    function paintViewer(i) {
+      at = (i + data.colours.length) % data.colours.length;
+      var c = data.colours[at];
+      big.src = c.img;
+      big.alt = prettyName(c.colour) + " handpan";
+      name.textContent = prettyName(c.colour);
+      count.textContent = (at + 1) + " / " + data.colours.length;
+      tiles.forEach(function (t, k) { t.classList.toggle("is-current", k === at); });
+    }
+
+    el.addEventListener("click", function (e) {
+      var t = e.target.closest(".colour-tile");
+      if (!t) return;
+      paintViewer(tiles.indexOf(t));
+      viewer.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    viewer.querySelector(".prev").addEventListener("click", function () { paintViewer(at - 1); });
+    viewer.querySelector(".next").addEventListener("click", function () { paintViewer(at + 1); });
+
+    /* arrow keys walk the finishes while the viewer has focus */
+    viewer.tabIndex = 0;
+    viewer.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); paintViewer(at - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); paintViewer(at + 1); }
+    });
+
+    paintViewer(0);
   }
   if (window.SHOP_DATA) {
     colourGrid(document.getElementById("starterGrid"), "starter", "starter");
@@ -695,7 +743,7 @@
       stage: 4,
       updated: "2026-12-04T08:20:00Z",
       lines: [
-        ["Handpan", "Generation 4 Handpan"],
+        ["Handpan", "Starter Handpan"],
         ["Finish", "Blue + golden dimples"],
         ["Scale", "C Sabye"],
         ["Notes", "12"],
