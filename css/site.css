@@ -1785,3 +1785,36 @@ button.more:hover { text-decoration: underline; }
   .np-rotor__layer { transition: none; }
   .np-rotor__thumb { transition: none; }
 }
+
+/* ---------- real cart ---------- */
+.np-cart-lines { border-top: 1px solid var(--line); }
+.np-line {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.np-line__img img { width: 96px; height: 96px; object-fit: contain; background: var(--stage-hi); border-radius: 12px; }
+.np-line__body { display: grid; gap: 0.2rem; min-width: 0; }
+.np-line__title { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+.np-line__variant { font-size: 0.84rem; color: var(--muted); }
+.np-line__price { font-size: 0.9rem; }
+.np-line__qty { display: grid; gap: 0.2rem; justify-items: start; }
+.np-line__qty input { width: 4.5rem; padding: 0.4rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); color: var(--ink); }
+.np-line__total { font-weight: 700; }
+.np-cart-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; padding-top: 1.4rem; }
+.np-cart-sub { display: grid; gap: 0.15rem; }
+.np-cart-sub b { font-size: 1.5rem; letter-spacing: -0.03em; }
+.np-cart-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.np-add { width: 100%; justify-content: center; }
+@media (max-width: 640px) {
+  .np-line { grid-template-columns: 72px minmax(0, 1fr) auto; }
+  .np-line__img img { width: 72px; height: 72px; }
+  .np-line__total { grid-column: 2 / -1; }
+}
+
+/* the real collection page flows as cards, so any number of products works */
+.np-collection { grid-template-rows: none; row-gap: clamp(1.6rem, 1rem + 3vw, 3rem); }
+.np-collection .shop-cat { display: block; grid-row: auto; }

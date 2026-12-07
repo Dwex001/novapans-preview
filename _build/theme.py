@@ -18,6 +18,7 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "novapans-theme"
+SHOP = ROOT / "_build" / "shop"
 ZIP = ROOT / "build" / "NovaPans Design Preview.zip"
 
 # page file -> (snippet slug) for everything that is not one of the four routes
@@ -136,6 +137,10 @@ def rewrite_body(html):
     html = size_images(html)
     # internal tools stay out of the store copy
     html = html.replace('<a href="#" style="color:inherit">Team Inbox</a> · ', "")
+    # the cart link in the header carries the real count
+    html = html.replace("Cart (0)", "Cart ({{ cart.item_count }})")
+    # the account link goes to the store's real account, not the mock login page
+    html = html.replace('href="/pages/login"', 'href="{{ routes.account_url }}"')
     return html
 
 
@@ -252,9 +257,11 @@ def main():
     (OUT / "layout" / "theme.liquid").write_text(LAYOUT)
 
     (OUT / "templates" / "index.liquid").write_text(body_of(ROOT / "index.html") + "\n")
-    (OUT / "templates" / "collection.liquid").write_text(body_of(ROOT / "shop.html") + "\n")
-    (OUT / "templates" / "product.liquid").write_text(body_of(ROOT / "product.html") + "\n")
-    (OUT / "templates" / "cart.liquid").write_text(body_of(ROOT / "cart.html") + "\n")
+
+    # the three shopping pages are written for real products, variants and the cart
+    for name in ("collection", "product", "cart"):
+        (OUT / "templates" / (name + ".liquid")).write_text((SHOP / (name + ".liquid")).read_text())
+    shutil.copy2(SHOP / "shop.js", OUT / "assets" / "js" / "shop.js")
 
     for name in SNIPPETS + BLOG_POSTS:
         (OUT / "snippets" / ("np-%s.liquid" % name)).write_text(body_of(ROOT / (name + ".html")) + "\n")

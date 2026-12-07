@@ -1,0 +1,57 @@
+<main>
+
+  <section class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> <span>/</span> <span>Cart</span></nav>
+    <h1>Your Cart</h1>
+    {%- if cart.item_count == 0 -%}
+      <p class="lede lede--tight">Nothing in it yet. Every handpan is built to order, so there is no stock to race.</p>
+      <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-top:1.2rem">
+        <a class="btn" href="{{ routes.all_products_collection_url }}">Shop Handpans</a>
+        <a class="btn ghost" href="{{ routes.root_url }}pages/accessories">See Accessories</a>
+      </div>
+    {%- endif -%}
+  </section>
+
+  {%- if cart.item_count > 0 -%}
+  <section class="section wrap">
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="np-cart">
+      <div class="np-cart-lines">
+        {%- for item in cart.items -%}
+          <div class="np-line">
+            <a class="np-line__img" href="{{ item.url }}">
+              <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" width="96" height="96" loading="lazy">
+            </a>
+            <div class="np-line__body">
+              <a class="np-line__title" href="{{ item.url }}">{{ item.product.title }}</a>
+              <span class="np-line__variant">{{ item.variant.title }}</span>
+              <span class="np-line__price">{{ item.original_price | money }}</span>
+            </div>
+            <div class="np-line__qty">
+              <label class="small" for="qty-{{ forloop.index }}">Qty</label>
+              <input id="qty-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+            </div>
+            <div class="np-line__total">{{ item.final_line_price | money }}</div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="np-cart-foot">
+        <div class="np-cart-sub">
+          <span class="small">Subtotal</span>
+          <b>{{ cart.total_price | money }}</b>
+          <span class="small">Shipping and taxes are worked out at checkout.</span>
+        </div>
+        <div class="np-cart-actions">
+          <button class="btn ghost" type="submit" name="update">Update Cart</button>
+          <button class="btn" type="submit" name="checkout">Checkout</button>
+        </div>
+      </div>
+    </form>
+  </section>
+  {%- endif -%}
+
+</main>
+
+<script src="{{ 'js/site.js' | asset_url }}" defer></script>
+<script src="{{ 'js/chat-data.js' | asset_url }}" defer></script>
+<script src="{{ 'js/chat.js' | asset_url }}" defer></script>

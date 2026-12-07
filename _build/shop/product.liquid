@@ -1,0 +1,101 @@
+{%- assign fv = product.selected_or_first_available_variant -%}
+<main>
+
+  <section class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> <span>/</span> <a href="{{ routes.all_products_collection_url }}">Shop</a> <span>/</span> <span>{{ product.title }}</span></nav>
+  </section>
+
+  <section class="wrap">
+    <div class="pdp">
+
+      <div class="gallery">
+        <div class="pan">
+          <img id="npImage" src="{{ product.featured_media | image_url: width: 1200 }}" alt="{{ product.featured_media.alt | escape }}" width="1200" height="1200" fetchpriority="high">
+        </div>
+
+        <div class="gal-meta">
+          <span id="npColour">{{ fv.option1 }}</span>
+          <span>{{ product.metafields.custom.dimensions | default: '24 × 57 cm' }}</span>
+        </div>
+
+        <div class="media-strip" id="npStrip" aria-label="Product images">
+          {%- for media in product.media limit: 10 -%}
+            <button class="media-thumb{% if forloop.first %} on{% endif %}" type="button"
+                    data-full="{{ media | image_url: width: 1200 }}"
+                    aria-label="Show image {{ forloop.index }}">
+              <img src="{{ media | image_url: width: 200 }}" alt="" width="96" height="96" loading="lazy">
+            </button>
+          {%- endfor -%}
+        </div>
+
+        <div class="gal-spec">
+          <span><b>{{ product.metafields.custom.dimensions | default: '24 × 57 cm' }}</b> · {{ product.metafields.custom.steel | default: 'nitrided steel' }}</span>
+          <span><b>432 to 444 Hz</b> · tuned before it ships</span>
+          <span><b>Free worldwide shipping</b> · built in 2–3 weeks</span>
+        </div>
+      </div>
+
+      <div class="buy">
+        <h1>{{ product.title }}</h1>
+        <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span>4.99 · 209 verified reviews</span></div>
+
+        <div class="price" id="npPrice">{{ fv.price | money }} <small>{{ fv.option2 }}</small></div>
+        <p class="welcome-offer-line"><b>$101 off</b> your first handpan — applied at checkout, and the lessons are free either way.</p>
+
+        <form id="npBuy" action="{{ routes.cart_add_url }}" method="post">
+          {%- for option in product.options_with_values -%}
+            <div class="field">
+              <div class="label-row">
+                <span class="label">{{ option.name | capitalize }} <em data-opt-name="{{ option.position }}">{{ option.selected_value }}</em></span>
+              </div>
+              {%- if option.position == 1 -%}
+                <div class="swatches" role="group" aria-label="{{ option.name | escape }}">
+                  {%- for value in option.values -%}
+                    {%- assign v = product.variants | where: 'option1', value | first -%}
+                    <button class="sw" type="button" data-position="1" data-value="{{ value | escape }}"
+                            aria-pressed="{% if value == option.selected_value %}true{% else %}false{% endif %}"
+                            aria-label="{{ value | escape }}" title="{{ value | escape }}">
+                      {%- if v.featured_image -%}
+                        <img src="{{ v.featured_image | image_url: width: 96 }}" alt="" width="40" height="40" loading="lazy">
+                      {%- else -%}
+                        {{ value }}
+                      {%- endif -%}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              {%- else -%}
+                <div class="chips" role="group" aria-label="{{ option.name | escape }}">
+                  {%- for value in option.values -%}
+                    <button class="chip" type="button" data-position="{{ option.position }}" data-value="{{ value | escape }}"
+                            aria-pressed="{% if value == option.selected_value %}true{% else %}false{% endif %}">{{ value }}</button>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+
+          <input type="hidden" name="id" id="npVariant" value="{{ fv.id }}">
+          <input type="hidden" name="quantity" value="1">
+
+          <div class="field" style="margin-top:1.2rem">
+            <button class="btn np-add" type="submit" id="npAdd"{% unless fv.available %} disabled{% endunless %}>
+              {%- if fv.available -%}Add To Cart — <span id="npAddPrice">{{ fv.price | money }}</span>{%- else -%}Sold Out{%- endif -%}
+            </button>
+          </div>
+        </form>
+
+        <p class="intro">{{ product.description | strip_html | truncate: 240 }}</p>
+
+        <p class="small" style="margin-top:1rem">Tuned to your choice of 432, 440, 442 or 444 Hz before it leaves the workshop. Any other scale to order — <a href="{{ routes.root_url }}pages/contact" style="color:var(--accent)">Ask Us</a>.</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>window.NP_VARIANTS = {{ product.variants | json }};</script>
+<script src="{{ 'js/shop.js' | asset_url }}" defer></script>
+<script src="{{ 'js/site.js' | asset_url }}" defer></script>
+<script src="{{ 'js/chat-data.js' | asset_url }}" defer></script>
+<script src="{{ 'js/chat.js' | asset_url }}" defer></script>

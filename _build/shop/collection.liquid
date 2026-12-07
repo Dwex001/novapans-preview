@@ -1,0 +1,66 @@
+<main>
+
+  <section class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> <span>/</span> <span>{{ collection.title }}</span></nav>
+    <p class="eyebrow">Every Model, Every Finish</p>
+    <h1>{{ collection.title | default: 'All Handpans' }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="lede lede--tight">{{ collection.description }}</div>
+    {%- else -%}
+      <p class="lede lede--tight">Every handpan we make, in every finish we photograph. Tell us 432, 440, 442 or 444 Hz at checkout and we tune yours to it before it leaves the workshop, shipped free anywhere.</p>
+      <p class="lede lede--tight">If the handpan that brought you here was a video, that is how almost everyone started: order one, and you are playing a pattern the same week. Nine notes is enough for your first year — take the Premium when you want the deeper voice.</p>
+    {%- endif -%}
+  </section>
+
+  <section class="section wrap">
+    <div class="shop-split np-collection">
+      {%- for product in collection.products -%}
+        {%- assign fv = product.selected_or_first_available_variant -%}
+        {%- assign colour_option = product.options_with_values[0] -%}
+        <section class="shop-cat" id="{{ product.handle }}">
+
+          <div class="shop-cat-head">
+            <h2>{{ product.title }}</h2>
+            <span class="sales">Part Of 5,000+ Players Since 2016</span>
+          </div>
+
+          <p class="shop-cat-copy">From {{ product.price_min | money }}{% if product.price_min != product.price_max %} to {{ product.price_max | money }}{% endif %}. {{ colour_option.values.size }} finishes, {{ product.options_with_values[1].values | join: ', ' }} — tuned by hand before it ships.</p>
+
+          <a class="btn small" href="{{ product.url }}">Go To Product Page</a>
+
+          <div class="shop-viewer">
+            <div class="shop-stage">
+              <img class="shop-big" src="{{ product.featured_media | image_url: width: 900 }}" alt="{{ product.title | escape }}" width="720" height="720">
+            </div>
+            <p class="shop-stage-meta"><b class="shop-name">{{ fv.option1 }}</b><span class="shop-count">1 / {{ colour_option.values.size }}</span></p>
+          </div>
+
+          <div class="colour-grid" role="group" aria-label="{{ product.title | escape }} finishes">
+            {%- for value in colour_option.values -%}
+              {%- assign v = product.variants | where: 'option1', value | first -%}
+              <a class="colour-tile{% if value == fv.option1 %} is-current{% endif %}"
+                 href="{{ product.url }}?variant={{ v.id }}"
+                 aria-label="{{ value | escape }}"
+                 title="{{ value | escape }}">
+                {%- if v.featured_image -%}
+                  <img src="{{ v.featured_image | image_url: width: 120 }}" alt="" width="52" height="52" loading="lazy">
+                {%- endif -%}
+              </a>
+            {%- endfor -%}
+          </div>
+
+          <p class="small" style="margin-top:0.9rem">All {{ colour_option.values.size }} finishes, each with its own photograph.</p>
+        </section>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  {%- if collection.products.size == 0 -%}
+    <section class="wrap page-head"><p class="lede">Nothing in this collection yet.</p></section>
+  {%- endif -%}
+
+</main>
+
+<script src="{{ 'js/site.js' | asset_url }}" defer></script>
+<script src="{{ 'js/chat-data.js' | asset_url }}" defer></script>
+<script src="{{ 'js/chat.js' | asset_url }}" defer></script>
