@@ -97,6 +97,17 @@
   .mp-arrow{font-style:normal;letter-spacing:0;font-size:.6rem;color:var(--accent)}
   .mp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .mp-table tr:last-child td{border-bottom:0}
+  label.mp-btn{cursor:pointer;display:inline-flex;align-items:center}
+  .mp-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:.7rem;margin:0 0 1.3rem}
+  .mp-kpi{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:.85rem .95rem;display:flex;flex-direction:column;gap:.2rem}
+  .mp-kpi span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .mp-kpi b{font-size:1.18rem;font-variant-numeric:tabular-nums}
+  .mp-chartwrap{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem 1.2rem;margin-bottom:1.4rem}
+  .mp-bars{display:flex;align-items:flex-end;gap:.35rem;height:120px}
+  .mp-bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:.3rem}
+  .mp-bar i{display:block;width:100%;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 55%,transparent));border-radius:5px 5px 0 0;min-height:2px}
+  .mp-bar span{font-size:.62rem;color:var(--muted);white-space:nowrap}
+  @media (max-width:900px){ .mp-kpis{grid-template-columns:repeat(3,1fr)} }
   .mp-sur-cell{max-width:340px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .mp-trk{display:inline-flex;flex-direction:column;gap:.15rem;text-decoration:none;color:inherit}
   .mp-trk-num{font-size:.7rem;color:var(--muted);letter-spacing:.04em}
@@ -165,6 +176,7 @@
     <div class="mp-brandline"><img src="favicon-180.png" alt="NovaPans Handpans" width="34" height="34"><b class="lockup"><i>NovaPans</i><em>Handpans</em></b><span>Master Portal</span></div>
     <nav class="mp-tabs" role="tablist" aria-label="Master portal sections">
       <button class="mp-tab" type="button" role="tab" data-tab="orders" aria-selected="false">Orders</button>
+      <button class="mp-tab" type="button" role="tab" data-tab="ads" aria-selected="false">Ads<span class="mp-badge" data-badge="ads" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-tab="skus" aria-selected="true">Price List</button>
       <button class="mp-tab" type="button" role="tab" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
@@ -417,6 +429,52 @@
       <div class="mp-list" id="reqStored"></div>
     </section>
 
+
+    <section id="panel-ads" role="tabpanel" hidden>
+      <h1>Ads</h1>
+      <p class="mp-lede">What the advertising actually bought: spend, clicks, conversions, cost per conversion and return. Import the Google Ads report as a CSV into here and the numbers stay in this browser; connect the Ads API later and it fills itself.</p>
+      <div class="mp-tools">
+        <input id="adsQ" type="search" placeholder="Search a campaign" aria-label="Search campaigns">
+        <label class="mp-btn ghost" for="adsFile">Import Google Ads CSV</label>
+        <input id="adsFile" type="file" accept=".csv,text/csv" style="display:none">
+        <button class="mp-btn ghost" type="button" id="adsAdd">Add A Campaign</button>
+        <button class="mp-btn ghost" type="button" id="adsCsv">Download CSV</button>
+      </div>
+      <p class="mp-count" id="adsCount"></p>
+
+      <div class="mp-kpis" id="adsKpis"></div>
+
+      <div class="mp-chartwrap">
+        <div class="section-head" style="margin:0 0 .8rem"><h2 style="font-size:1rem">Last 14 Days</h2><p class="small" id="adsChartNote"></p></div>
+        <div class="mp-bars" id="adsBars"></div>
+      </div>
+
+      <table class="mp-table">
+        <thead>
+          <tr>
+            <th class="mp-sort" data-sort="campaign">Campaign</th>
+            <th class="mp-sort" data-sort="status">Status</th>
+            <th class="mp-sort num" data-sort="spend">Spend</th>
+            <th class="mp-sort num" data-sort="clicks">Clicks</th>
+            <th class="mp-sort num" data-sort="impressions">Impressions</th>
+            <th class="mp-sort num" data-sort="ctr">CTR</th>
+            <th class="mp-sort num" data-sort="cpc">CPC</th>
+            <th class="mp-sort num" data-sort="conversions">Conv.</th>
+            <th class="mp-sort num" data-sort="cpa">Cost / Conv.</th>
+            <th class="mp-sort num" data-sort="revenue">Revenue</th>
+            <th class="mp-sort num" data-sort="roas">ROAS</th>
+          </tr>
+          <tr class="mp-filters">
+            <th><input id="fAdsName" type="search" placeholder="Filter" aria-label="Filter campaigns"></th>
+            <th><select id="fAdsStatus" aria-label="Filter by status"><option value="">All</option><option>Active</option><option>Paused</option><option>Ended</option></select></th>
+            <th colspan="9"></th>
+          </tr>
+        </thead>
+        <tbody id="adsRows"></tbody>
+      </table>
+      <p class="mp-foot" id="adsFoot"></p>
+    </section>
+
   </main>
 </div>
 
@@ -426,6 +484,7 @@
 <script src="js/broken-links.js"></script>
 <script src="js/orders-data.js"></script>
 <script src="js/tracking-data.js"></script>
+<script src="js/ads-data.js"></script>
 <script src="js/reviews-data.js"></script>
 <script src="js/surveys-data.js"></script>
 <script>window.NPP_EMBED = true;</script>
@@ -483,7 +542,7 @@ document.getElementById("mpOut").addEventListener("click", function () {
 /* ---------------------------------------------------------------- tabs */
 function show(name){
   document.querySelectorAll(".mp-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
-  ["skus","chat","links","surveys","reviews","requests","orders"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
+  ["skus","chat","links","surveys","reviews","requests","orders","ads"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
   markSeen(name);
 }
 
@@ -534,7 +593,7 @@ function markSeen(tab){
 }
 function route(){
   var h = (location.hash || "").replace("#","");
-  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "surveys": "surveys", "survey": "surveys", "orders": "orders", "order": "orders" };
+  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "surveys": "surveys", "survey": "surveys", "orders": "orders", "order": "orders", "ads": "ads", "ad": "ads", "google-ads": "ads" };
   show(alias[h] || "skus");
 }
 document.querySelectorAll(".mp-tab").forEach(function (b) {
@@ -1137,6 +1196,173 @@ document.getElementById("skuSync").addEventListener("click", function () {
     download(lines.join("\n"), "novapans-orders.csv", "text/csv");
   });
   render();
+})();
+
+/* ---------------------------------------------------------------- ads */
+(function initAds(){
+  var KEY = "npx-ads";
+  var SEED = (window.NP_ADS && window.NP_ADS.campaigns) ? window.NP_ADS.campaigns : [];
+  var sort = { col: "spend", dir: -1 };
+  function esc(t){ return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function money(v){ return "$" + (Number(v) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function num(v){ return (Number(v) || 0).toLocaleString("en-US"); }
+  function load(){ try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return Array.isArray(v) && v.length ? v : SEED.slice(); } catch (e) { return SEED.slice(); } }
+  function save(rows){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
+  function val(id){ var el = document.getElementById(id); return el ? el.value : ""; }
+  function ctr(c){ return c.impressions ? c.clicks / c.impressions : 0; }
+  function cpc(c){ return c.clicks ? c.spend / c.clicks : 0; }
+  function cpa(c){ return c.conversions ? c.spend / c.conversions : 0; }
+  function roas(c){ return c.spend ? (c.revenue || 0) / c.spend : 0; }
+
+  function rowsFiltered(){
+    var q = val("adsQ").trim().toLowerCase(), st = val("fAdsStatus"), n = val("fAdsName").trim().toLowerCase();
+    return load().filter(function (c) {
+      if (q && (c.campaign + " " + (c.status || "")).toLowerCase().indexOf(q) < 0) return false;
+      if (n && (c.campaign || "").toLowerCase().indexOf(n) < 0) return false;
+      if (st && c.status !== st) return false;
+      return true;
+    });
+  }
+
+  function render(){
+    var rows = rowsFiltered();
+    rows.sort(function (a, b) {
+      var k = sort.col, x = k === "campaign" || k === "status" ? String(a[k] || "").toLowerCase() : (k === "ctr" ? ctr(a) : k === "cpc" ? cpc(a) : k === "cpa" ? cpa(a) : k === "roas" ? roas(a) : Number(a[k]) || 0);
+      var y = k === "campaign" || k === "status" ? String(b[k] || "").toLowerCase() : (k === "ctr" ? ctr(b) : k === "cpc" ? cpc(b) : k === "cpa" ? cpa(b) : k === "roas" ? roas(b) : Number(b[k]) || 0);
+      return (x > y ? 1 : x < y ? -1 : 0) * sort.dir;
+    });
+
+    var tb = document.getElementById("adsRows");
+    if (!rows.length) {
+      tb.innerHTML = "<tr><td colspan='11' class='mp-sub'>No campaigns yet. Import a Google Ads CSV or add one by hand.</td></tr>";
+    } else {
+      tb.innerHTML = rows.map(function (c) {
+        var r = roas(c), rcls = !r ? "muted" : r >= 3 ? "ok" : r >= 1.2 ? "wait" : "bad";
+        var stcls = c.status === "Active" ? "ok" : c.status === "Paused" ? "wait" : "muted";
+        return "<tr><td>" + esc(c.campaign) + "</td>" +
+          "<td><span class='mp-st " + stcls + "'>" + esc(c.status || "—") + "</span></td>" +
+          "<td class='num'>" + money(c.spend) + "</td>" +
+          "<td class='num'>" + num(c.clicks) + "</td>" +
+          "<td class='num'>" + num(c.impressions) + "</td>" +
+          "<td class='num'>" + (ctr(c) * 100).toFixed(2) + "%</td>" +
+          "<td class='num'>" + money(cpc(c)) + "</td>" +
+          "<td class='num'>" + num(c.conversions) + "</td>" +
+          "<td class='num'>" + (cpa(c) ? money(cpa(c)) : "—") + "</td>" +
+          "<td class='num'>" + money(c.revenue) + "</td>" +
+          "<td class='num'><span class='mp-st " + rcls + "'>" + (r ? r.toFixed(2) + "x" : "—") + "</span></td></tr>";
+      }).join("");
+    }
+
+    /* totals */
+    var t = { spend: 0, clicks: 0, impressions: 0, conversions: 0, revenue: 0 };
+    rows.forEach(function (c) { ["spend", "clicks", "impressions", "conversions", "revenue"].forEach(function (k) { t[k] += Number(c[k]) || 0; }); });
+    var kpis = [
+      ["Spend", money(t.spend)],
+      ["Clicks", num(t.clicks)],
+      ["Conversions", num(t.conversions)],
+      ["Cost / Conv.", t.conversions ? money(t.spend / t.conversions) : "—"],
+      ["Revenue", money(t.revenue)],
+      ["ROAS", t.spend ? (t.revenue / t.spend).toFixed(2) + "x" : "—"]
+    ];
+    document.getElementById("adsKpis").innerHTML = kpis.map(function (k) {
+      return "<div class='mp-kpi'><span>" + k[0] + "</span><b>" + k[1] + "</b></div>";
+    }).join("");
+
+    /* last 14 days, from the daily arrays */
+    var days = {}, max = 0;
+    rows.forEach(function (c) { (c.daily || []).forEach(function (d) { days[d.date] = days[d.date] || { spend: 0, conv: 0 }; days[d.date].spend += Number(d.spend) || 0; days[d.date].conv += Number(d.conversions) || 0; max = Math.max(max, days[d.date].spend); }); });
+    var keys = Object.keys(days).sort().slice(-14);
+    var bars = document.getElementById("adsBars");
+    if (!keys.length) {
+      bars.innerHTML = "<p class='mp-sub' style='margin:0'>No daily rows yet — the import fills these in.</p>";
+      document.getElementById("adsChartNote").textContent = "";
+    } else {
+      bars.innerHTML = keys.map(function (d) {
+        var h = max ? Math.round((days[d].spend / max) * 100) : 0;
+        return "<div class='mp-bar' title='" + d + " · " + money(days[d].spend) + " · " + days[d].conv + " conv.'><i style='height:" + h + "%'></i><span>" + d.slice(5) + "</span></div>";
+      }).join("");
+      document.getElementById("adsChartNote").textContent = "spend per day, hover for conversions";
+    }
+
+    document.getElementById("adsCount").textContent = rows.length + " campaign" + (rows.length === 1 ? "" : "s") + (window.NP_ADS && window.NP_ADS.fetched ? " · synced " + window.NP_ADS.fetched : " · numbers imported here");
+    document.getElementById("adsFoot").textContent = "ROAS compares revenue to spend. Green is 3x and up, amber 1.2x to 3x, red anything under 1.2x — a campaign below 1.2x is buying sales at a loss.";
+    var badge = document.querySelector('[data-badge="ads"]');
+    if (badge) { var live = load().filter(function (c) { return c.status === "Active"; }).length; badge.textContent = String(live); badge.hidden = !live; }
+  }
+
+  document.querySelectorAll("#panel-ads th.mp-sort").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var col = th.dataset.sort;
+      if (sort.col === col) sort.dir *= -1; else { sort.col = col; sort.dir = col === "campaign" || col === "status" ? 1 : -1; }
+      render();
+    });
+  });
+  ["adsQ", "fAdsName", "fAdsStatus"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener(el.tagName === "SELECT" ? "change" : "input", render);
+  });
+
+  /* CSV import: accepts Google Ads export headers (Campaign, Status, Cost, Clicks, Impressions, Conversions, Conv. value) */
+  var file = document.getElementById("adsFile");
+  if (file) file.addEventListener("change", function () {
+    var f = file.files && file.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || "").replace(/\r/g, "");
+      var lines = text.split("\n").filter(function (l) { return l.trim(); });
+      if (lines.length < 2) return;
+      function cells(line) { var out = [], cur = "", q = false; for (var i = 0; i < line.length; i++) { var ch = line[i]; if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; } else if (ch === "," && !q) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out; }
+      var head = cells(lines[0]).map(function (h) { return h.replace(/^"|"$/g, "").trim().toLowerCase(); });
+      function idx(names) { for (var i = 0; i < names.length; i++) { var j = head.indexOf(names[i]); if (j > -1) return j; } return -1; }
+      var ci = { name: idx(["campaign", "campaign name"]), status: idx(["campaign status", "status"]), spend: idx(["cost", "spend"]), clicks: idx(["clicks"]), impressions: idx(["impressions", "impr."]), conversions: idx(["conversions"]), revenue: idx(["conv. value", "conversion value", "revenue"]) };
+      if (ci.name < 0) { alert("That CSV has no Campaign column."); return; }
+      var byName = {};
+      load().forEach(function (c) { byName[c.campaign] = c; });
+      lines.slice(1).forEach(function (line) {
+        var c = cells(line);
+        var name = (c[ci.name] || "").replace(/^"|"$/g, "").trim();
+        if (!name) return;
+        var g = function (k) { return k > -1 ? Number((c[k] || "0").replace(/[^0-9.\-]/g, "")) || 0 : 0; };
+        var row = byName[name] || (byName[name] = { campaign: name, status: "Active", spend: 0, clicks: 0, impressions: 0, conversions: 0, revenue: 0, daily: [] });
+        if (ci.status > -1 && c[ci.status]) row.status = c[ci.status].replace(/^"|"$/g, "").trim();
+        row.spend += g(ci.spend); row.clicks += g(ci.clicks); row.impressions += g(ci.impressions);
+        row.conversions += g(ci.conversions); row.revenue += g(ci.revenue);
+      });
+      save(Object.keys(byName).map(function (k) { return byName[k]; }));
+      file.value = ""; render();
+    };
+    reader.readAsText(f);
+  });
+
+  var add = document.getElementById("adsAdd");
+  if (add) add.addEventListener("click", function () {
+    var rows = load();
+    rows.unshift({
+      campaign: prompt("Campaign name?") || "New campaign",
+      status: prompt("Status — Active, Paused or Ended?", "Active") || "Active",
+      spend: parseFloat(prompt("Spend so far, in dollars?", "0") || "0") || 0,
+      clicks: parseInt(prompt("Clicks?", "0") || "0", 10) || 0,
+      impressions: parseInt(prompt("Impressions?", "0") || "0", 10) || 0,
+      conversions: parseFloat(prompt("Conversions?", "0") || "0") || 0,
+      revenue: parseFloat(prompt("Revenue from those conversions, in dollars?", "0") || "0") || 0,
+      daily: []
+    });
+    save(rows); render();
+  });
+
+  var csv = document.getElementById("adsCsv");
+  if (csv) csv.addEventListener("click", function () {
+    var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var lines = ["Campaign,Status,Spend,Clicks,Impressions,CTR,CPC,Conversions,Cost per conversion,Revenue,ROAS"];
+    rowsFiltered().forEach(function (c) {
+      lines.push([c.campaign, c.status, c.spend, c.clicks, c.impressions, (ctr(c) * 100).toFixed(2) + "%", cpc(c).toFixed(2), c.conversions, cpa(c).toFixed(2), c.revenue, roas(c).toFixed(2)].map(qq).join(","));
+    });
+    var blob = new Blob([lines.join("\n")], { type: "text/csv" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "novapans-ads.csv"; a.click();
+  });
+
+  if (document.getElementById("adsRows")) render();
 })();
 
 /* ---------------------------------------------------------------- requests */
