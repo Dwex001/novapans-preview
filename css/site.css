@@ -223,7 +223,7 @@ nav.main a:hover, nav.main a[aria-current="page"] { color: var(--ink); }
 
 .pan.editorial { max-width: 340px; margin-left: auto; }
 .finder-grid aside, .finder-grid .pan.editorial { align-self: start; }
-.finder-grid .pan.editorial { max-width: 264px; margin-inline: auto; }
+.finder-grid .pan.editorial { max-width: 264px; margin: 0.6rem auto 0; padding: 5%; }
 
 /* sections */
 section.band { padding-block: clamp(2.4rem, 1.4rem + 4vw, 5rem); border-top: 1px solid var(--line); }
