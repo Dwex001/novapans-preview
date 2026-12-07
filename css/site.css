@@ -1902,3 +1902,6 @@ button.more:hover { text-decoration: underline; }
 /* the two welcome buttons, half the height */
 .welcome-cta .btn,
 .welcome .btn { min-height: 36px; padding: 0.38rem 1.2rem; font-size: 0.9rem; }
+
+/* the finish arrows are gone: the thumbnails and swipe do the walking */
+.shop-nav, .shop-arrow, .gallery-arrow, .pd-nav { display: none !important; }

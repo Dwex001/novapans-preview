@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe</title></head><body style="margin:0">
+<iframe id="f" src="product.html" style="width:390px;height:900px;border:0"></iframe>
+<script>
+var f=document.getElementById('f');
+f.onload=function(){ setTimeout(function(){
+  var d=f.contentDocument, w=f.contentWindow.innerWidth;
+  var before=d.documentElement.scrollWidth;
+  d.documentElement.style.overflowX='visible'; d.body.style.overflowX='visible';
+  d.body.style.maxWidth='none';
+  setTimeout(function(){
+    d.documentElement.style.overflowX='visible';
+    var after=d.documentElement.scrollWidth;
+    document.title='CLIP '+before+' AFTER '+after+'/'+w;
+  },300);
+},2500); };
+</script></body></html>
