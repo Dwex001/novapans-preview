@@ -968,7 +968,7 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 /* ---------- accessories ---------- */
 .acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: clamp(1rem, 0.6rem + 1.4vw, 1.6rem); }
 .acc-card { background: var(--wash); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
-.acc-card img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #0b0b0b; }
+.acc-card img { width: 100%; height: auto; display: block; object-fit: contain; background: var(--wash); }
 .acc-card .acc-body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
 .acc-card h3 { font-size: 1rem; line-height: 1.25; }
 .acc-price { color: var(--accent); font-weight: 700; }
