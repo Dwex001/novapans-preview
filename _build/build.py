@@ -703,7 +703,7 @@ def play_body():
       </div>
 
       <p class="vp-hint">Tap a field, drag across several, or use the number keys — 1 to 8 for the ring, 0 for the ding. Headphones make the low notes easier to hear.</p>
-      <p class="vp-fine">The scale sets the shape of the nine notes; the key moves all nine to a new root. The voice here is synthesised in your browser, as a sketch of the real handpan. <a href="videos.html">Hear the real instruments</a> — every scale has its own film on the handpan you would be buying.</p>
+      <p class="vp-fine">The scale sets the shape of the nine notes; the key moves all nine to a new root. Every note is a real recording from a NovaPans, moved to the key and tuning you choose. <a href="videos.html">Hear the instruments</a> — every scale has its own film on the handpan you would be buying.</p>
     </div>
   </section>
 
@@ -720,6 +720,7 @@ def play_body():
 
 </main>
 
+<script src="js/notes-data.js"></script>
 <script src="js/play.js"></script>
 """
 

@@ -68,6 +68,72 @@
   /* ---------- sound ---------- */
   var AC = null, master = null, verb = null, verbGain = null;
 
+  /* ---------- the real voice: D W's own note files ----------
+     Each file is one struck field of a NovaPans. A note is played by the
+     nearest recording, resampled to the exact frequency the key asks for,
+     so every scale and key sounds like the instrument rather than a synth. */
+  var SAMPLES = [];
+  (function () {
+    var data = window.NP_NOTES;
+    if (!data) return;
+    Object.keys(data).forEach(function (k) {
+      var s = data[k];
+      s.midi = parseInt(k, 10);
+      s.buf = null;
+      SAMPLES.push(s);
+    });
+    SAMPLES.sort(function (a, b) { return a.midi - b.midi; });
+    if (!window.fetch) return;
+    SAMPLES.forEach(function (s) {
+      s.ready = fetch(s.file).then(function (r) { return r.arrayBuffer(); }).catch(function () {});
+    });
+  })();
+
+  var samplesAsked = false;
+  function loadSamples() {
+    if (samplesAsked || !SAMPLES.length) return;
+    samplesAsked = true;
+    SAMPLES.forEach(function (s) {
+      if (!s.ready) return;
+      s.ready.then(function (buf) {
+        if (!buf) return;
+        var done = function (b) { if (b) s.buf = b; };
+        try {
+          var maybe = AC.decodeAudioData(buf.slice(0), done, function () {});
+          if (maybe && maybe.then) maybe.then(done, function () {});
+        } catch (e) {}
+      });
+    });
+  }
+
+  function nearestSample(midi) {
+    var best = null, bd = 1e9;
+    for (var i = 0; i < SAMPLES.length; i++) {
+      var d = Math.abs(SAMPLES[i].midi - midi);
+      if (d < bd) { bd = d; best = SAMPLES[i]; }
+    }
+    return best;
+  }
+
+  function playSample(ac, sample, f, soft) {
+    var src = ac.createBufferSource();
+    src.buffer = sample.buf;
+    src.playbackRate.value = f / sample.hz;
+    var g = ac.createGain();
+    g.gain.value = (soft ? 0.55 : 1) * 0.9;
+    src.connect(g);
+    g.connect(master);
+    if (verb) {
+      var wet = ac.createGain();
+      wet.gain.value = 0.14;
+      g.connect(wet);
+      wet.connect(verb);
+    }
+    var t0 = ac.currentTime + 0.002;
+    src.start(t0);
+    src.stop(t0 + sample.buf.duration / src.playbackRate.value + 0.05);
+  }
+
   function audio() {
     if (!AC) {
       var Ctor = window.AudioContext || window.webkitAudioContext;
@@ -92,6 +158,7 @@
       verbGain.connect(master);
     }
     if (AC.state === "suspended") AC.resume();
+    loadSamples();
     return AC;
   }
 
@@ -105,9 +172,13 @@
   function strike(name, soft) {
     var ac = audio();
     if (!ac) return;
-    var t0 = ac.currentTime;
     var f = freqOf(name);
     var midi = 69 + 12 * Math.log2(f / 440);
+
+    var sample = nearestSample(midi);
+    if (sample && sample.buf) { playSample(ac, sample, f, soft); return; }
+
+    var t0 = ac.currentTime;
     /* low notes ring for the better part of six seconds, the top note about three */
     var tail = Math.max(2.4, 6.2 - (midi - 48) * 0.14);
 
@@ -182,7 +253,7 @@
 
   /* ---------- the pan ---------- */
   var NS = "http://www.w3.org/2000/svg";
-  var CX = 300, CY = 300, RING = 176, FIELD = 47;
+  var CX = 300, CY = 300, RING = 196, FIELD = 39;
 
   function el(tag, attrs) {
     var e = document.createElementNS(NS, tag);
@@ -349,6 +420,10 @@
     else if (/^[1-9]$/.test(e.key)) n = parseInt(e.key, 10);
     if (n > -1 && fields[n]) { e.preventDefault(); hit(fields[n]); }
   });
+
+  /* decode the real notes up front, while the page settles; the first
+     tap then has the instrument ready instead of a synth stand-in */
+  try { audio(); } catch (e) {}
 
   paintChips();
   paintKeys();

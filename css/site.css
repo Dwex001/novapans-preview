@@ -613,13 +613,14 @@ details.acc:last-of-type { border-bottom: 1px solid var(--line); }
 :root[data-theme="light"] .card-soft .card-art img { filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.18)); }
 
 /* the finder opens with the film and how to choose */
-.finder-intro{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:clamp(1rem,0.6rem+2vw,2rem);align-items:center;margin-bottom:1.6rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.finder-intro{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:clamp(1.4rem,0.9rem + 2.4vw,3rem);align-items:start;margin-bottom:1.8rem;padding-bottom:1.6rem;border-bottom:1px solid var(--line)}
 .finder-film{margin:0;display:grid;gap:0.5rem;min-width:0}
 .finder-film .video-poster{border-radius:14px;overflow:hidden;display:block;width:100%;padding:0;border:none;background:none;position:relative;cursor:pointer}
 .finder-film figcaption{font-size:0.8rem;letter-spacing:0.06em;color:var(--muted)}
-.finder-copy h3{font-size:1.25rem;margin:0 0 0.5rem}
-.finder-copy p{font-size:0.95rem;line-height:1.6;color:var(--muted);margin:0 0 0.7rem;max-width:52ch}
-@media (max-width:760px){.finder-intro{grid-template-columns:1fr}.finder-film img{width:100%}}
+.finder-copy h3{font-size:clamp(1.3rem,1.05rem + 0.6vw,1.6rem);line-height:1.15;letter-spacing:-0.015em;margin:0 0 0.75rem}
+.finder-copy p{font-size:0.95rem;line-height:1.65;color:var(--muted);margin:0 0 0.8rem;max-width:54ch}
+.finder-copy p.small{font-size:0.86rem;margin-top:1rem;padding-top:0.9rem;border-top:1px solid var(--line);max-width:48ch}
+@media (max-width:760px){.finder-intro{grid-template-columns:1fr;gap:1rem}.finder-film img{width:100%}.finder-copy p.small{margin-top:0.8rem;padding-top:0}}
 
 /* a short wall of players, as a list rather than a wall of cards */
 .player-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 2.4rem}
