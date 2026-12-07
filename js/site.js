@@ -831,4 +831,129 @@
     }, 30000);
   }
 
+  /* ---------- the account: header avatar, sign-in, your orders ---------- */
+  var ACCOUNT_KEY = "np-account";
+  var PERSON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.2" r="3.4"/><path d="M5.4 19.4a6.9 6.9 0 0 1 13.2 0"/></svg>';
+
+  function getAccount() {
+    try { return JSON.parse(localStorage.getItem(ACCOUNT_KEY) || "null"); } catch (e) { return null; }
+  }
+  function setAccount(acct) {
+    try {
+      if (acct) localStorage.setItem(ACCOUNT_KEY, JSON.stringify(acct));
+      else localStorage.removeItem(ACCOUNT_KEY);
+    } catch (e) {}
+  }
+  function initialsOf(name) {
+    return String(name || "?").trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+  }
+  function nameFromEmail(email) {
+    return email.split("@")[0].replace(/[._\-]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }).trim() || "You";
+  }
+
+  function paintAccount() {
+    var btn = document.getElementById("accountBtn");
+    var av = document.getElementById("accountAv");
+    if (!btn || !av) return;
+    var acct = getAccount();
+    if (acct) {
+      av.textContent = initialsOf(acct.name);
+      av.classList.add("is-in");
+      btn.setAttribute("href", "orders.html");
+      btn.setAttribute("aria-label", "Your account, " + acct.name);
+    } else {
+      av.innerHTML = PERSON_SVG;
+      av.classList.remove("is-in");
+      btn.setAttribute("href", "login.html");
+      btn.setAttribute("aria-label", "Log in to your account");
+    }
+  }
+  paintAccount();
+
+  /* sign-in page */
+  var loginForm = document.getElementById("loginForm");
+  if (loginForm) {
+    var loginOpen = document.getElementById("loginOpen");
+    var loginDone = document.getElementById("loginDone");
+
+    function paintLogin() {
+      var acct = getAccount();
+      loginOpen.hidden = !!acct;
+      loginDone.hidden = !acct;
+      if (acct) {
+        document.getElementById("loginName").textContent = "Hello, " + acct.name;
+        document.getElementById("loginMail").textContent = acct.email;
+      }
+    }
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = document.getElementById("acctEmail").value.trim();
+      var pass = document.getElementById("acctPass").value;
+      if (!email || email.indexOf("@") < 1) {
+        document.getElementById("acctEmail").focus();
+        return;
+      }
+      if (!pass) {
+        document.getElementById("acctPass").focus();
+        return;
+      }
+      setAccount({ email: email, name: nameFromEmail(email) });
+      paintLogin();
+      paintAccount();
+      var next = new URLSearchParams(location.search).get("next") || "orders.html";
+      setTimeout(function () { location.href = next; }, 450);
+    });
+
+    document.getElementById("loginOut").addEventListener("click", function () {
+      setAccount(null);
+      paintLogin();
+      paintAccount();
+    });
+
+    paintLogin();
+  }
+
+  /* orders page: the gate, then the account's own list */
+  var acctGate = document.getElementById("acctGate");
+  var acctOrders = document.getElementById("acctOrders");
+  if (acctGate && acctOrders) {
+    var me = getAccount();
+    if (me) {
+      acctGate.hidden = true;
+      acctOrders.hidden = false;
+      document.getElementById("acctHello").textContent = "Hello, " + me.name;
+      document.getElementById("acctSub").textContent = "Signed in as " + me.email;
+
+      var stageNames = Array.prototype.map.call(document.querySelectorAll(".stage h3"), function (n) { return n.textContent; });
+      var grid = document.getElementById("acctOrderGrid");
+      grid.innerHTML = Object.keys(ORDERS).map(function (key) {
+        var o = ORDERS[key];
+        var stage = stageNames[o.stage] || "In Progress";
+        return '<button class="acct-order card-soft" type="button" data-order="' + key + '">' +
+          '<span class="tag">' + stage + '</span>' +
+          "<h3>" + o.lines[0][1] + "</h3>" +
+          "<p>" + o.lines[1][1] + " · " + o.lines[2][1] + " · " + o.lines[3][1] + "</p>" +
+          '<p class="small">Order ' + key + " · placed " + dayFmt(o.placed) + "</p>" +
+          '<span class="more">Open The Order</span></button>';
+      }).join("");
+
+      grid.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-order]");
+        if (!b) return;
+        field.value = b.dataset.order;
+        orderForm.dispatchEvent(new Event("submit", { cancelable: true }));
+        document.getElementById("orderLookup").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("signOut").addEventListener("click", function () {
+        setAccount(null);
+        location.reload();
+      });
+    } else {
+      acctGate.hidden = false;
+      acctOrders.hidden = true;
+    }
+  }
+
 })();

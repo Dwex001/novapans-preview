@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/chat.css">
 <script>(function(){try{var t=localStorage.getItem("np-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 </head>
 <body>
@@ -56,6 +57,9 @@
     </nav>
     <div class="header-cta">
       <a class="cart" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span>Cart (0)</span></a>
+      <a class="account" href="login.html" id="accountBtn" aria-label="Your Account">
+        <span class="account-av" id="accountAv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.2" r="3.4"/><path d="M5.4 19.4a6.9 6.9 0 0 1 13.2 0"/></svg></span>
+      </a>
       <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to light mode">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg>
@@ -183,6 +187,7 @@
           <li><a href="faq.html">Questions</a></li>
           <li><a href="reviews.html">Reviews</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Your Account</a></li>
         </ul>
       </div>
       <div>
@@ -197,11 +202,13 @@
     </div>
     <div class="foot-note">
       <span>Design proposal for NovaPans Handpans — not the live store.</span>
-      <span id="buildStamp">Live preview</span>
+      <span><a href="portal.html" style="color:inherit">Team Inbox</a> · <span id="buildStamp">Live preview</span></span>
     </div>
   </div>
 </footer>
 
 <script src="js/site.js"></script>
+<script src="js/chat-data.js"></script>
+<script src="js/chat.js"></script>
 </body>
 </html>

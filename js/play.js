@@ -8,9 +8,62 @@
   if (!host || !window.NP_PANS) return;
 
   var PANS = window.NP_PANS;
-  var state = { scale: "d-hijaz", tune: 440 };
+  var state = { scale: "d-hijaz", key: "D", tune: 440 };
 
   var SEMI = { C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11 };
+
+  /* ---------- scales are shapes, keys are roots ---------- */
+  var SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  var FLAT = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+  var SHARP_KEYS = ["G", "D", "A", "E", "B", "F#", "C#"];
+  var KEYS = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "G#", "A", "Bb", "B"];
+  function namesFor(key) { return SHARP_KEYS.indexOf(key) >= 0 ? SHARP : FLAT; }
+
+  function midiOf(name) {
+    var m = /^([A-G][#b]?)(-?\d)$/.exec(name);
+    if (!m) return 50;
+    return 12 * (parseInt(m[2], 10) + 1) + SEMI[m[1]];
+  }
+  function nameOf(midi, names) {
+    var table = names || SHARP;
+    return table[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+  }
+
+  /* each pan in the shop gives the shape of its nine notes: the steps above
+     its own ding. The key then lifts the whole shape onto a new root, so any
+     scale can be played in any of the twelve keys. */
+  var NAME_FIX = { "d-sabye": "Sabye Deep", "gs-kurd": "Kurd Mini" };
+
+  var SCALES = [];
+  Object.keys(PANS).forEach(function (id) {
+    var pan = PANS[id];
+    var m = /^([A-G][#b]?)\s+(.+)$/.exec(pan.label);
+    var base = midiOf(pan.notes[0]);
+    SCALES.push({
+      id: id,
+      name: NAME_FIX[id] || (m ? m[2] : pan.label),
+      base: m ? m[1] : "D",
+      notes: pan.notes.slice(),
+      steps: pan.notes.map(function (n) { return midiOf(n) - base; })
+    });
+  });
+  /* the classic D Kurd, the scale most people start on */
+  SCALES.unshift({ id: "d-kurd", name: "Kurd", base: "D",
+                   notes: ["D3", "A3", "Bb3", "C4", "D4", "E4", "F4", "G4", "A4"],
+                   steps: [0, 7, 8, 10, 12, 14, 15, 17, 19] });
+
+  function scaleOf(id) {
+    var hit = SCALES.filter(function (s) { return s.id === id; })[0];
+    return hit || SCALES[0];
+  }
+  function currentNotes() {
+    var sc = scaleOf(state.scale);
+    /* in its own key the pan keeps the exact spelling the shop prints */
+    if (state.key === sc.base && sc.notes) return sc.notes.slice();
+    var root = 12 * (3 + 1) + SEMI[state.key];
+    var names = namesFor(state.key);
+    return sc.steps.map(function (step) { return nameOf(root + step, names); });
+  }
 
   /* ---------- sound ---------- */
   var AC = null, master = null, verb = null, verbGain = null;
@@ -115,7 +168,7 @@
   }
 
   function draw() {
-    var notes = PANS[state.scale].notes;
+    var notes = currentNotes();
     host.innerHTML = "";
     var defs = el("defs", {});
     defs.innerHTML =
@@ -202,21 +255,22 @@
 
   /* ---------- scale chips + tuning ---------- */
   var chipBar = document.getElementById("vpScales");
+  var keyBar = document.getElementById("vpKeys");
   var tuneBar = document.getElementById("vpTune");
   var title = document.getElementById("vpTitle");
   var sub = document.getElementById("vpNotes");
 
   function paintChips() {
     chipBar.innerHTML = "";
-    Object.keys(PANS).forEach(function (id) {
+    SCALES.forEach(function (sc) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "chip";
-      b.dataset.scale = id;
-      b.textContent = PANS[id].label;
-      b.setAttribute("aria-pressed", id === state.scale ? "true" : "false");
+      b.dataset.scale = sc.id;
+      b.textContent = sc.name;
+      b.setAttribute("aria-pressed", sc.id === state.scale ? "true" : "false");
       b.addEventListener("click", function () {
-        state.scale = id;
+        state.scale = sc.id;
         paintChips();
         draw();
         paintHead();
@@ -225,10 +279,31 @@
     });
   }
 
+  function paintKeys() {
+    if (!keyBar) return;
+    keyBar.innerHTML = "";
+    KEYS.forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip chip-key";
+      b.dataset.key = k;
+      b.textContent = k;
+      b.setAttribute("aria-pressed", k === state.key ? "true" : "false");
+      b.setAttribute("aria-label", "Key of " + k);
+      b.addEventListener("click", function () {
+        state.key = k;
+        paintKeys();
+        draw();
+        paintHead();
+      });
+      keyBar.appendChild(b);
+    });
+  }
+
   function paintHead() {
-    var pan = PANS[state.scale];
-    if (title) title.textContent = pan.label;
-    if (sub) sub.textContent = pan.notes.join(" · ") + " · " + state.tune + " Hz";
+    var sc = scaleOf(state.scale);
+    if (title) title.textContent = state.key + " " + sc.name;
+    if (sub) sub.textContent = currentNotes().join(" · ") + " · " + state.tune + " Hz";
   }
 
   if (tuneBar) {
@@ -253,6 +328,7 @@
   });
 
   paintChips();
+  paintKeys();
   draw();
   paintHead();
   }

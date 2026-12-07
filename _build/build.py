@@ -48,6 +48,7 @@ def head(title, description):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/chat.css">
 {THEME_SCRIPT}
 </head>
 <body>
@@ -56,6 +57,10 @@ def head(title, description):
 
 CART_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/>'
              '<path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>')
+
+ACCOUNT_BUTTON = """      <a class="account" href="login.html" id="accountBtn" aria-label="Your Account">
+        <span class="account-av" id="accountAv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.2" r="3.4"/><path d="M5.4 19.4a6.9 6.9 0 0 1 13.2 0"/></svg></span>
+      </a>"""
 
 MENU = {
     "shop.html": [("All Handpans", "shop.html"), ("Generation 4", "shop.html#starter"),
@@ -101,6 +106,7 @@ def header(current):
     </nav>
     <div class="header-cta">
       <a class="cart" href="cart.html" aria-label="Cart">{CART_ICON}<span>Cart (0)</span></a>
+{ACCOUNT_BUTTON}
 {THEME_BUTTON}
       <a class="btn small" href="index.html#finder">Find Your Handpan</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span class="menu-label">Menu</span><span></span><span></span><span></span></button>
@@ -151,6 +157,7 @@ FOOTER = """
           <li><a href="faq.html">Questions</a></li>
           <li><a href="reviews.html">Reviews</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Your Account</a></li>
         </ul>
       </div>
       <div>
@@ -165,12 +172,14 @@ FOOTER = """
     </div>
     <div class="foot-note">
       <span>Design proposal for NovaPans Handpans — not the live store.</span>
-      <span id="buildStamp">Live preview</span>
+      <span><a href="portal.html" style="color:inherit">Team Inbox</a> · <span id="buildStamp">Live preview</span></span>
     </div>
   </div>
 </footer>
 
 <script src="js/site.js"></script>
+<script src="js/chat-data.js"></script>
+<script src="js/chat.js"></script>
 </body>
 </html>
 """
@@ -432,6 +441,54 @@ FILMS = [
 ]
 
 
+# ---------------------------------------------------------------- Shorts
+# The fifteen most-watched films from the NovaPans channel's Shorts tab,
+# ranked by view count as YouTube shows it (read 2026-12-07).
+SHORTS = [
+    ("eQKoeK6-UVY", "Handpan Melodies", "7K"),
+    ("yedR8KQ6Ei8", "Handpan Melodies (2)", "3.9K"),
+    ("Uoo-mrA8ZYM", "This Is How You Play Something Really Cool On The Handpan", "2.8K"),
+    ("QCVwHwgH9xY", "Classical Music On The Handpan", "2.6K"),
+    ("LKYlYLFllqw", "Arpeggios On The Handpan", "2.1K"),
+    ("1PRNxyi_VHo", "The Tremolo Effect On The Handpan", "1.8K"),
+    ("5U6bax5zNVc", "Keep A Straight Back Y'All!", "1.8K"),
+    ("2jA7sy0ipFw", "Do You Recognise This Masterpiece?", "1.7K"),
+    ("Lew6JTkARx4", "Jamming On Rooftops", "1.5K"),
+    ("P5D2ILnVQPk", "The Delay Effect On The Handpan", "1.4K"),
+    ("JukAfBtLjiE", "The Chorus Effect On The Handpan", "1.3K"),
+    ("7zFDcRAUanI", "What Experimenting On The Handpan Looks Like", "1.2K"),
+    ("ztVU-hMj6mU", "Learn Kate Stone On The Handpan", "1.2K"),
+    ("mkOJtfAXPtQ", "Misty Mountains, The Hobbit \u2014 On The Handpan", "1.2K"),
+    ("Ca_ke1skoz4", "Watch Me Make The Flowers Dance", "1.1K"),
+]
+
+
+def shorts_section():
+    cards = "\n".join(
+        f"""      <a class="short-card" href="https://www.youtube.com/shorts/{vid}" target="_blank" rel="noopener">
+        <span class="short-thumb">
+          <img src="assets/shorts/{vid}.webp" alt="" width="270" height="480" loading="lazy">
+          <span class="short-rank">{i + 1}</span>
+          <span class="short-views">{views} views</span>
+        </span>
+        <span class="short-meta"><b>{title}</b></span>
+      </a>"""
+        for i, (vid, title, views) in enumerate(SHORTS)
+    )
+    return f"""
+  <section class="section wrap" id="shorts">
+    <div class="section-head">
+      <h2>Fifteen Shorts, Most Watched First</h2>
+      <p>The channel's short films — one idea each, usually a single pattern or effect, filmed in one take. Ranked by views; scroll the row to see all fifteen.</p>
+    </div>
+    <div class="short-rail">
+{cards}
+    </div>
+    <p class="small" style="margin-top:1.2rem">Every one opens on YouTube's own shorts player.</p>
+  </section>
+"""
+
+
 def videos_body():
     films = "\n".join(
         f"""      <figure class="film">
@@ -460,6 +517,7 @@ def videos_body():
     <p class="small" style="margin-top:2rem; max-width:60ch">Every film above is NovaPans' own, published on their YouTube channel. Scales and finishes follow what is in the shop this month.</p>
   </section>
 
+{shorts_section()}
   <section class="section wrap" id="community">
     <div class="section-head">
       <h2>Played By Everyone Else</h2>
@@ -607,10 +665,11 @@ def play_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="learn.html">Learn</a> <span>/</span> <span>The Virtual Handpan</span></nav>
     <p class="eyebrow">Play It In The Browser</p>
     <h1>The Virtual Handpan</h1>
-    <p class="lede">Every scale in the shop, on a handpan you can tap right now. Pick the scale, then play the fields with your fingers — the ding in the middle, the notes around it.</p>
+    <p class="lede">Every tuning in the shop, on a handpan you can tap right now — and the key is yours to move. Pick a scale, pick a key, then play the fields with your fingers: the ding in the middle, the notes around it.</p>
     <div class="head-meta">
-      <span><b>9</b> Notes Per Scale</span>
-      <span><b>7</b> Scales</span>
+      <span><b>8</b> Scales</span>
+      <span><b>12</b> Keys</span>
+      <span><b>9</b> Notes Each</span>
       <span><b>440</b> Or 432 Hz</span>
     </div>
   </section>
@@ -618,10 +677,20 @@ def play_body():
   <section class="section wrap">
     <div class="vp">
       <div class="vp-bar">
-        <div class="chips" id="vpScales" role="group" aria-label="Choose a scale"></div>
+        <div class="vp-group">
+          <span class="vp-label">Scale</span>
+          <div class="chips" id="vpScales" role="group" aria-label="Choose a scale"></div>
+        </div>
         <div class="vp-tune" id="vpTune" role="group" aria-label="Tuning">
           <button type="button" data-tune="440" aria-pressed="true">440 Hz</button>
           <button type="button" data-tune="432" aria-pressed="false">432 Hz</button>
+        </div>
+      </div>
+
+      <div class="vp-bar vp-bar-key">
+        <div class="vp-group">
+          <span class="vp-label">Key</span>
+          <div class="chips" id="vpKeys" role="group" aria-label="Choose a key"></div>
         </div>
       </div>
 
@@ -634,7 +703,7 @@ def play_body():
       </div>
 
       <p class="vp-hint">Tap a field, drag across several, or use the number keys — 1 to 8 for the ring, 0 for the ding. Headphones make the low notes easier to hear.</p>
-      <p class="vp-fine">The voice here is synthesised in your browser, as a sketch of the real handpan. <a href="videos.html">Hear the real instruments</a> — every scale has its own film on the handpan you would be buying.</p>
+      <p class="vp-fine">The scale sets the shape of the nine notes; the key moves all nine to a new root. The voice here is synthesised in your browser, as a sketch of the real handpan. <a href="videos.html">Hear the real instruments</a> — every scale has its own film on the handpan you would be buying.</p>
     </div>
   </section>
 
@@ -910,6 +979,57 @@ def stage_html():
     return "\n".join(rows)
 
 
+def login_body():
+    return """
+<main>
+
+  <section class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Your Account</span></nav>
+    <p class="eyebrow">Your Account</p>
+    <h1>Login To See Your Orders</h1>
+    <p class="lede">One sign-in for every handpan you have bought — its stage in the workshop, its finish and its tracking number, waiting where you left them.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="acct-split">
+      <form class="acct-form" id="loginForm" novalidate>
+        <div id="loginOpen">
+          <div class="field">
+            <label class="label" for="acctEmail">Email</label>
+            <input id="acctEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" spellcheck="false">
+          </div>
+          <div class="field">
+            <label class="label" for="acctPass">Password</label>
+            <input id="acctPass" name="password" type="password" autocomplete="current-password" placeholder="Your password">
+          </div>
+          <button class="btn" type="submit" style="width:100%">Log In</button>
+          <p class="small" style="margin-top:0.9rem">First time here? The same form creates your account — there is nothing else to fill in.</p>
+          <p class="small" style="margin-top:0.5rem">Preview build: any email and password work, and they stay in this browser.</p>
+        </div>
+
+        <div id="loginDone" hidden>
+          <span class="eyebrow">Signed In</span>
+          <h2 id="loginName" style="margin-top:0.5rem">Your Account</h2>
+          <p class="small" id="loginMail">—</p>
+          <div class="acct-actions" style="margin-top:1.2rem">
+            <a class="btn" href="orders.html">See Your Orders</a>
+            <button class="btn ghost" type="button" id="loginOut">Sign Out</button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="acct-side">
+        <div class="card-soft"><span class="tag">Orders</span><h3>Every Order In One Place</h3><p>Stage by stage, from the workshop to your door, with the finish, scale and note count you chose.</p></div>
+        <div class="card-soft"><span class="tag">Tracking</span><h3>No Order Number To Find</h3><p>You should not have to search an old email for NP-1842. It is simply there.</p></div>
+        <div class="card-soft"><span class="tag">Support</span><h3>Ask Us Anything</h3><p>Reply from your order, or open the chat in the corner on any page.</p></div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+"""
+
+
 def orders_body():
     return """
 <main>
@@ -921,7 +1041,32 @@ def orders_body():
     <p class="lede">Every handpan is built to order, so the wait is real — two to three weeks in the workshop. Follow it stage by stage from the moment you pay to the knock at the door.</p>
   </section>
 
-  <section class="section wrap">
+  <section class="section wrap" id="yourOrders">
+    <div class="acct-gate" id="acctGate">
+      <span class="eyebrow">Your Orders</span>
+      <h2>Login To See Your Orders</h2>
+      <p>Sign in once and every handpan you have bought sits here with its stage, its finish and its tracking — no order number to dig out of an email.</p>
+      <div class="acct-actions">
+        <a class="btn" href="login.html?next=orders.html">Log In</a>
+        <a class="btn ghost" href="#orderForm">Track By Order Number</a>
+      </div>
+      <p class="small" style="margin-top:0.9rem">Preview build: the sign-in is a mock, and the three orders below are samples.</p>
+    </div>
+
+    <div class="acct-orders" id="acctOrders" hidden>
+      <div class="acct-orders-head">
+        <div>
+          <span class="eyebrow">Your Orders</span>
+          <h2 id="acctHello">Your Handpans</h2>
+          <p class="small" id="acctSub">Signed in as —</p>
+        </div>
+        <button class="btn ghost small" type="button" id="signOut">Sign Out</button>
+      </div>
+      <div class="acct-order-grid" id="acctOrderGrid"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="orderLookup">
     <form class="order-lookup" id="orderForm" novalidate>
       <div class="field">
         <label class="label" for="orderNo">Order Number</label>
@@ -988,23 +1133,34 @@ def story_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Our Story</span></nav>
     <p class="eyebrow">Since 2016</p>
     <h1>Making The Handpan Ordinary</h1>
-    <p class="lede">A handpan used to be an instrument you saw in a video and never touched. Our whole job since 2016 has been to change that — to put a real, well-tuned pan within reach of anyone who wants one.</p>
+    <p class="lede">I play most days, and I still remember the first handpan I touched — it belonged to somebody else, and I was almost afraid to hit it. Everything since 2016 has been an attempt to make that moment ordinary, and to make the instrument itself something an ordinary person can afford.</p>
+  </section>
+
+  <section class="wrap">
+    <figure class="story-portrait">
+      <img src="assets/story-david.jpg" alt="David playing a Premium Handpan in the garden behind the workshop" width="864" height="506">
+      <figcaption>Playing the Premium Handpan in the garden behind the workshop — the same garden every NovaPans film is shot in.</figcaption>
+    </figure>
   </section>
 
   <section class="section wrap">
     <div class="story-grid">
       <div class="prose">
-        <h2>It Started With A Price</h2>
-        <p>In 2016 a decent handpan cost more than a used car. The instrument had become something to admire in videos rather than something to own and play. We thought that was backwards: the handpan is one of the easiest instruments in the world to pick up, and one of the hardest to buy.</p>
-        <p>So NovaPans was built around a single, stubborn idea — make the handpan accessible and affordable to the greater public, and keep it that way.</p>
+        <h2>The First One I Could Not Afford</h2>
+        <p>In 2016 I went looking for a handpan of my own. The ones I loved cost more than a used car, and the ones I could afford were not worth the money. I kept coming back to the same thought: this is one of the easiest instruments in the world to make a first sound on, so why is it one of the hardest to buy?</p>
+        <p>So I started making them. Not to launch a brand — I wanted the pan, and the only honest way to get one at a fair price was to build them in volume and sell them myself.</p>
 
-        <h2>How The Price Stays Down</h2>
-        <p>Most handpans are made in tiny batches and sold through layers of dealers, and the price reflects that. We build in volume, tune every pan ourselves, and sell directly. There is no showroom and no middleman between the workshop and your door.</p>
-        <p>That is why the same nine notes cost $859 here rather than $2,000 and up elsewhere — not because something is missing from the pan, but because nothing is added to the price.</p>
+        <h2>Why The Price Is What It Is</h2>
+        <p>Every pan is still tuned by hand, and that is the part I will not rush. What we do differently is everything around it: we build in batches instead of ones and twos, we sell directly instead of through dealers and showrooms, and we keep the catalogue simple.</p>
+        <p>That is why the same nine notes cost $859 here instead of $2,000 and up. Nothing is missing from the handpan. Nothing is added to the price.</p>
 
-        <h2>What Never Gets Cut</h2>
-        <p>Stainless steel, hand tuning, a full scale played through before packing, free shipping worldwide, and a twenty-eight-finish catalogue on the starter model alone. Cheaper, not lesser.</p>
-        <p>And the teaching stays free — four series of films, the app, the patterns and the songs, whether or not you ever buy from us.</p>
+        <h2>What I Refuse To Cut</h2>
+        <p>Stainless steel that will not rust under your hands. Every scale played through, note by note, before a pan goes in its case. Free shipping, wherever you are. Twenty-eight finishes on the starter model, because it should look like something you chose, not something you settled for.</p>
+        <p>And the teaching stays free: forty-eight films across four series, the app, the patterns, the songs — whether you buy from us or not. I filmed that library myself, in the garden behind the workshop, usually in one take, because I would rather show you how it is actually played than sell you a perfect edit.</p>
+
+        <h2>What I Want Out Of This</h2>
+        <p>I do not want a handpan to feel precious. I want a nine-year-old in a school hall and a seventy-year-old on a balcony to own one, and to learn it without paying for lessons.</p>
+        <p>If you have never touched one, you are exactly who this was built for.</p>
       </div>
 
       <aside class="story-facts">
@@ -1233,6 +1389,10 @@ if __name__ == "__main__":
     page("orders.html", "Track Your Order — Orders | NovaPans",
          "Follow your handpan from the workshop to your door, stage by stage.",
          "orders.html", orders_body())
+
+    page("login.html", "Login — Your Account | NovaPans Handpans",
+         "Sign in to see every handpan you have ordered, its stage in the workshop and its tracking.",
+         "login.html", login_body())
 
     page("story.html", "Our Story — Making The Handpan Ordinary | NovaPans Handpans",
          "Since 2016 NovaPans has worked to make the handpan accessible and affordable — built in volume, tuned by hand and sold directly.",

@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/chat.css">
 <script>(function(){try{var t=localStorage.getItem("np-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 </head>
 <body>
@@ -56,6 +57,9 @@
     </nav>
     <div class="header-cta">
       <a class="cart" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span>Cart (0)</span></a>
+      <a class="account" href="login.html" id="accountBtn" aria-label="Your Account">
+        <span class="account-av" id="accountAv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.2" r="3.4"/><path d="M5.4 19.4a6.9 6.9 0 0 1 13.2 0"/></svg></span>
+      </a>
       <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to light mode">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg>
@@ -90,23 +94,34 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Our Story</span></nav>
     <p class="eyebrow">Since 2016</p>
     <h1>Making The Handpan Ordinary</h1>
-    <p class="lede">A handpan used to be an instrument you saw in a video and never touched. Our whole job since 2016 has been to change that — to put a real, well-tuned pan within reach of anyone who wants one.</p>
+    <p class="lede">I play most days, and I still remember the first handpan I touched — it belonged to somebody else, and I was almost afraid to hit it. Everything since 2016 has been an attempt to make that moment ordinary, and to make the instrument itself something an ordinary person can afford.</p>
+  </section>
+
+  <section class="wrap">
+    <figure class="story-portrait">
+      <img src="assets/story-david.jpg" alt="David playing a Premium Handpan in the garden behind the workshop" width="864" height="506">
+      <figcaption>Playing the Premium Handpan in the garden behind the workshop — the same garden every NovaPans film is shot in.</figcaption>
+    </figure>
   </section>
 
   <section class="section wrap">
     <div class="story-grid">
       <div class="prose">
-        <h2>It Started With A Price</h2>
-        <p>In 2016 a decent handpan cost more than a used car. The instrument had become something to admire in videos rather than something to own and play. We thought that was backwards: the handpan is one of the easiest instruments in the world to pick up, and one of the hardest to buy.</p>
-        <p>So NovaPans was built around a single, stubborn idea — make the handpan accessible and affordable to the greater public, and keep it that way.</p>
+        <h2>The First One I Could Not Afford</h2>
+        <p>In 2016 I went looking for a handpan of my own. The ones I loved cost more than a used car, and the ones I could afford were not worth the money. I kept coming back to the same thought: this is one of the easiest instruments in the world to make a first sound on, so why is it one of the hardest to buy?</p>
+        <p>So I started making them. Not to launch a brand — I wanted the pan, and the only honest way to get one at a fair price was to build them in volume and sell them myself.</p>
 
-        <h2>How The Price Stays Down</h2>
-        <p>Most handpans are made in tiny batches and sold through layers of dealers, and the price reflects that. We build in volume, tune every pan ourselves, and sell directly. There is no showroom and no middleman between the workshop and your door.</p>
-        <p>That is why the same nine notes cost $859 here rather than $2,000 and up elsewhere — not because something is missing from the pan, but because nothing is added to the price.</p>
+        <h2>Why The Price Is What It Is</h2>
+        <p>Every pan is still tuned by hand, and that is the part I will not rush. What we do differently is everything around it: we build in batches instead of ones and twos, we sell directly instead of through dealers and showrooms, and we keep the catalogue simple.</p>
+        <p>That is why the same nine notes cost $859 here instead of $2,000 and up. Nothing is missing from the handpan. Nothing is added to the price.</p>
 
-        <h2>What Never Gets Cut</h2>
-        <p>Stainless steel, hand tuning, a full scale played through before packing, free shipping worldwide, and a twenty-eight-finish catalogue on the starter model alone. Cheaper, not lesser.</p>
-        <p>And the teaching stays free — four series of films, the app, the patterns and the songs, whether or not you ever buy from us.</p>
+        <h2>What I Refuse To Cut</h2>
+        <p>Stainless steel that will not rust under your hands. Every scale played through, note by note, before a pan goes in its case. Free shipping, wherever you are. Twenty-eight finishes on the starter model, because it should look like something you chose, not something you settled for.</p>
+        <p>And the teaching stays free: forty-eight films across four series, the app, the patterns, the songs — whether you buy from us or not. I filmed that library myself, in the garden behind the workshop, usually in one take, because I would rather show you how it is actually played than sell you a perfect edit.</p>
+
+        <h2>What I Want Out Of This</h2>
+        <p>I do not want a handpan to feel precious. I want a nine-year-old in a school hall and a seventy-year-old on a balcony to own one, and to learn it without paying for lessons.</p>
+        <p>If you have never touched one, you are exactly who this was built for.</p>
       </div>
 
       <aside class="story-facts">
@@ -169,6 +184,7 @@
           <li><a href="faq.html">Questions</a></li>
           <li><a href="reviews.html">Reviews</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Your Account</a></li>
         </ul>
       </div>
       <div>
@@ -183,11 +199,13 @@
     </div>
     <div class="foot-note">
       <span>Design proposal for NovaPans Handpans — not the live store.</span>
-      <span id="buildStamp">Live preview</span>
+      <span><a href="portal.html" style="color:inherit">Team Inbox</a> · <span id="buildStamp">Live preview</span></span>
     </div>
   </div>
 </footer>
 
 <script src="js/site.js"></script>
+<script src="js/chat-data.js"></script>
+<script src="js/chat.js"></script>
 </body>
 </html>
