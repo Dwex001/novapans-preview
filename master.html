@@ -259,7 +259,7 @@
 
     <section id="panel-orders" role="tabpanel" hidden>
       <h1>Orders</h1>
-      <p class="mp-lede">Every order that has gone through the shop, kept here. Adding one saves it in this browser, so the list keeps growing as orders arrive.</p>
+      <p class="mp-lede">Every order the store has taken, pulled straight from Shopify and refreshed on a timer, so this list keeps up on its own. Anything you add by hand stays in this browser.</p>
       <div class="mp-tools">
         <input id="ordQ" type="search" placeholder="Search a number, a name or a finish" aria-label="Search orders">
         <button class="mp-btn ghost" type="button" id="ordAdd">Add An Order</button>
@@ -267,7 +267,7 @@
       </div>
       <p class="mp-count" id="ordCount"></p>
       <table class="mp-table">
-        <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Handpan</th><th>Notes</th><th style="text-align:right">Total</th><th>Status</th></tr></thead>
+        <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Handpan</th><th>Items</th><th style="text-align:right">Total</th><th>Status</th></tr></thead>
         <tbody id="ordRows"></tbody>
       </table>
     </section>
@@ -288,6 +288,7 @@
 
 <script src="js/chat-data.js"></script>
 <script src="js/broken-links.js"></script>
+<script src="js/orders-data.js"></script>
 <script>window.NPP_EMBED = true;</script>
 <script src="js/portal.js"></script>
 <script>
@@ -504,7 +505,16 @@ document.getElementById("skuSync").addEventListener("click", function () {
   var n = Object.keys(o).length;
   if (!n) return;
   if (!PRICE_SYNC_URL) {
-    note.textContent = "Not connected to the store yet: the portal app on Shopify has theme and page access only. Once it carries product write, this button pushes all " + n + " change" + (n === 1 ? "" : "s") + " in one go.";
+    var S = window.SKUS || [];
+    var lines = ["SKU,MSRP,Sale"];
+    Object.keys(o).forEach(function (sku) {
+      var cur = o[sku];
+      var row = S.filter(function (r) { return r.sku === sku; })[0] || {};
+      var msrp = typeof cur.msrp === "number" ? cur.msrp : row.msrp;
+      lines.push([sku, msrp == null ? "" : msrp.toFixed(2), typeof cur.sale === "number" ? cur.sale.toFixed(2) : ""].join(","));
+    });
+    download(lines.join("\n"), "novapans-prices.csv", "text/csv");
+    note.textContent = "Sent " + n + " change" + (n === 1 ? "" : "s") + " as novapans-prices.csv — forward that file to Genspark in the chat and it goes up on the store.";
     return;
   }
   note.textContent = "Pushing " + n + " change" + (n === 1 ? "" : "s") + "…";
@@ -667,22 +677,33 @@ document.getElementById("skuSync").addEventListener("click", function () {
 /* ---------------------------------------------------------------- orders */
 (function initOrders(){
   var KEY = "npx-orders";
+  var LIVE = (window.NP_ORDERS && window.NP_ORDERS.rows) ? window.NP_ORDERS.rows.slice() : [];
+  var SYNCED = (window.NP_ORDERS && window.NP_ORDERS.fetched) ? window.NP_ORDERS.fetched : "";
   function load(){
     try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return Array.isArray(v) ? v : []; }
     catch (e) { return []; }
   }
   function save(rows){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
+  function all(){
+    var seen = {}, out = [];
+    LIVE.forEach(function (o) { seen[o.no] = 1; out.push(o); });
+    load().forEach(function (o) { if (!seen[o.no]) out.push(o); });
+    return out.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+  }
   function render(){
     var q = (document.getElementById("ordQ").value || "").trim().toLowerCase();
-    var rows = load().filter(function (o) {
+    var source = all();
+    var rows = source.filter(function (o) {
       if (!q) return true;
       return (o.no + " " + o.who + " " + o.pan + " " + o.status).toLowerCase().indexOf(q) > -1;
     });
     document.getElementById("ordRows").innerHTML = rows.length ? rows.map(function (o) {
       return "<tr><td class='mp-code'>" + o.no + "</td><td>" + o.date + "</td><td>" + o.who + "</td><td>" +
-        o.pan + "</td><td>" + (o.notes || "—") + "</td><td class='num'>" + money(o.total) + "</td><td>" + o.status + "</td></tr>";
-    }).join("") : "<tr><td colspan='7' class='mp-sub'>No orders yet. Add the first one — it is kept in this browser, ready for the live feed.</td></tr>";
-    document.getElementById("ordCount").textContent = load().length + " orders saved";
+        o.pan + "</td><td>" + (o.items ? o.items + (o.items === 1 ? " item" : " items") : "—") + "</td><td class='num'>" +
+        money(o.total) + "</td><td>" + o.status + "</td></tr>";
+    }).join("") : "<tr><td colspan='7' class='mp-sub'>No orders match.</td></tr>";
+    var stamp = SYNCED ? " · last synced " + new Date(SYNCED).toLocaleString("en-GB", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" }) : "";
+    document.getElementById("ordCount").textContent = source.length + " orders from the store" + (load().length ? " and " + load().length + " added here" : "") + stamp;
   }
   document.getElementById("ordQ").addEventListener("input", render);
   document.getElementById("ordAdd").addEventListener("click", function () {
@@ -700,8 +721,8 @@ document.getElementById("skuSync").addEventListener("click", function () {
     save(rows); render();
   });
   document.getElementById("ordCsv").addEventListener("click", function () {
-    var lines = ["Order,Date,Customer,Handpan,Notes,Total,Status"];
-    load().forEach(function (o) { lines.push([o.no, o.date, '"' + o.who + '"', '"' + o.pan + '"', '"' + (o.notes || "") + '"', o.total.toFixed(2), o.status].join(",")); });
+    var lines = ["Order,Date,Customer,Handpan,Items,Total,Status"];
+    all().forEach(function (o) { lines.push([o.no, o.date, '"' + o.who + '"', '"' + o.pan + '"', o.items || 1, o.total.toFixed(2), o.status].join(",")); });
     download(lines.join("\n"), "novapans-orders.csv", "text/csv");
   });
   render();

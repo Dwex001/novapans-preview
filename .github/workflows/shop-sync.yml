@@ -1,0 +1,33 @@
+name: Shop sync
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "prices-pending.json"
+
+permissions:
+  contents: write
+
+jobs:
+  orders:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Pull orders from Shopify
+        env:
+          NP_SHOP: ${{ secrets.NP_SHOP }}
+          NP_TOKEN: ${{ secrets.NP_TOKEN }}
+        run: node scripts/sync-orders.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "NovaPans sync"
+          git config user.email "sales@novapans.com"
+          git add js/orders-data.js
+          git diff --staged --quiet || git commit -m "Orders: sync from the store"
+          git push
