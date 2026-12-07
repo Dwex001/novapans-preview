@@ -5,6 +5,10 @@ Run from the repo root:  python3 _build/build.py
 Every page is plain static HTML, so GitHub Pages serves it as-is.
 """
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import journal
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -55,15 +59,16 @@ MENU = {
                   ("Premium Handpan", "shop.html#premium"), ("Accessories", "accessories.html"),
                   ("Compare Models", "index.html#compare")],
     "learn.html": [("Learn The Handpan", "learn.html"), ("How To Choose", "choose.html"),
-                   ("Handpan Videos", "videos.html"), ("The NovaPans App", "learn.html#app"),
-                   ("Patterns", "learn.html#patterns")],
+                   ("Handpan Videos", "videos.html"), ("The Virtual Handpan", "play.html"),
+                   ("The Journal", "blog.html"),
+                   ("The NovaPans App", "learn.html#app"), ("Patterns", "learn.html#patterns")],
     "orders.html": [("Track An Order", "orders.html"), ("Questions", "faq.html"),
                     ("Returns", "returns.html"), ("Contact", "contact.html")],
 }
 
 MOBILE_LINKS = [("All Handpans", "shop.html"), ("Accessories", "accessories.html"),
                 ("Learn The Handpan", "learn.html"), ("How To Choose", "choose.html"),
-                ("Handpan Videos", "videos.html"), ("Reviews", "reviews.html"),
+                ("Handpan Videos", "videos.html"), ("The Virtual Handpan", "play.html"), ("The Journal", "blog.html"), ("Reviews", "reviews.html"),
                 ("Track An Order", "orders.html"), ("Questions", "faq.html"),
                 ("Returns", "returns.html"), ("Contact", "contact.html"), ("Cart", "cart.html")]
 
@@ -95,7 +100,7 @@ def header(current):
       <a class="cart" href="cart.html" aria-label="Cart">{CART_ICON}<span>Cart (0)</span></a>
 {THEME_BUTTON}
       <a class="btn small" href="index.html#finder">Find Your Pan</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span class="menu-label">Menu</span><span></span><span></span><span></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu" hidden>
@@ -132,6 +137,8 @@ FOOTER = """
           <li><a href="learn.html#app">The App</a></li>
           <li><a href="videos.html">Handpan Videos</a></li>
           <li><a href="choose.html">How To Choose</a></li>
+          <li><a href="play.html">The Virtual Handpan</a></li>
+          <li><a href="blog.html">The Journal</a></li>
         </ul>
       </div>
       <div>
@@ -377,7 +384,7 @@ def videos_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Videos</span></nav>
     <p class="eyebrow">Every Scale, Played</p>
     <h1>Handpan Videos</h1>
-    <p class="lede">Every scale I sell, filmed on the pan itself — nine notes, no studio trickery. Press one and listen for the sustain before you choose.</p>
+    <p class="lede">Every scale I sell, filmed on the pan itself — nine notes, no studio trickery. Press one and listen for the sustain before you choose. Want to try the layout yourself? <a href="play.html">Play the virtual handpan</a>.</p>
   </section>
 
   <section class="section wrap">
@@ -522,6 +529,63 @@ def videos_body():
   </section>
 
 </main>
+"""
+
+
+# ---------------------------------------------------------------- Virtual handpan
+def play_body():
+    return """
+<main>
+
+  <section class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="learn.html">Learn</a> <span>/</span> <span>The Virtual Handpan</span></nav>
+    <p class="eyebrow">Play It In The Browser</p>
+    <h1>The Virtual Handpan</h1>
+    <p class="lede">Every scale in the shop, on a pan you can tap right now. Pick the scale, then play the fields with your fingers — the ding in the middle, the notes around it.</p>
+    <div class="head-meta">
+      <span><b>9</b> Notes Per Scale</span>
+      <span><b>7</b> Scales</span>
+      <span><b>440</b> Or 432 Hz</span>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="vp">
+      <div class="vp-bar">
+        <div class="chips" id="vpScales" role="group" aria-label="Choose a scale"></div>
+        <div class="vp-tune" id="vpTune" role="group" aria-label="Tuning">
+          <button type="button" data-tune="440" aria-pressed="true">440 Hz</button>
+          <button type="button" data-tune="432" aria-pressed="false">432 Hz</button>
+        </div>
+      </div>
+
+      <div class="vp-stage">
+        <svg id="vpPan" viewBox="0 0 600 600" role="application" aria-label="The handpan. Tap a field to play it."></svg>
+        <div class="vp-readout">
+          <b id="vpTitle">D Hijaz</b>
+          <span id="vpNotes">D3 · A3 · Bb3 · C#4 · D4 · E4 · F4 · G4 · A4 · 440 Hz</span>
+        </div>
+      </div>
+
+      <p class="vp-hint">Tap a field, drag across several, or use the number keys — 1 to 8 for the ring, 0 for the ding. Headphones make the low notes easier to hear.</p>
+      <p class="vp-fine">The voice here is synthesised in your browser, as a sketch of the real pan. <a href="videos.html">Hear the real instruments</a> — every scale has its own film on the pan you would be buying.</p>
+    </div>
+  </section>
+
+  <section class="section band tint">
+    <div class="wrap" style="display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap">
+      <div>
+        <p class="eyebrow">From Sketch To Steel</p>
+        <h2>Own The Real Thing</h2>
+        <p class="lede" style="margin-top:0.8rem">Same scale, same layout, tuned by hand and built to order in 2–3 weeks.</p>
+      </div>
+      <a class="btn" href="shop.html">See The Pans</a>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/play.js"></script>
 """
 
 
@@ -1022,6 +1086,19 @@ if __name__ == "__main__":
     page("videos.html", "Handpan Videos — Every Scale, Played | NovaPans",
          "Hear every handpan scale we sell, filmed on the pans themselves. D Hijaz, C Sabye, D Sabye, G Lake, B Natural Minor, F# Pygmy, G# Kurd and F Halcyon.",
          "videos.html", videos_body())
+    page("play.html", "The Virtual Handpan — Play Every Scale | NovaPans",
+         "Play every NovaPans scale in the browser: tap the fields, switch scales, try 440 or 432 Hz.",
+         "play.html", play_body())
+
+    page("blog.html", "The Journal — Handpan Notes From The Workshop | NovaPans",
+         "Guides to choosing, playing and keeping a handpan: scales, keys, note counts, tuning, care and the first songs to learn.",
+         "blog.html", journal.index_body())
+    for i, post in enumerate(journal.POSTS):
+        prev_post = journal.POSTS[i - 1] if i else None
+        next_post = journal.POSTS[i + 1] if i + 1 < len(journal.POSTS) else None
+        page(f"blog-{post['slug']}.html", post["title"] + " | NovaPans Handpans",
+             post["description"], "blog.html", journal.post_body(post, prev_post, next_post))
+
     page("choose.html", "How To Choose Your Handpan | NovaPans",
          "The short version of choosing a handpan: scale, key, model and size, in plain words.",
          "choose.html", choose_body())

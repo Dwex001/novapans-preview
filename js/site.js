@@ -20,6 +20,8 @@
                   video: "lsQYsExvP0o", title: "G#3 Kurd, nine notes, mini handpan" }
   };
 
+  window.NP_PANS = PANS;
+
   function down(name) {
     var m = /^([A-G][#b]?)(-?\d)$/.exec(name);
     return m ? m[1] + (parseInt(m[2], 10) - 1) : name;
@@ -576,10 +578,13 @@
   var menuBtn = document.getElementById("menuBtn");
   var mobileMenu = document.getElementById("mobileMenu");
   if (menuBtn && mobileMenu) {
+    var label = menuBtn.querySelector(".menu-label");
     menuBtn.addEventListener("click", function () {
       var open = mobileMenu.hidden;
       mobileMenu.hidden = !open;
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (label) label.textContent = open ? "Close" : "Menu";
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Menu");
     });
   }
 
