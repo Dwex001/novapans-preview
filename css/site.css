@@ -1494,3 +1494,14 @@ footer.site .small a:hover { color: var(--accent); border-color: var(--accent); 
 /* note map: the underside of a pan with more than thirteen notes */
 .nm-under { fill: rgba(217,162,90,.07); stroke: rgba(217,162,90,.5); stroke-width: 1.4; stroke-dasharray: 5 5; }
 .nm-under-label { fill: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .18em; }
+
+/* contact page: the real details */
+.contact-facts { margin: .9rem 0 0; display: grid; gap: .35rem; }
+.contact-facts dt { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-top: .55rem; }
+.contact-facts dd { margin: 0; font-size: .9rem; line-height: 1.5; }
+.contact-facts a { color: var(--accent); text-decoration: none; }
+.contact-facts a:hover { text-decoration: underline; }
+
+/* a link-shaped button, used for the chat opener */
+button.more { background: none; border: 0; padding: 0; margin: 0; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+button.more:hover { text-decoration: underline; }

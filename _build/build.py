@@ -1076,6 +1076,18 @@ def contact_body():
 
       <aside class="contact-aside">
         <div class="card-soft">
+          <span class="tag">Direct</span>
+          <h3>Where We Actually Are</h3>
+          <dl class="contact-facts">
+            <dt>Email</dt>
+            <dd><a href="mailto:sales@novapans.com">sales@novapans.com</a></dd>
+            <dt>WhatsApp</dt>
+            <dd><a href="https://wa.me/18087200497" target="_blank" rel="noopener">+1 808-720-0497</a></dd>
+            <dt>Company</dt>
+            <dd>NPUS LLC<br>651 N Broad St Ste 206<br>Middletown, Delaware 19709-6402<br>United States</dd>
+          </dl>
+        </div>
+        <div class="card-soft">
           <span class="tag">On The Live Store</span>
           <h3>Contact The Team</h3>
           <p>The same form, wired up, on the live store.</p>
