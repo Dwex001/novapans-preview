@@ -98,6 +98,9 @@
   .mp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .mp-table tr:last-child td{border-bottom:0}
   .mp-sur-cell{max-width:340px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .mp-trk{display:inline-flex;flex-direction:column;gap:.15rem;text-decoration:none;color:inherit}
+  .mp-trk-num{font-size:.7rem;color:var(--muted);letter-spacing:.04em}
+  .mp-trk:hover .mp-trk-num{color:var(--accent)}
   .mp-st{display:inline-block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:.16rem .45rem;border-radius:999px;border:1px solid var(--line);white-space:nowrap;margin:0 .18rem .18rem 0}
   .mp-st.ok{color:#1f6b3f;background:#e7f4ec;border-color:#b4dcc4}
   .mp-st.wait{color:#8a5a00;background:#fdf0d9;border-color:#eccf99}
@@ -300,7 +303,7 @@
       </div>
       <p class="mp-count" id="ordCount"></p>
       <table class="mp-table">
-        <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Handpan</th><th>Items</th><th style="text-align:right">Total</th><th>Status</th></tr></thead>
+        <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Handpan</th><th>Items</th><th style="text-align:right">Total</th><th>Status</th><th>Tracking</th></tr></thead>
         <tbody id="ordRows"></tbody>
       </table>
     </section>
@@ -422,6 +425,7 @@
 <script src="js/chat-data.js"></script>
 <script src="js/broken-links.js"></script>
 <script src="js/orders-data.js"></script>
+<script src="js/tracking-data.js"></script>
 <script src="js/reviews-data.js"></script>
 <script src="js/surveys-data.js"></script>
 <script>window.NPP_EMBED = true;</script>
@@ -1085,6 +1089,18 @@ document.getElementById("skuSync").addEventListener("click", function () {
       return "<span class='mp-st " + cls + "'>" + label + "</span>";
     }).join(" ");
   }
+  var TRACK = (window.NP_TRACKING && window.NP_TRACKING.rows) ? window.NP_TRACKING.rows : {};
+  function trackCell(no){
+    var t = TRACK[no];
+    if (!t) return "<span class='mp-st muted'>No label yet</span>";
+    var cls = "muted", word = t.status;
+    if (/delivered/i.test(word)) cls = "ok";
+    else if (/in transit|out for delivery|available for pickup|info received/i.test(word)) cls = "wait";
+    else if (/exception|failed|expired|unavailable/i.test(word)) cls = "bad";
+    var tip = [t.carrier, t.number, t.event, t.time].filter(Boolean).join(" · ");
+    return "<a class='mp-trk' href='" + t.link + "' target='_blank' rel='noopener' title='" + tip.replace(/'/g, "") + "'>" +
+      "<span class='mp-st " + cls + "'>" + word + "</span><span class='mp-trk-num'>" + t.number + "</span></a>";
+  }
   function render(){
     var q = (document.getElementById("ordQ").value || "").trim().toLowerCase();
     var source = all();
@@ -1095,8 +1111,8 @@ document.getElementById("skuSync").addEventListener("click", function () {
     document.getElementById("ordRows").innerHTML = rows.length ? rows.map(function (o) {
       return "<tr><td class='mp-code'>" + o.no + "</td><td style='white-space:nowrap'>" + o.date + "</td><td>" + o.who + "</td><td>" +
         o.pan + "</td><td>" + (o.items ? o.items + (o.items === 1 ? " item" : " items") : "—") + "</td><td class='num'>" +
-        money(o.total) + "</td><td>" + statusPill(o.status) + "</td></tr>";
-    }).join("") : "<tr><td colspan='7' class='mp-sub'>No orders match.</td></tr>";
+        money(o.total) + "</td><td>" + statusPill(o.status) + "</td><td>" + trackCell(o.no) + "</td></tr>";
+    }).join("") : "<tr><td colspan='8' class='mp-sub'>No orders match.</td></tr>";
     var stamp = SYNCED ? " · last synced " + new Date(SYNCED).toLocaleString("en-GB", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" }) : "";
     document.getElementById("ordCount").textContent = source.length + " orders from the store" + (load().length ? " and " + load().length + " added here" : "") + stamp;
   }
