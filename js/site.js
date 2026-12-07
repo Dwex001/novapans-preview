@@ -17,7 +17,10 @@
     "fs-pygmy": { label: "F# Pygmy",          notes: ["F#3","C#4","D4","E4","F#4","G#4","A4","B4","C#5"],
                   video: "XoAl4AuFutQ", title: "F#3 Pygmy, nine notes, bronze Premium Handpan" },
     "gs-kurd":  { label: "G# Kurd",           notes: ["G#3","D#4","E4","F#4","G#4","A#4","B4","C#5","D#5"],
-                  video: "lsQYsExvP0o", title: "G#3 Kurd, nine notes, mini handpan" }
+                  video: "lsQYsExvP0o", title: "G#3 Kurd, nine notes, mini handpan" },
+    /* the two the store also offers that the channel has not filmed alone yet */
+    "d-amara":  { label: "D Amara / Celtic",  notes: ["D3","A3","C4","D4","E4","F4","G4","A4","C5"] },
+    "d-aegean": { label: "D Aegean / Lydian", notes: ["D3","E3","F#3","G#3","A3","B3","C#4","D4","E4"] }
   };
 
   window.NP_PANS = PANS;
@@ -492,6 +495,8 @@
       var active = colourEntry(state.colour);
       state.colour = pretty(active.colour);
       document.getElementById("colourName").textContent = state.colour;
+      var galColour = document.getElementById("galColour");
+      if (galColour) galColour.textContent = state.colour;
       if (updateImage !== false) showImage(active.img, "A " + state.colour.toLowerCase() + " handpan seen from above");
       if (!swatches.children.length || swatches.dataset.model !== state.model) {
         swatches.innerHTML = "";
@@ -525,7 +530,8 @@
 
     var SCALE_SHAPES = [
       ["d-hijaz", "Hijaz"], ["d-sabye", "Sabye"], ["g-lake", "Lake"],
-      ["b-minor", "Natural Minor"], ["fs-pygmy", "Pygmy"], ["gs-kurd", "Kurd"]
+      ["b-minor", "Natural Minor"], ["fs-pygmy", "Pygmy"], ["gs-kurd", "Kurd"],
+      ["d-amara", "Amara / Celtic"], ["d-aegean", "Aegean / Lydian"]
     ];
 
     function scaleLabel() {
@@ -592,6 +598,8 @@
       if (dm) dm.textContent = entry.dim + " · " + entry.inch;
       var sd = document.getElementById("specDim");
       if (sd) sd.textContent = entry.dim;
+      var gh = document.getElementById("galHint");
+      if (gh) gh.textContent = entry.dim;
     }
 
     function paintKeys() {
@@ -679,6 +687,9 @@
     function paintVideo() {
       var pan = PANS[state.scale];
       if (!pan || !poster) return;
+      var fig = poster.closest("figure") || poster.parentElement;
+      if (!pan.video) { if (fig) fig.hidden = true; return; }
+      if (fig) fig.hidden = false;
       var title = document.getElementById("videoTitle");
       var link = document.getElementById("videoLink");
       if (title) title.textContent = pan.label + ", " + state.notes + " notes";
@@ -783,6 +794,11 @@
         var nodes = svg.querySelectorAll(".nm-node");
         var gap = 380, hold = 520;                      /* a moment on the top note before coming down */
         var t = 0;
+        var label = playBtn.textContent;
+        playBtn.textContent = "Playing Up, Then Down";
+        playBtn.disabled = true;
+        setTimeout(function () { playBtn.textContent = label; playBtn.disabled = false; },
+          seq.length * gap + hold + 400);
         seq.forEach(function (n, i) {
           var idx = i < up.length ? i : (up.length - 1) - (i - up.length) - 1;
           setTimeout(function () {
@@ -1108,6 +1124,8 @@
       document.getElementById("ordUpdated").textContent =
         "Live status checked " + agoFmt(order.updated) + " · " + clockFmt(order.updated);
 
+      if (window.NP_SHOW_POSTBUY) setTimeout(window.NP_SHOW_POSTBUY, 700);
+
       panel.hidden = false;
       errBox.hidden = true;
     }
@@ -1206,23 +1224,57 @@
       }
     }
 
-    loginForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var email = document.getElementById("acctEmail").value.trim();
-      var pass = document.getElementById("acctPass").value;
-      if (!email || email.indexOf("@") < 1) {
-        document.getElementById("acctEmail").focus();
-        return;
-      }
-      if (!pass) {
-        document.getElementById("acctPass").focus();
-        return;
-      }
+    var modeLogin = document.getElementById("modeLogin");
+    var modeSignup = document.getElementById("modeSignup");
+    var signupErr = document.getElementById("signupErr");
+
+    function showMode(which) {
+      if (modeLogin) modeLogin.hidden = which !== "login";
+      if (modeSignup) modeSignup.hidden = which !== "signup";
+      if (signupErr) signupErr.textContent = "";
+    }
+    if (document.getElementById("toSignup")) document.getElementById("toSignup").addEventListener("click", function () { showMode("signup"); });
+    if (document.getElementById("toLogin")) document.getElementById("toLogin").addEventListener("click", function () { showMode("login"); });
+
+    function finish(email) {
       setAccount({ email: email, name: nameFromEmail(email) });
       paintLogin();
       paintAccount();
       var next = new URLSearchParams(location.search).get("next") || "orders.html";
       setTimeout(function () { location.href = next; }, 450);
+    }
+
+    function googleSignIn() {
+      /* the Google flow is the real one once the store is connected; in the mock it
+         stands in as the same account with a demo address, so the screens can be walked */
+      finish("you@gmail.com");
+    }
+    ["googleBtn", "googleBtn2"].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.addEventListener("click", googleSignIn);
+    });
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var signingUp = modeSignup && !modeSignup.hidden;
+      if (!signingUp) {
+        var email = document.getElementById("acctEmail").value.trim();
+        var pass = document.getElementById("acctPass").value;
+        if (!email || email.indexOf("@") < 1) { document.getElementById("acctEmail").focus(); return; }
+        if (!pass) { document.getElementById("acctPass").focus(); return; }
+        finish(email);
+        return;
+      }
+      var mail = document.getElementById("newEmail").value.trim();
+      var p1 = document.getElementById("newPass").value;
+      var p2 = document.getElementById("newPass2").value;
+      var cap = document.getElementById("capCheck");
+      function bad(msg, el) { if (signupErr) signupErr.textContent = msg; if (el) el.focus(); }
+      if (!mail || mail.indexOf("@") < 1) return bad("That email does not look right.", document.getElementById("newEmail"));
+      if (p1.length < 8) return bad("A password needs eight characters or more.", document.getElementById("newPass"));
+      if (p1 !== p2) return bad("The two passwords are not the same.", document.getElementById("newPass2"));
+      if (!cap.checked) return bad("Tick the box to show you are a person.", cap);
+      finish(mail);
     });
 
     document.getElementById("loginOut").addEventListener("click", function () {
@@ -1266,7 +1318,8 @@
         document.getElementById("orderLookup").scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
-      document.getElementById("signOut").addEventListener("click", function () {
+
+    document.getElementById("signOut").addEventListener("click", function () {
         setAccount(null);
         location.reload();
       });
@@ -1274,6 +1327,42 @@
       acctGate.hidden = false;
       acctOrders.hidden = true;
     }
+
+    /* after a lookup, offer an account to the person who is not signed in */
+  var postbuy = document.getElementById("postbuy");
+  if (postbuy) {
+    var pbForm = document.getElementById("postbuyForm");
+    var pbErr = document.getElementById("pbErr");
+    function showPostbuy() {
+      if (getAccount()) return;
+      postbuy.hidden = false;
+      var mail = document.getElementById("pbEmail");
+      if (mail && !mail.value) mail.focus();
+    }
+    var pbGoogle = document.getElementById("pbGoogle");
+    if (pbGoogle) pbGoogle.addEventListener("click", function () {
+      setAccount({ email: "you@gmail.com", name: "You" });
+      paintAccount();
+      postbuy.hidden = true;
+    });
+    var pbLater = document.getElementById("pbLater");
+    if (pbLater) pbLater.addEventListener("click", function () { postbuy.hidden = true; });
+    pbForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var mail = document.getElementById("pbEmail").value.trim();
+      var p1 = document.getElementById("pbPass").value;
+      var p2 = document.getElementById("pbPass2").value;
+      var cap = document.getElementById("pbCheck");
+      if (!mail || mail.indexOf("@") < 1) { pbErr.textContent = "That email does not look right."; return; }
+      if (p1.length < 8) { pbErr.textContent = "A password needs eight characters or more."; return; }
+      if (p1 !== p2) { pbErr.textContent = "The two passwords are not the same."; return; }
+      if (!cap.checked) { pbErr.textContent = "Tick the box to show you are a person."; return; }
+      setAccount({ email: mail, name: nameFromEmail(mail) });
+      paintAccount();
+      postbuy.hidden = true;
+    });
+    window.NP_SHOW_POSTBUY = showPostbuy;
+  }
   }
 
 
