@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  orders:
+  sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,22 +28,6 @@ jobs:
           NP_SHOP: ${{ secrets.NP_SHOP }}
           NP_TOKEN: ${{ secrets.NP_TOKEN }}
         run: node scripts/sync-orders.mjs
-      - name: Commit if changed
-        run: |
-          git config user.name "NovaPans sync"
-          git config user.email "sales@novapans.com"
-          git add js/orders-data.js
-          git diff --staged --quiet || git commit -m "Orders: sync from the store"
-          git pull --rebase --autostash origin main
-          git push
-
-  tracking:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
       - name: Pull tracking from 17TRACK
         env:
           NP_SHOP: ${{ secrets.NP_SHOP }}
@@ -54,7 +38,7 @@ jobs:
         run: |
           git config user.name "NovaPans sync"
           git config user.email "sales@novapans.com"
-          git add js/tracking-data.js
-          git diff --staged --quiet || git commit -m "Tracking: sync from 17TRACK"
+          git add js/orders-data.js js/tracking-data.js
+          git diff --staged --quiet || git commit -m "Store sync: orders and tracking"
           git pull --rebase --autostash origin main
           git push
