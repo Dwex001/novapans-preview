@@ -170,25 +170,30 @@
     }
 
     /* -- the playing side -- */
-    var c = 170, cy = under.length ? 138 : 170;
-    var ringCount = Math.max(1, top.length - 1);
-    var R = top.length > 12 ? 100 : top.length > 9 ? 104 : 104;
+    var c = 170, cy = under.length ? 132 : 170;
+    var R = top.length > 12 ? 100 : 104;
     var r = top.length > 12 ? 15 : top.length > 9 ? 18 : 22;
-    svg.appendChild(el("circle", { cx: c, cy: cy, r: under.length ? 132 : 158, class: "nm-ding" }));
+    /* the shell itself: a solid rim so the note fields sit on the pan, not in space */
+    var rim = under.length ? 118 : 150;
+    svg.appendChild(el("circle", { cx: c, cy: cy, r: rim, class: "nm-rim" }));
+    svg.appendChild(el("circle", { cx: c, cy: cy, r: rim - 12, class: "nm-ding" }));
     svg.appendChild(el("circle", { cx: c, cy: cy, r: R, class: "nm-line", "stroke-dasharray": "3 6" }));
     svg.appendChild(ring(c, cy, R, r, top, 0, true));
 
-    /* -- the underside -- */
+    /* -- the underside, kept in its own panel so the two sides never mix -- */
     if (under.length) {
-      var uy = 386, ur = 70, uR = 50;
+      var panelY = 300, panelH = 158, uy = 392, uR = 52, ur = 70;
+      svg.appendChild(el("rect", { x: 22, y: panelY, width: 296, height: panelH, rx: 18, class: "nm-under-panel" }));
+      var lab = el("text", { x: 38, y: panelY + 22, class: "nm-under-label" });
+      lab.textContent = "UNDERSIDE · " + under.length + (under.length === 1 ? " NOTE" : " NOTES");
+      svg.appendChild(lab);
+      /* a visible seam between the two sides */
+      svg.appendChild(el("line", { x1: 60, y1: 286, x2: 280, y2: 286, class: "nm-seam" }));
       var ug = el("g", {});
-      ug.appendChild(el("circle", { cx: c, cy: uy, r: ur, class: "nm-under" }));
+      ug.appendChild(el("circle", { cx: c, cy: uy, r: ur, class: "nm-rim nm-rim--under" }));
       ug.appendChild(el("circle", { cx: c, cy: uy, r: uR, class: "nm-line", "stroke-dasharray": "3 6" }));
       ug.appendChild(ring(c, uy, uR, 9, under, 0, false));
       svg.appendChild(ug);
-      var lab = el("text", { x: c, y: uy - ur - 8, "text-anchor": "middle", class: "nm-under-label" });
-      lab.textContent = "UNDERSIDE";
-      svg.appendChild(lab);
     }
   }
 
@@ -684,11 +689,13 @@
       var out = base.slice(0, Math.min(state.notes, base.length));
       var used = {};
       out.forEach(function (n) { used[midiOf(n)] = 1; });
-      var i = 1, guard = 0;
-      while (out.length < state.notes && guard < 80) {
-        var cand = down(base[i % base.length]);
-        if (!used[midiOf(cand)]) { out.push(cand); used[midiOf(cand)] = 1; }
-        i++; guard++;
+      /* the extra notes are octaves of the same scale, lowest first, so a
+         fifteen or eighteen note pan really does fill up */
+      for (var oct = 1; oct <= 5 && out.length < state.notes; oct++) {
+        for (var i = 0; i < base.length && out.length < state.notes; i++) {
+          var cand = nameOf(midiOf(base[i]) - 12 * oct);
+          if (!used[midiOf(cand)]) { out.push(cand); used[midiOf(cand)] = 1; }
+        }
       }
       return out;
     }
@@ -706,7 +713,7 @@
       var cap = document.getElementById("noteMapCaption");
       if (cap) {
         if (state.notes > 13) {
-          cap.textContent = "Thirteen notes on the playing side, and " + (state.notes - 13) +
+          cap.textContent = "Thirteen notes on the playing side, and " + Math.max(0, pNotes().length - 13) +
             " more on the underside — turn the handpan over to play those. Tap any note to hear it.";
         } else {
           cap.textContent = (state.notes > 1 ? state.notes + " notes" : "One note") + ", the centre note first. Tap one to hear it.";

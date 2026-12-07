@@ -1929,3 +1929,16 @@ button.more:hover { text-decoration: underline; }
 }
 :root[data-theme="dark"] .pdp-scene { opacity: 0.30; }
 @media (max-width: 720px) { .pdp-scene { opacity: 0.14; } }
+
+/* the pan's own outline, and the underside kept in its own panel */
+.nm-rim {
+  fill: color-mix(in srgb, var(--raised) 62%, transparent);
+  stroke: color-mix(in srgb, var(--line) 70%, var(--ink));
+  stroke-width: 1.6;
+}
+.nm-rim--under {
+  fill: color-mix(in srgb, var(--accent) 7%, var(--raised));
+  stroke: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+.nm-under-panel { fill: color-mix(in srgb, var(--raised) 78%, transparent); stroke: var(--line); stroke-width: 1; }
+.nm-seam { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 6; }
