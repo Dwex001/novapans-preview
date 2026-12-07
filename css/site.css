@@ -942,6 +942,11 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 .mobile-menu a:last-child { border-bottom: 0; }
 .mobile-menu[hidden] { display: none; }
 
+
+/* horizontal strips scroll on their own; the page itself never drags sideways */
+.media-strip, .swatches, .chips, .table-scroll { overscroll-behavior-x: contain; }
+.media-strip, .swatches { padding-inline-end: 2px; }
+
 /* ---------- gallery strip ---------- */
 .media-strip {
   display: flex; gap: 0.5rem; margin-top: 0.9rem;
