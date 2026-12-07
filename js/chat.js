@@ -11,7 +11,7 @@
   if (document.body && document.body.classList.contains("np-portal")) return;
 
   var TEASER_KEY = "npchat.v1.teaser";
-  var NP_RECAPTCHA = "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI";
+  var NP_RECAPTCHA = "6LcqpEEuAAAAAPUa0tPIBXLoqtsNLIjt0umeDQCL";
   var pagePath = location.pathname.replace(/^.*\//, "") + location.search;
   var state = { open: false, thread: null, lastAt: "", busy: false, seenAt: "" };
 
