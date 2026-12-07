@@ -705,7 +705,7 @@ def videos_body():
     <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
       <a class="btn" href="index.html#finder">Find Your Handpan</a>
       <a class="btn ghost" href="choose.html">How To Choose</a>
-      <a class="btn ghost" href="learn.html">Learn It Free</a>
+      <a class="btn ghost" href="learn.html">Learn It For Free</a>
     </div>
   </section>
 
