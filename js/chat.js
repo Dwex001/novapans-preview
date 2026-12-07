@@ -274,6 +274,15 @@
     if (state.open) close(); else open();
   });
 
+  /* any "Speak To Us" button on the site opens this same chat */
+  window.NPCHAT_OPEN = open;
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-open-chat]") : null;
+    if (!b) return;
+    e.preventDefault();
+    open();
+  });
+
   teaser.addEventListener("click", open);
   teaser.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }

@@ -63,13 +63,14 @@ ACCOUNT_BUTTON = """      <a class="account" href="login.html" id="accountBtn" a
       </a>"""
 
 MENU = {
-    "shop.html": [("All Handpans", "shop.html"), ("Starter Handpan", "shop.html#starter"),
-                  ("Premium Handpan", "shop.html#premium"), ("Accessories", "accessories.html"),
+    "shop.html": [("All Handpans", "shop.html"), ("Starter Handpan", "product.html?model=starter"),
+                  ("Premium Handpan", "product.html?model=g7"), ("Accessories", "accessories.html"),
                   ("Compare Models", "index.html#compare")],
     "learn.html": [("Learn The Handpan", "learn.html"), ("How To Choose", "choose.html"),
                    ("Handpan Videos", "videos.html"), ("The Virtual Handpan", "play.html"),
                    ("The Journal", "blog.html"),
-                   ("The NovaPans App", "learn.html#app"), ("Patterns", "learn.html#patterns")],
+                   ("The NovaPans App", "learn.html#app"), ("Patterns", "learn.html#patterns"),
+                   ("Those Who Play NovaPans", "players.html")],
     "orders.html": [("Track An Order", "orders.html"), ("Questions", "faq.html"),
                     ("Returns", "returns.html"), ("Contact", "contact.html")],
 }
@@ -77,6 +78,7 @@ MENU = {
 MOBILE_LINKS = [("All Handpans", "shop.html"), ("Accessories", "accessories.html"),
                 ("Learn The Handpan", "learn.html"), ("How To Choose", "choose.html"),
                 ("Handpan Videos", "videos.html"), ("The Virtual Handpan", "play.html"), ("The Journal", "blog.html"), ("Reviews", "reviews.html"), ("Our Story", "story.html"),
+                ("Those Who Play NovaPans", "players.html"),
                 ("Track An Order", "orders.html"), ("Questions", "faq.html"),
                 ("Returns", "returns.html"), ("Contact", "contact.html"), ("Cart", "cart.html")]
 
@@ -148,6 +150,7 @@ FOOTER = """
           <li><a href="choose.html">How To Choose</a></li>
           <li><a href="play.html">The Virtual Handpan</a></li>
           <li><a href="blog.html">The Journal</a></li>
+          <li><a href="players.html">Those Who Play NovaPans</a></li>
         </ul>
       </div>
       <div>
@@ -299,7 +302,7 @@ def learn_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Learn</span></nav>
     <p class="eyebrow">Free With Every Handpan</p>
     <h1>Learn The Handpan For Free</h1>
-    <p class="lede">I made sixteen films that take you from your first touch to playing riffs. They come free with the handpan — no sign-up, no sheet music to read first. I still use them myself when I teach.</p>
+    <p class="lede">We made sixteen films that take you from your first touch to playing riffs. They come free with the handpan — no sign-up, no sheet music to read first. We still use them ourselves when we teach.</p>
     <div class="head-meta">
       <span><b>48</b> Films Across Four Series</span>
       <span><b>42</b> Patterns To Play</span>
@@ -324,6 +327,14 @@ def learn_body():
       <h2>Series Two: Songs</h2>
       <p>The songs people ask for, broken into parts — play the melody and the pattern underneath it.</p>
     </div>
+    <figure class="film series-film">
+      <button class="video-poster" type="button" aria-label="Play the first film in this series" data-video="KVEra10lzeM">
+        <img src="https://i.ytimg.com/vi/KVEra10lzeM/sddefault.jpg" alt="">
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+      </button>
+      <figcaption><b>Series Opener</b><span>Sam Maher's New York Subway Piece, Part I</span></figcaption>
+    </figure>
+
     <div class="course">
       <div>
         <div class="course-group">
@@ -345,6 +356,14 @@ def learn_body():
       <h2>Series Three: Patterns</h2>
       <p>Forty-two short studies so far — the fastest way from playing notes to playing music.</p>
     </div>
+    <figure class="film series-film">
+      <button class="video-poster" type="button" aria-label="Play the first film in this series" data-video="Ds8K609CCRo">
+        <img src="https://i.ytimg.com/vi/Ds8K609CCRo/maxresdefault.jpg" alt="">
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+      </button>
+      <figcaption><b>Series Opener</b><span>Pattern 001</span></figcaption>
+    </figure>
+
     <div class="course">
       <div>
         <div class="course-group">
@@ -366,6 +385,14 @@ def learn_body():
       <h2>Series Four: Patterns, Made Short</h2>
       <p>The same studies cut to the length of a scroll — one pattern, one take, no talking.</p>
     </div>
+    <figure class="film series-film">
+      <button class="video-poster" type="button" aria-label="Play the first film in this series" data-video="eQKoeK6-UVY">
+        <img src="https://i.ytimg.com/vi/eQKoeK6-UVY/maxresdefault.jpg" alt="">
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+      </button>
+      <figcaption><b>Series Opener</b><span>Handpan Melodies</span></figcaption>
+    </figure>
+
     <div class="course">
       <div>
         <div class="course-group">
@@ -385,7 +412,7 @@ def learn_body():
 
   <section class="section wrap" id="app">
     <div class="section-head">
-      <h2>The NovaPans App</h2>
+      <h2>Download the NovaPans Handpans App to Learn More!</h2>
       <p>The whole Patterns series, free for the public — on your phone, next to the handpan.</p>
     </div>
     <div class="card-grid">
@@ -407,20 +434,6 @@ def learn_body():
         <p>Lessons, songs and patterns on the handpan, as downloadable sheet music — one purchase, kept for good.</p>
         <a class="more" href="accessories.html#sheet-music">See The Sheet Music</a>
       </article>
-    </div>
-  </section>
-
-  <section class="section band tint">
-    <div class="wrap" style="display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap">
-      <div>
-        <p class="eyebrow">Then Choose The Handpan</p>
-        <h2>Hear It First</h2>
-        <p class="lede" style="margin-top:0.8rem">Every scale in the NovaPans store has its own video, each with its own unique story.</p>
-      </div>
-      <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
-        <a class="btn" href="index.html#finder">Find Your Handpan</a>
-        <a class="btn ghost" href="product.html">See The Handpans</a>
-      </div>
     </div>
   </section>
 
@@ -460,6 +473,36 @@ SHORTS = [
     ("ztVU-hMj6mU", "Learn Kate Stone On The Handpan", "1.2K"),
     ("mkOJtfAXPtQ", "Misty Mountains, The Hobbit \u2014 On The Handpan", "1.2K"),
     ("Ca_ke1skoz4", "Watch Me Make The Flowers Dance", "1.1K"),
+    ("IXyMALrD894", "Which Was Your Favorite", "1K"),
+    ("a55vbl0ynHs", "Phrygian (Hijaz) Handpan on the Beach", "996"),
+    ("hKJnfLPO4lc", "Which Was Your Favorite", "987"),
+    ("7uz5fpkD-vg", "One Note at a Time Does Just Fine", "986"),
+    ("33ZPrIW-bdI", "A Lovely Landscape", "953"),
+    ("ivG8c55XVME", "My First Double-sided Handpans", "903"),
+    ("ZNCxwoXoOBc", "Learn the Handpan for Free", "841"),
+    ("SZCkY73c5To", "What Type of Handpan Song Was This, Would You Say", "812"),
+    ("gF1vOalEuOs", "Loving My Novapans' F2 Pygmy Handpan", "753"),
+    ("X1h3Mz_1dTc", "Something Beatful", "730"),
+    ("5YhLCP4TVDI", "A Silver Handpan by Novapans", "705"),
+    ("9KhxfQZvtS8", "For Legacies", "583"),
+    ("b0rEg0AMDcA", "Every Handpan Tells a Story", "534"),
+    ("zxEhHbBuPiY", "Under the Sea", "503"),
+    ("PtXtiYxfHzU", "A Few Different Handpans", "481"),
+    ("ADfdlUEj3uQ", "Sax Night Jams", "463"),
+    ("W3n2gAj9Fks", "Another Lovely Little Melody on the Handpan", "459"),
+    ("1MEvymd7bzg", "The Mini Handpan and Van Gogh's Sunflowers", "422"),
+    ("1jQ0L5OSnQs", "Handpan Melodies (3)", "404"),
+    ("Ogad6sww6tE", "\"Impressive Stuff\" on the Handpan", "401"),
+    ("UftK2jtlD-Q", "Mini Handpan Adventures", "387"),
+    ("IJpV4zVMqh8", "Bringing Back the Mini Handpan", "369"),
+    ("2F3PS5aZM5c", "Looping on a Handpan and Saxophone", "362"),
+    ("a-56CFkRgoA", "Exploring the Pygmy Scale on a Novapans Handpan", "356"),
+    ("CiPB00KltnI", "Looping on the Handpan", "339"),
+    ("xKBaDmZaSIo", "What Scene Could This Music Be for", "312"),
+    ("wrqYwa3bsvs", "More on the Handpan", "289"),
+    ("cXTT8mJxjqo", "Introducing the Novapans Handpans App! Handpan Learning for All", "223"),
+    ("taLurm2Az30", "How Fast Is Fast on the Handpan", "169"),
+    ("M8nTjyhIURY", "A Handpan Song Anybody Can Learn", "144"),
 ]
 
 
@@ -478,8 +521,8 @@ def shorts_section():
     return f"""
   <section class="section wrap" id="shorts">
     <div class="section-head">
-      <h2>Fifteen Shorts, Most Watched First</h2>
-      <p>The channel's short films — one idea each, usually a single pattern or effect, filmed in one take. Ranked by views; scroll the row to see all fifteen.</p>
+      <h2>Forty-Five Shorts, Most Watched First</h2>
+      <p>The channel's short films — one idea each, usually a single pattern or effect, filmed in one take. Ranked by views; scroll the row to see all forty-five.</p>
     </div>
     <div class="short-rail">
 {cards}
@@ -507,7 +550,7 @@ def videos_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Videos</span></nav>
     <p class="eyebrow">Every Scale, Played</p>
     <h1>Handpan Videos</h1>
-    <p class="lede">Every scale I sell, filmed on the handpan itself — nine notes, no studio trickery. Press one and listen for the sustain before you choose. Want to try the layout yourself? <a href="play.html">Play the virtual handpan</a>.</p>
+    <p class="lede">Every scale we sell, filmed on the handpan itself — multiple notes, scales, colors, and more! Press one and listen for the sustain before you choose. Want to try the layout yourself? <a href="play.html">Play the virtual handpan</a>.</p>
   </section>
 
   <section class="section wrap">
@@ -515,7 +558,21 @@ def videos_body():
 {films}
     </div>
     <p class="small" style="margin-top:2rem; max-width:60ch">Every film above is NovaPans' own, published on their YouTube channel. Scales and finishes follow what is in the shop this month.</p>
+  </section>  <section class="section band tint">
+    <div class="wrap" style="display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap">
+      <div>
+        <p class="eyebrow">Then Choose The Handpan</p>
+        <h2>Hear It First</h2>
+        <p class="lede" style="margin-top:0.8rem">Every scale in the NovaPans store has its own video, each with its own unique story.</p>
+      </div>
+      <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+        <a class="btn" href="index.html#finder">Find Your Handpan</a>
+        <a class="btn ghost" href="product.html">See The Handpans</a>
+      </div>
+    </div>
   </section>
+
+
 
 {shorts_section()}
   <section class="section wrap" id="community">
@@ -637,13 +694,13 @@ def videos_body():
         <figcaption><b>CAMI LOOPS</b><span>1.6K views · Demo And Unboxing</span></figcaption>
       </figure>
     </div>
-    <p class="small" style="margin-top:1.6rem">View counts as they stood in December 2026. The players themselves are on the <a href="index.html#players">Those Who Play NovaPans</a> wall.</p>
+    <p class="small" style="margin-top:1.6rem">View counts as they stood in December 2026. The players themselves are on the <a href="players.html">Those Who Play NovaPans</a> page.</p>
   </section>
 
   <section class="section wrap">
     <div class="section-head">
       <h2>Which One Is For You?</h2>
-      <p>Three questions, and the finder picks the model and note count for the way you play.</p>
+      <p>Let's help find you your ideal handpan or ideal handpan learning curriculum!</p>
     </div>
     <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
       <a class="btn" href="index.html#finder">Find Your Handpan</a>
@@ -737,6 +794,16 @@ def choose_body():
     <p class="lede">Twenty questions and the more you research, the less you can decide. Here is the short version, in the order that actually matters: the scale, the key, the model, then the size.</p>
   </section>
 
+  <section class="wrap choose-film">
+    <figure class="film">
+      <button class="video-poster" type="button" aria-label="Watch how to choose a handpan" data-video="u_wFk9vhv18">
+        <img src="https://i.ytimg.com/vi/u_wFk9vhv18/maxresdefault.jpg" alt="">
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
+      </button>
+      <figcaption>How we choose a handpan, in eleven minutes</figcaption>
+    </figure>
+  </section>
+
   <section class="section wrap">
     <div class="prose">
       <h2>1. The Scale</h2>
@@ -786,7 +853,10 @@ def choose_body():
         <h2>Not Sure Yet?</h2>
         <p class="lede" style="margin-top:0.8rem">Answer three questions about your playing and your budget, and the finder puts you on one handpan.</p>
       </div>
-      <a class="btn" href="index.html#finder">Find Your Handpan</a>
+      <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+        <a class="btn" href="index.html#finder">Find Your Handpan</a>
+        <button class="btn ghost" type="button" data-open-chat>Speak To Us</button>
+      </div>
     </div>
   </section>
 
@@ -803,7 +873,7 @@ def reviews_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Reviews</span></nav>
     <p class="eyebrow">209 Verified Owners</p>
     <h1>What Owners Say</h1>
-    <p class="lede">Judge.me collects these from people who bought a handpan from me. The average has held at 4.99 out of 5 across 209 reviews — I read every one.</p>
+    <p class="lede">Judge.me collects these from people who bought a handpan from us. The average has held at 4.99 out of 5 across 209 reviews — we read every one.</p>
   </section>
 
   <section class="section wrap">
@@ -1242,7 +1312,7 @@ def shop_body():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Shop</span></nav>
     <p class="eyebrow">Two Models, Every Finish</p>
     <h1>All Handpans</h1>
-    <p class="lede">I make two models, in every finish you see here. Tell me 432, 440, 442 or 444 Hz at checkout and I tune yours to it before it leaves the workshop, shipped free anywhere.</p>
+    <p class="lede">We make two models, in every finish you see here. Tell us 432, 440, 442 or 444 Hz at checkout and we tune yours to it before it leaves the workshop, shipped free anywhere.</p>
   </section>
 
   <section class="section wrap">
@@ -1430,6 +1500,43 @@ def cart_body():
 """
 
 
+# ---------------------------------------------------------------- Players
+def players_body():
+    rows = [
+        ("https://www.youtube.com/@Ethereal.in.E", "Ethereal in E", "every coloured handpan he plays is a NovaPans"),
+        ("https://www.youtube.com/watch?v=fsMpoG-MO1s", "Gabriele Pollina", "Italy — “Exploration”"),
+        ("https://www.youtube.com/Nadayana", "Nadayana", "Romania — nine-note D Kurd"),
+        ("https://www.youtube.com/watch?v=RMF6sp6tWHM", "Marcel Hutter", "29,000 views"),
+        ("https://www.youtube.com/watch?v=v4bnb7UlLOU", "Molly Khan", "her $600 vs $1,400 test"),
+        ("https://www.youtube.com/watch?v=XJXa1qnUS3w", "Mayiia", "one solo, one take"),
+        ("https://www.youtube.com/watch?v=cEudsWPl5LU", "Cami", "demo and unboxing"),
+        ("https://www.youtube.com/watch?v=41RBFQ6Su3c", "Mark Perry", "unboxing and tuning check"),
+        ("https://www.youtube.com/watch?v=JUqpu5XSdGw", "AFINI", "Starter Handpan, opened"),
+    ]
+    items = "\n".join(
+        '      <li><a href="%s" target="_blank" rel="noopener">%s</a><span>%s</span></li>' % r for r in rows
+    )
+    return f"""
+<main>
+
+  <section class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Those Who Play NovaPans</span></nav>
+    <p class="eyebrow">Heard In The Wild</p>
+    <h1>Those Who Play NovaPans</h1>
+    <p class="lede">A short list, the ones we actually send people to. Every link goes to the player, not to us.</p>
+  </section>
+
+  <section class="section wrap">
+    <ul class="player-list">
+{items}
+    </ul>
+    <p class="small" style="margin-top:1.6rem">If you would rather learn than watch, <a href="learn.html#pros">Learn With Pros</a> is where we keep the teachers.</p>
+  </section>
+
+</main>
+"""
+
+
 if __name__ == "__main__":
     page("learn.html", "Learn The Handpan — Free Lessons | NovaPans",
          "Sixteen free handpan lessons, the NovaPans app, sheet music and thirty patterns. Learn the touch technique before you buy.",
@@ -1467,6 +1574,9 @@ if __name__ == "__main__":
          "Sign in to see every handpan you have ordered, its stage in the workshop and its tracking.",
          "login.html", login_body())
 
+    page("players.html", "Those Who Play NovaPans | NovaPans Handpans",
+         "The players we send people to — from Ethereal in E to Gabriele Pollina, Nadayana and the community films.",
+         "players.html", players_body())
     page("story.html", "Our Story — Making The Handpan Accessible | NovaPans Handpans",
          "Since 2016 NovaPans has worked to make the handpan accessible and affordable — built in volume, tuned by hand and sold directly.",
          "story.html", story_body())

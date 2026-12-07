@@ -16,6 +16,8 @@
   --wash: #1a1714;
   --wash-sage: #16201c;
   --wash-sand: #221b13;
+  --stage-hi: #212b2e;
+  --stage-lo: #141b1d;
   --glow-a: rgba(157, 192, 174, 0.13);
   --glow-b: rgba(226, 170, 99, 0.13);
   --paper-bg: #f4eee5;
@@ -55,6 +57,8 @@
   --wash: #fbf8f3;
   --wash-sage: #f2f8f4;
   --wash-sand: #fdf7ee;
+  --stage-hi: #e4eff1;
+  --stage-lo: #cfe0e6;
   --glow-a: rgba(75, 125, 104, 0.10);
   --glow-b: rgba(200, 137, 53, 0.12);
   --paper-bg: #f7efe2;
@@ -1338,7 +1342,7 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 .shop-viewer { margin-top: 1.3rem; }
 .shop-stage {
   position: relative; display: grid; place-items: center;
-  background: radial-gradient(60% 60% at 50% 42%, var(--wash-sand), var(--wash));
+  background: radial-gradient(72% 68% at 50% 38%, var(--stage-hi), var(--stage-lo));
   border: 1px solid var(--line); border-radius: 20px;
   padding: clamp(0.8rem, 0.4rem + 2vw, 1.6rem);
 }
@@ -1357,10 +1361,23 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 .shop-stage-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin-top: 0.7rem; }
 .shop-stage-meta b { font-size: 0.95rem; letter-spacing: -0.01em; }
 .shop-stage-meta span { font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.shop-cat .colour-grid { margin-top: 1rem; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); }
+.shop-cat .colour-grid { margin-top: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 0.45rem; }
+.shop-cat .colour-tile { padding: 0; background: none; border: 0; border-radius: 50%; }
+.shop-cat .colour-tile img { width: 100%; }
+.shop-cat .colour-tile span { display: none; }
+.shop-cat .colour-tile:hover { transform: translateY(-2px); box-shadow: none; }
+.shop-cat .colour-tile.is-current { box-shadow: 0 0 0 2px var(--accent); border-radius: 50%; }
 .colour-tile.is-current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .colour-tile.is-current span { color: var(--ink); font-weight: 700; }
 @media (max-width: 900px) {
   .shop-split { grid-template-columns: 1fr; }
   .shop-big { max-width: 360px; }
 }
+
+/* compare columns: centred copy under centred pans */
+.cmp-col { text-align: center; align-items: center; }
+.cmp-col .btn { margin-inline: auto; }
+.cmp-col .cmp-fact, .cmp-col .cmp-price, .cmp-col h3 { text-align: center; }
+/* series opener film */
+.series-film { max-width: 640px; margin: 1.2rem 0 0.4rem; }
+.choose-film { max-width: 760px; margin: 1.4rem auto 0; }

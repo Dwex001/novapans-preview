@@ -6,7 +6,7 @@ in the first paragraph and links into the shop or the lessons.
 """
 
 INDEX_LEAD = (
-    "Everything I know about choosing, playing and keeping a handpan, written out "
+    "Everything we know about choosing, playing and keeping a handpan, written out "
     "in plain words. No gear reviews for the sake of it, no top-ten lists."
 )
 
@@ -21,30 +21,30 @@ POSTS = [
         "date_label": "18 November 2026",
         "h1": "Your First Handpan: What Actually Matters",
         "description": "Scale, note count, key and budget for a first handpan, in the order that decides whether you keep playing.",
-        "lead": "Most people buy their first handpan on looks, then spend a year learning around the choice. Here is the order I would decide in.",
+        "lead": "Most people buy their first handpan on looks, then spend a year learning around the choice. Here is the order we would decide in.",
         "body": """
 <p class="answer"><b>The short answer.</b> A nine-note pan in D, on a scale you have actually heard, from a maker who tunes by hand. Everything else — finish, size, the extras in the box — is a preference.</p>
 
 <h2>Start With The Scale, Not The Pan</h2>
 <p>The scale is the set of notes the pan is tuned to, and it decides the mood more than the price does. A Kurd scale sounds minor and warm; an Amara sounds open and a little melancholy; a Hijaz sounds like the Middle East; a Pygmy sounds like a forest. You are not buying a pan and then choosing a scale — the scale is the instrument.</p>
-<p>So hear them before you buy. Every scale I sell has its own film on the <a href="videos.html">videos page</a>, played on the pan you would receive. If you cannot decide, pick the one you would happily listen to for an hour with your eyes shut. That is the one you will practise.</p>
+<p>So hear them before you buy. Every scale we sell has its own film on the <a href="videos.html">videos page</a>, played on the pan you would receive. If you cannot decide, pick the one you would happily listen to for an hour with your eyes shut. That is the one you will practise.</p>
 
 <h2>Then The Key</h2>
 <p>The key is the first note the scale starts on. D3 is the most common because it sits in the middle of the range most handpan music is played in, and because almost every lesson, pattern and song online is written in D. Lower keys such as C3 feel darker; higher keys such as F3 and G3 cut through a room more easily.</p>
 <p>There is no wrong first note, but D is the one that makes learning easier, because the lessons match the pan in your hands.</p>
 
 <h2>Nine Notes Or Twelve</h2>
-<p>Nine notes is a full scale and enough for a first year of playing. Twelve adds three notes an octave lower, so you can hold a bass note under the melody. It costs a little more and it is the upgrade people notice most when they get it. <a href="blog-nine-or-twelve.html">I wrote the long version here</a>.</p>
+<p>Nine notes is a full scale and enough for a first year of playing. Twelve adds three notes an octave lower, so you can hold a bass note under the melody. It costs a little more and it is the upgrade people notice most when they get it. <a href="blog-nine-or-twelve.html">We wrote the long version here</a>.</p>
 
 <h2>What You Are Paying For</h2>
-<p>Not size. A pan is roughly the same diameter across the range; what changes is the tuning work. The <a href="product.html">Starter Handpan</a> is nitrided steel, tuned to full scale with pitch bends and sustain, and it is the pan my free lessons are written for — from $859. The <a href="product.html?model=g7">Premium Handpan</a> is stainless steel with longer sustain and more overtones, built for recording and sound work — from $1,419.</p>
-<p>If you have never played an instrument, take the smaller pan. I have not met anyone who regretted buying the cheaper pan first, and I have met plenty who bought a professional instrument before they could play it and then felt guilty about the money.</p>
+<p>Not size. A pan is roughly the same diameter across the range; what changes is the tuning work. The <a href="product.html">Starter Handpan</a> is nitrided steel, tuned to full scale with pitch bends and sustain, and it is the pan our free lessons are written for — from $859. The <a href="product.html?model=g7">Premium Handpan</a> is stainless steel with longer sustain and more overtones, built for recording and sound work — from $1,419.</p>
+<p>If you have never played an instrument, take the smaller pan. We have not met anyone who regretted buying the cheaper pan first, and we have met plenty who bought a professional instrument before they could play it and then felt guilty about the money.</p>
 
 <h2>What Comes In The Box</h2>
 <p>A softcase, a stand, a stool, a cleaning cloth and a busking microphone — the things you would otherwise buy in the first month. Shipping is free worldwide, and the pan is built to order in two to three weeks.</p>
 
 <h2>The One Thing To Check Before You Pay</h2>
-<p>Ask how the maker tunes. A handpan is tuned by hand, with a hammer, note by note, and the difference between a good pan and a cheap one is usually in that work — not in the steel. My pans are hand-tuned and quality-checked against a five to ten cent threshold before they ship, and every one is played before it is packed.</p>
+<p>Ask how the maker tunes. A handpan is tuned by hand, with a hammer, note by note, and the difference between a good pan and a cheap one is usually in that work — not in the steel. Our pans are hand-tuned and quality-checked against a five to ten cent threshold before they ship, and every one is played before it is packed.</p>
 
 <p class="post-end">Next: <a href="blog-scales-explained.html">Handpan Scales Explained</a>, or go straight to <a href="choose.html">how to choose</a>.</p>
 """,
@@ -66,7 +66,7 @@ POSTS = [
 <p>A handpan has a central note — the ding — and a ring of tone fields around it. The scale is the set of notes those fields are tuned to, usually nine, twelve or more. Because the fields are physically hammered into shape, the scale is fixed at the workshop. You choose it once, when you order.</p>
 <p>The layout is not a keyboard. The notes are arranged so that neighbouring fields sound good together, which is why a handpan makes a pleasant sound even when you play randomly. That is also why the scale matters so much: the instrument is built to keep you inside it.</p>
 
-<h2>The Scales I Sell, And What They Sound Like</h2>
+<h2>The Scales we Sell, And What They Sound Like</h2>
 <ul>
 <li><b>D Kurd.</b> The classic. Minor, warm, forgiving. If someone plays a handpan in a film and you cannot name the scale, it is probably this one.</li>
 <li><b>D Amara.</b> Also minor, but with a slightly different interval at the top — a little more wistful. Many players prefer it to Kurd once they have played both.</li>
@@ -81,13 +81,13 @@ POSTS = [
 
 <h2>How To Choose Without Hearing Them All</h2>
 <p>Two useful questions. First: do you want to play alone, in a quiet room, or with other people and outdoors? Quiet and alone, take a low, dark scale. With others, take something brighter and higher. Second: what do you want it to feel like — warm, dramatic, or playful? Warm is Kurd or Amara, dramatic is Hijaz, playful is Pygmy.</p>
-<p>Then hear the ones you shortlisted. Every scale I sell has its own film on the <a href="videos.html">videos page</a>, and the hero of the <a href="index.html">homepage</a> plays them one after another.</p>
+<p>Then hear the ones you shortlisted. Every scale we sell has its own film on the <a href="videos.html">videos page</a>, and the hero of the <a href="index.html">homepage</a> plays them one after another.</p>
 
 <h2>Can The Scale Be Changed Later?</h2>
-<p>No, and I would not trust anyone who says yes. Retuning a whole scale means re-hammering every tone field, which changes the steel. Any other tuning can be ordered from the workshop before it is built — Kurd, Amara, Celtic, Pygmy, Aegean, Lydian, Halcyon or something custom — but once the pan exists, the scale is the scale.</p>
+<p>No, and we would not trust anyone who says yes. Retuning a whole scale means re-hammering every tone field, which changes the steel. Any other tuning can be ordered from the workshop before it is built — Kurd, Amara, Celtic, Pygmy, Aegean, Lydian, Halcyon or something custom — but once the pan exists, the scale is the scale.</p>
 
-<h2>What If I Want To Play With A Guitar?</h2>
-<p>Then choose a key that matches what your friends play in. D is the easiest, because guitar players reach D chords without moving much. C is the next easiest. If you already play with a fixed group, ask me before you order and I will tell you which of my scales sits best with theirs.</p>
+<h2>What If we Want To Play With A Guitar?</h2>
+<p>Then choose a key that matches what your friends play in. D is the easiest, because guitar players reach D chords without moving much. C is the next easiest. If you already play with a fixed group, ask us before you order and we will tell you which of our scales sits best with theirs.</p>
 
 <p class="post-end">Next: <a href="blog-432-vs-440.html">432 Hz Or 440 Hz</a>, or hear them all on the <a href="videos.html">videos page</a>.</p>
 """,
@@ -101,7 +101,7 @@ POSTS = [
         "date_label": "27 November 2026",
         "h1": "432 Hz Or 440 Hz: The Honest Answer",
         "description": "What 432 Hz and 440 Hz tuning actually change on a handpan, how to choose, and what it means when you play with others.",
-        "lead": "Half the questions I get are about this, and most of the answers online are mysticism. Here is what the number actually does.",
+        "lead": "Half the questions we get are about this, and most of the answers online are mysticism. Here is what the number actually does.",
         "body": """
 <p class="answer"><b>The short answer.</b> 440 Hz matches the modern concert pitch everything else is tuned to. 432 Hz is a slightly lower reference that many players find calmer. Neither is more correct, and neither will make you a better player — but the choice matters if you play with other instruments.</p>
 
@@ -113,8 +113,8 @@ POSTS = [
 <p>If you will play alone, at home, for yourself — take either, and take 432 only if you like the idea of it. If you will play with a guitar, a piano, a singer or a band, take 440. That is not a preference; it is the only way the notes will line up.</p>
 <p>If you are buying your first pan and you are not sure, take 440. You can always play a 440 pan quietly. You cannot retune it to 432 later.</p>
 
-<h2>The Claim I Will Not Make</h2>
-<p>I will not tell you that 432 Hz heals anything, aligns your chakras, or is the frequency of the universe. I have sold both for years and I have never seen a player improve because of the number. What changes your playing is time with the instrument. What the number changes is how it sits with other musicians, and how it feels to you.</p>
+<h2>The Claim we Will Not Make</h2>
+<p>We will not tell you that 432 Hz heals anything, aligns your chakras, or is the frequency of the universe. We have sold both for years and we have never seen a player improve because of the number. What changes your playing is time with the instrument. What the number changes is how it sits with other musicians, and how it feels to you.</p>
 
 <h2>How It Is Done</h2>
 <p>Both tunings are set at the workshop, note by note, with a tuner. It is the same work either way — the target is simply a little lower. Every pan is checked before it ships, and the tuning is written on the label inside the rim.</p>
@@ -148,7 +148,7 @@ POSTS = [
 
 <h2>Tuning</h2>
 <p>Tuning happens after the fields are formed, and it is slow. Every note has at least two or three partials that have to be brought into line with each other, and moving one affects its neighbours. A pan can go back and forth between the tuner and the hammer for hours before it settles.</p>
-<p>My pans are checked against a five to ten cent threshold — roughly the point where a trained ear starts to notice — and anything outside it goes back for retuning rather than into a box.</p>
+<p>Our pans are checked against a five to ten cent threshold — roughly the point where a trained ear starts to notice — and anything outside it goes back for retuning rather than into a box.</p>
 
 <h2>What The Marks On The Steel Are</h2>
 <p>Every handpan shows small dimples around the notes, and buyers sometimes mistake them for damage. They are tuning marks: the evidence of the hammer work that made the note. They are part of the instrument, not a fault, and they are on every pan that has been played into tune by a person.</p>
@@ -189,7 +189,7 @@ POSTS = [
 <h2>The Cost Of The Upgrade</h2>
 <p>On the Starter Handpan, twelve notes costs $90 more than nine — $949 against $859. That is the cheapest upgrade in the whole catalogue, and it is why most people take it when they order. On the Premium Handpan the range runs from nine notes up to twenty-five, and the price climbs with the tuning work.</p>
 
-<h2>What I Would Do</h2>
+<h2>What we Would Do</h2>
 <p>If this is your first pan and the $90 is easy, take twelve. If it is not easy, take nine and put the difference towards a case or a lesson. Both are real instruments; the extra octave is a tool, not a requirement.</p>
 
 <p class="post-end">Next: <a href="blog-first-handpan.html">Your First Handpan</a>, or <a href="choose.html">how to choose</a> in four steps.</p>
@@ -204,12 +204,12 @@ POSTS = [
         "date_label": "5 December 2026",
         "h1": "Five Songs To Learn First On A Handpan",
         "description": "Five pieces that work on a nine-note handpan in D, in the order to learn them, with the pattern each one teaches.",
-        "lead": "You do not need sheet music to start. These five are the ones I give people in their first month, in the order that builds on itself.",
+        "lead": "You do not need sheet music to start. These five are the ones we give people in their first month, in the order that builds on itself.",
         "body": """
 <p class="answer"><b>The short answer.</b> Start with a two-note pulse, then a walking pattern, then a simple melody you already know. The point is not the song — it is the hand movement each one teaches.</p>
 
 <h2>Before The Songs: The Touch</h2>
-<p>A handpan is played with the pads of the fingers and the base of the thumb, not the tips, and not with force. Strike near the edge of the field and let the note bloom. If you are pressing, you are damping it. My first lesson film covers this in eleven minutes — <a href="learn.html">watch it before you learn a song</a>, because the songs assume it.</p>
+<p>A handpan is played with the pads of the fingers and the base of the thumb, not the tips, and not with force. Strike near the edge of the field and let the note bloom. If you are pressing, you are damping it. Our first lesson film covers this in eleven minutes — <a href="learn.html">watch it before you learn a song</a>, because the songs assume it.</p>
 
 <h2>1. The Ding Pulse</h2>
 <p>Play the centre note with one thumb, steady, in time — four beats, then eight, then sixteen. Nothing else. It sounds like nothing and it teaches the two things everything else needs: a relaxed hand and a steady pulse. Do it for two minutes a day for a week.</p>
@@ -247,7 +247,7 @@ POSTS = [
 <p class="answer"><b>The short answer.</b> Clean and dry it after playing, keep it out of humid rooms, store it in its case, and never let anything hit a tone field. Do that and it will hold its tuning for years.</p>
 
 <h2>Your Hands Are The Main Thing</h2>
-<p>Sweat is acidic and steel does not like it. Wipe the pan down with a dry microfibre cloth after every session — the same cloth that comes in the box — and wash your hands before you play if you have been eating or working. That single habit prevents most of the rust I see.</p>
+<p>Sweat is acidic and steel does not like it. Wipe the pan down with a dry microfibre cloth after every session — the same cloth that comes in the box — and wash your hands before you play if you have been eating or working. That single habit prevents most of the rust we see.</p>
 
 <h2>Humidity And Temperature</h2>
 <p>Nitrided steel resists rust far better than plain steel, but no handpan enjoys a bathroom, a kitchen or a coastal room with the windows shut. Keep it somewhere dry and stable. Do not leave it in a car in the sun, and do not bring a cold pan straight into a warm damp room and play it — let it come to room temperature first.</p>
@@ -316,7 +316,7 @@ def index_body():
       <div>
         <p class="eyebrow">Hear It, Don't Read It</p>
         <h2>Every Scale, Played</h2>
-        <p class="lede" style="margin-top:0.8rem">Reading about a scale is no substitute for hearing one. Every scale I sell has its own film.</p>
+        <p class="lede" style="margin-top:0.8rem">Reading about a scale is no substitute for hearing one. Every scale we sell has its own film.</p>
       </div>
       <a class="btn" href="videos.html">Hear The Scales</a>
     </div>

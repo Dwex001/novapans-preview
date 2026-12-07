@@ -277,6 +277,48 @@
     /* ---- sound: a struck tone per note ---- */
     var AC = null, SEMI = { C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11 };
 
+    /* real NovaPans notes, the same recordings the virtual handpan plays */
+    var NOTES = [], notesAsked = false;
+    (function () {
+      var d = window.NP_NOTES;
+      if (!d || !window.fetch) return;
+      Object.keys(d).forEach(function (k) {
+        var n = d[k];
+        n.midi = parseInt(k, 10);
+        n.buf = null;
+        NOTES.push(n);
+      });
+      NOTES.sort(function (a, b) { return a.midi - b.midi; });
+      NOTES.forEach(function (n) {
+        n.ready = fetch(n.file).then(function (r) { return r.arrayBuffer(); }).catch(function () {});
+      });
+    })();
+
+    function loadNotes() {
+      if (notesAsked || !NOTES.length || !AC) return;
+      notesAsked = true;
+      NOTES.forEach(function (n) {
+        if (!n.ready) return;
+        n.ready.then(function (buf) {
+          if (!buf) return;
+          var done = function (b) { if (b) n.buf = b; };
+          try {
+            var m = AC.decodeAudioData(buf.slice(0), done, function () {});
+            if (m && m.then) m.then(done, function () {});
+          } catch (e) {}
+        });
+      });
+    }
+
+    function sampleFor(midi) {
+      var best = null, bd = 1e9;
+      for (var i = 0; i < NOTES.length; i++) {
+        var d = Math.abs(NOTES[i].midi - midi);
+        if (d < bd) { bd = d; best = NOTES[i]; }
+      }
+      return best;
+    }
+
     function ctx() {
       if (!AC) {
         var ACtor = window.AudioContext || window.webkitAudioContext;
@@ -284,6 +326,7 @@
         AC = new ACtor();
       }
       if (AC.state === "suspended") AC.resume();
+      loadNotes();
       return AC;
     }
 
@@ -299,6 +342,19 @@
       if (!ac) return;
       var t0 = ac.currentTime + (delay || 0);
       var f = freqOf(name);
+      var s = sampleFor(69 + 12 * Math.log2(f / 440));
+      if (s && s.buf) {
+        var src = ac.createBufferSource();
+        src.buffer = s.buf;
+        src.playbackRate.value = f / s.hz;
+        var sg = ac.createGain();
+        sg.gain.value = 0.9;
+        src.connect(sg);
+        sg.connect(ac.destination);
+        src.start(t0);
+        src.stop(t0 + s.buf.duration / src.playbackRate.value + 0.05);
+        return;
+      }
       var out = ac.createGain();
       out.connect(ac.destination);
       out.gain.setValueAtTime(0.0001, t0);
@@ -602,6 +658,7 @@
       a.type = "button";
       a.className = "colour-tile";
       a.dataset.colour = prettyName(c.colour);
+      a.setAttribute("aria-label", prettyName(c.colour));
       a.innerHTML =
         '<img src="' + c.img + '" alt="' + prettyName(c.colour) + '" loading="lazy">' +
         "<span>" + prettyName(c.colour) + "</span>";
@@ -664,8 +721,8 @@
         var card = document.createElement("article");
         card.className = "acc-card";
         if (/sheet music/i.test(a.title)) card.id = "sheet-music";
-        // no listing photos on the accessory cards (D W, 2026-12-07)
         card.innerHTML =
+          '<img src="' + a.img + '" alt="' + a.title + '" loading="lazy">' +
           '<div class="acc-body"><h3>' + a.title + "</h3>" +
           '<p class="acc-price">' + a.price + "</p>" +
           '<button class="btn ghost small" type="button">Add To Cart</button></div>';
