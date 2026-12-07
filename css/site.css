@@ -1919,3 +1919,13 @@ button.more:hover { text-decoration: underline; }
 
 /* the finish arrows are gone: the thumbnails and swipe do the walking */
 .shop-nav, .shop-arrow, .gallery-arrow, .pd-nav { display: none !important; }
+
+
+/* product pages: a soft NovaPans scene behind the page, for colour */
+.pdp-scene {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: url("../assets/hero/welcome.jpg") center 22% / cover no-repeat;
+  opacity: 0.19;
+}
+:root[data-theme="dark"] .pdp-scene { opacity: 0.30; }
+@media (max-width: 720px) { .pdp-scene { opacity: 0.14; } }
