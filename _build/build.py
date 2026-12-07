@@ -129,8 +129,8 @@ FOOTER = """
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" style="margin-bottom:0.8rem"><img class="mark" src="assets/logo.png" alt="" width="38" height="38"><span class="lockup"><b>NovaPans</b><span>Handpans</span></span></a>
-        <p class="small" style="max-width:32ch">Handpans made accessible for 5,000 people since 2016.</p>
-        <p class="small" style="margin-top:0.8rem">4.99 / 5 from 209 verified reviews.</p>
+        <p class="small" style="max-width:32ch"><a href="story.html">Handpans made accessible for 5,000 people since 2016.</a></p>
+        <p class="small" style="margin-top:0.8rem"><a href="reviews.html">4.99 / 5 from 209 verified reviews.</a></p>
       </div>
       <div>
         <h4>Shop</h4>
@@ -292,7 +292,7 @@ PATTERNS = [
     ("042", "Pattern 042", "y_eA1604c7w"),
 ]
 
-SHORTS = [
+MADE_SHORT = [
     ("001", "Pattern 1, Made Short", "Eu9mBF0ev0o"),
     ("002", "Pattern 2, Made Short", "wcrWQOoOGAM"),
     ("003", "Pattern 3, Made Short", "FM0WH0eO7g4"),
@@ -340,12 +340,12 @@ def learn_body():
 
   <section class="section wrap" id="songs">
     <div class="section-head">
-      <h2>Series Two: Songs</h2>
+      <h2>Series 2: Songs</h2>
       <p>The songs people ask for, broken into parts — play the melody and the pattern underneath it.</p>
     </div>
     <figure class="film series-film">
       <button class="video-poster" type="button" aria-label="Play the first film in this series" data-video="KVEra10lzeM">
-        <img src="https://i.ytimg.com/vi/KVEra10lzeM/sddefault.jpg" alt="">
+        <img src="assets/posters/series-2-songs.jpg" alt="">
         <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
       </button>
       <figcaption><b>Series Opener</b><span>Sam Maher's New York Subway Piece, Part I</span></figcaption>
@@ -369,7 +369,7 @@ def learn_body():
 
   <section class="section wrap" id="patterns">
     <div class="section-head">
-      <h2>Series Three: Patterns</h2>
+      <h2>Series 3: Patterns</h2>
       <p>Forty-two short studies so far — the fastest way from playing notes to playing music.</p>
     </div>
     <figure class="film series-film">
@@ -398,28 +398,21 @@ def learn_body():
 
   <section class="section wrap" id="shorts">
     <div class="section-head">
-      <h2>Series Four: Patterns, Made Short</h2>
-      <p>The same studies cut to the length of a scroll — one pattern, one take, no talking.</p>
+      <h2>Series 4: Patterns, Made Short</h2>
+      <p>The same studies cut to the length of a scroll — one pattern, one take, no talking. Only the films in this series are listed here.</p>
     </div>
-    <figure class="film series-film">
-      <button class="video-poster" type="button" aria-label="Play the first film in this series" data-video="eQKoeK6-UVY">
-        <img src="https://i.ytimg.com/vi/eQKoeK6-UVY/maxresdefault.jpg" alt="">
-        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>
-      </button>
-      <figcaption><b>Series Opener</b><span>Handpan Melodies</span></figcaption>
-    </figure>
 
     <div class="course">
       <div>
         <div class="course-group">
           <h3>Made Short</h3>
-""" + series_block(SHORTS) + """
+""" + series_block(MADE_SHORT) + """
         </div>
       </div>
       <div>
         <div class="course-group">
           <h3>What They Are For</h3>
-          <p class="small" style="max-width:36ch">Use these as a warm-up or a memory aid: watch one before practice, then play it from the long film in Series Three once it is in your hands.</p>
+          <p class="small" style="max-width:36ch">Use these as a warm-up or a memory aid: watch one before practice, then play it from the long film in Series 3 once it is in your hands.</p>
           <p class="small" style="max-width:36ch; margin-top:0.8rem"><a href="https://www.youtube.com/@NovaPansHandpans" style="color:var(--accent)">The Full Channel</a></p>
         </div>
       </div>
@@ -431,6 +424,10 @@ def learn_body():
       <h2>Download the NovaPans Handpans App to Learn More!</h2>
       <p>The whole Patterns series, free for the public — on your phone, next to the handpan.</p>
     </div>
+    <figure class="app-shot">
+      <img src="assets/app/app-phones.webp" alt="The NovaPans app on two phones: the D Kurd handpan with every field numbered, and a pattern open in tutorial view." width="1026" height="1225" loading="lazy">
+      <figcaption>The app shows the handpan with all nine fields numbered — the ding is 1 — and every pattern as a score or a tutorial.</figcaption>
+    </figure>
     <div class="card-grid">
       <article class="card-soft">
         <span class="tag">iPhone And iPad</span>
@@ -779,14 +776,16 @@ def play_body():
 
       <div class="vp-stage">
         <div class="vp-instrument">
-          <button class="vp-song" id="vpSong" type="button" aria-label="Play a little song">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>
-          </button>
           <svg id="vpPan" viewBox="0 0 600 600" role="application" aria-label="The handpan. Tap a field to play it."></svg>
         </div>
         <div class="vp-readout">
+          <button class="vp-song" id="vpSong" type="button">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>
+            <span>Play A Short Song</span>
+          </button>
           <b id="vpTitle">D Hijaz</b>
           <span id="vpNotes">D3 · A3 · Bb3 · C#4 · D4 · E4 · F4 · G4 · A4 · 440 Hz</span>
+          <span class="vp-readout-note">One phrase in the type, scale, key and tuning you have chosen.</span>
         </div>
       </div>
 
@@ -835,6 +834,16 @@ def choose_body():
     <p class="eyebrow">Four Steps, No Jargon</p>
     <h1>How To Choose Your Handpan</h1>
     <p class="lede">Twenty questions and the more you research, the less you can decide. Here is the short version, in the order that actually matters: the scale, the key, the model, then the size.</p>
+  </section>
+
+  <section class="wrap finder-cta">
+    <p class="eyebrow">Find Your Handpan</p>
+    <h2 class="finder-cta-title">Which Handpan Is For You?</h2>
+    <p class="finder-cta-sub">Three questions about the way you play and what you want to spend, and the finder puts you on one of the three. Then hear every scale before you decide.</p>
+    <div class="finder-cta-actions">
+      <a class="btn" href="index.html#finder">Take The Three Questions</a>
+      <button class="btn ghost" type="button" data-open-chat>Speak To Us</button>
+    </div>
   </section>
 
   <section class="wrap choose-film">
@@ -889,19 +898,6 @@ def choose_body():
     </div>
   </section>
 
-  <section class="section band tint">
-    <div class="wrap" style="display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap">
-      <div>
-        <p class="eyebrow">Three Questions Instead</p>
-        <h2>Not Sure Yet?</h2>
-        <p class="lede" style="margin-top:0.8rem">Answer three questions about your playing and your budget, and the finder puts you on one handpan.</p>
-      </div>
-      <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
-        <a class="btn" href="index.html#finder">Find Your Handpan</a>
-        <button class="btn ghost" type="button" data-open-chat>Speak To Us</button>
-      </div>
-    </div>
-  </section>
 
 </main>
 """
@@ -917,6 +913,28 @@ def reviews_body():
     <p class="eyebrow">209 Verified Owners</p>
     <h1>What Owners Say</h1>
     <p class="lede">Judge.me collects these from people who bought a handpan from us. The average has held at 4.99 out of 5 across 209 reviews — we read every one.</p>
+  </section>
+
+  <section class="wrap market-review">
+    <h2>Before Judge.me, The Reviews Were On Amazon And Etsy</h2>
+    <p class="market-lead">For the first seven years most of what people wrote about us landed on marketplace pages we never owned. Those pages are still public, so the record from the past years is yours to read — including a lot of five-star notes from people who found the handpan there first.</p>
+    <div class="market-grid">
+      <a class="market-card" href="https://www.amazon.com/stores/NOVAPANSPANNIVERSE/page/160206F8-420C-4CFA-9D5D-56F088EF8DC7" target="_blank" rel="noopener">
+        <span class="tag">Amazon</span>
+        <b>The Panniverse Storefront</b>
+        <span>Ratings and reviews from buyers across the Amazon listings, still live.</span>
+      </a>
+      <a class="market-card" href="https://www.etsy.com/market/novapans_handpan" target="_blank" rel="noopener">
+        <span class="tag">Etsy</span>
+        <b>The Old Etsy Shop</b>
+        <span>The shop is closed now, and its reviews stayed on the page — five stars, in buyers' own words.</span>
+      </a>
+      <a class="market-card" href="https://www.trustpilot.com/review/www.novapans.com" target="_blank" rel="noopener">
+        <span class="tag">Trustpilot</span>
+        <b>Years Of Trustpilot</b>
+        <span>Reviews going back to the first handpans, from people who ordered direct.</span>
+      </a>
+    </div>
   </section>
 
   <section class="section wrap">
@@ -936,7 +954,7 @@ def reviews_body():
   </section>
 
   <section class="section wrap">
-    <div class="section-head">
+    <div class="section-head section-head-pair">
       <h2>Ask A Question First</h2>
       <p>Scale, key, shipping — a person answers, usually the same day.</p>
     </div>
@@ -1002,6 +1020,23 @@ def faq_body():
     </div>
   </section>
 
+  <section class="section wrap" id="leave-a-question">
+    <div class="faq-ask">
+      <h2>Have A Question, Leave It Here</h2>
+      <p>Write it below and it comes to us with the page you were reading. We read every one, and the ones that come up often get their own answer on this page.</p>
+      <form class="faq-form" id="faqForm" novalidate>
+        <label for="faqQ">Your question</label>
+        <textarea id="faqQ" name="q" rows="3" placeholder="Nine notes or twelve? How long to the Philippines? Can I tune it myself?" required></textarea>
+        <label for="faqMail">Where to reply <span>(optional — leave it blank and we answer in the chat)</span></label>
+        <input id="faqMail" name="email" type="email" placeholder="you@example.com">
+        <div class="faq-form-actions">
+          <button class="btn" type="submit">Send The Question</button>
+          <span class="faq-form-state" id="faqState" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
 </main>
 """
 
@@ -1044,11 +1079,11 @@ def contact_body():
           <span class="tag">On The Live Store</span>
           <h3>Contact The Team</h3>
           <p>The same form, wired up, on the live store.</p>
-          <a class="more" href="contact.html">Open The Contact Page</a>
+          <button class="more" type="button" data-open-chat>Speak To An Advisor</button>
         </div>
         <div class="card-soft">
           <span class="tag">Orders</span>
-          <h3>An Order Already Placed</h3>
+          <h3>An Order Already Placed?</h3>
           <p>Questions about a handpan in production or on its way.</p>
           <a class="more" href="contact.html">Ask About An Order</a>
         </div>
@@ -1252,8 +1287,8 @@ def story_body():
 
   <section class="wrap">
     <figure class="story-portrait">
-      <img src="assets/story-david.jpg" alt="David holding a handpan in front of a waterfall" width="1687" height="1125">
-      <figcaption>The photograph from the first NovaPans site — David, a handpan, a waterfall.</figcaption>
+      <img src="assets/story-workshop.webp" alt="A NovaPans workshop session: a player passing a handpan to a circle sitting on mats" width="1600" height="1066">
+      <figcaption>The workshop, on a teaching day: a handpan passed around a circle, everyone playing the same scale.</figcaption>
     </figure>
   </section>
 
@@ -1337,6 +1372,22 @@ def story_body():
       <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
         <a class="btn" href="shop.html">See The Handpans</a>
         <a class="btn ghost" href="learn.html">Start Learning</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="message-david">
+    <div class="david-note">
+      <img class="david-face" src="assets/story-david.jpg" alt="David, who builds and tunes every NovaPans handpan" width="1200" height="800" loading="lazy">
+      <div>
+        <p class="eyebrow">Straight To The Workshop</p>
+        <h2>Message David</h2>
+        <p>Not a support queue. A question about a scale, a finish, a tuning, or whether this is even the right instrument for you — it lands with the person who builds them and tunes them, and you get an answer, usually the same day.</p>
+        <div class="david-actions">
+          <button class="btn" type="button" data-open-chat>Message David</button>
+          <a class="btn ghost" href="contact.html">Email Instead</a>
+        </div>
+        <p class="small">Nothing is automated here. If you write at midnight, it is answered in the morning, not by a bot.</p>
       </div>
     </div>
   </section>
@@ -1546,18 +1597,21 @@ def cart_body():
 # ---------------------------------------------------------------- Players
 def players_body():
     rows = [
-        ("https://www.youtube.com/@Ethereal.in.E", "Ethereal in E", "every coloured handpan he plays is a NovaPans"),
-        ("https://www.youtube.com/watch?v=fsMpoG-MO1s", "Gabriele Pollina", "Italy — “Exploration”"),
-        ("https://www.youtube.com/Nadayana", "Nadayana", "Romania — nine-note D Kurd"),
-        ("https://www.youtube.com/watch?v=RMF6sp6tWHM", "Marcel Hutter", "29,000 views"),
-        ("https://www.youtube.com/watch?v=v4bnb7UlLOU", "Molly Khan", "her $600 vs $1,400 test"),
-        ("https://www.youtube.com/watch?v=XJXa1qnUS3w", "Mayiia", "one solo, one take"),
-        ("https://www.youtube.com/watch?v=cEudsWPl5LU", "Cami", "demo and unboxing"),
-        ("https://www.youtube.com/watch?v=41RBFQ6Su3c", "Mark Perry", "unboxing and tuning check"),
-        ("https://www.youtube.com/watch?v=JUqpu5XSdGw", "AFINI", "Starter Handpan, opened"),
+        ("https://www.youtube.com/@Ethereal.in.E", "Ethereal in E", "every coloured handpan he plays is a NovaPans", "ethereal"),
+        ("https://www.youtube.com/watch?v=fsMpoG-MO1s", "Gabriele Pollina", "Italy — “Exploration”", "gabriele"),
+        ("https://www.youtube.com/Nadayana", "Nadayana", "Romania — nine-note D Kurd", "nadayana"),
+        ("https://www.youtube.com/watch?v=RMF6sp6tWHM", "Marcel Hutter", "29,000 views", "marcel"),
+        ("https://www.youtube.com/watch?v=v4bnb7UlLOU", "Molly Khan", "her $600 vs $1,400 test", "molly"),
+        ("https://www.youtube.com/watch?v=XJXa1qnUS3w", "Mayiia", "one solo, one take", "mayiia"),
+        ("https://www.youtube.com/watch?v=cEudsWPl5LU", "Cami", "demo and unboxing", "cami"),
+        ("https://www.youtube.com/watch?v=41RBFQ6Su3c", "Mark Perry", "unboxing and tuning check", "mark"),
+        ("https://www.youtube.com/watch?v=JUqpu5XSdGw", "AFINI", "Starter Handpan, opened", "afini"),
     ]
     items = "\n".join(
-        '      <li><a href="%s" target="_blank" rel="noopener">%s</a><span>%s</span></li>' % r for r in rows
+        '      <li><a href="%s" target="_blank" rel="noopener">'
+        '<img class="player-face" src="assets/players/%s.jpg" alt="%s" width="420" height="420" loading="lazy">'
+        '<span class="player-name">%s</span><span class="player-line">%s</span></a></li>' % (u, slug, name, name, line)
+        for u, name, line, slug in rows
     )
     return f"""
 <main>

@@ -121,7 +121,7 @@
     src.buffer = sample.buf;
     src.playbackRate.value = f / sample.hz;
     var g = ac.createGain();
-    g.gain.value = (soft ? 0.42 : 0.7);
+    g.gain.value = (soft ? 0.34 : 0.58);
     src.connect(g);
     g.connect(master);
     if (verb) {
@@ -141,15 +141,26 @@
       if (!Ctor) return null;
       AC = new Ctor();
       master = AC.createGain();
-      master.gain.value = 0.8;
-      /* a gentle limiter so stacked notes never clip into distortion */
+      master.gain.value = 0.72;
+      /* a compressor catches stacked notes, and a soft clip after it is a hard
+         ceiling: nine overlapping tails can no longer reach full scale, so
+         nothing turns to fizz on the loudest fields */
       var comp = AC.createDynamicsCompressor();
-      comp.threshold.value = -10;
-      comp.knee.value = 8;
-      comp.ratio.value = 5;
-      comp.attack.value = 0.003;
-      comp.release.value = 0.25;
-      comp.connect(AC.destination);
+      comp.threshold.value = -12;
+      comp.knee.value = 6;
+      comp.ratio.value = 6;
+      comp.attack.value = 0.006;
+      comp.release.value = 0.2;
+      var ceiling = AC.createWaveShaper();
+      var lim = new Float32Array(2048);
+      for (var q = 0; q < lim.length; q++) {
+        var v = q / (lim.length - 1) * 2 - 1;
+        lim[q] = Math.tanh(v * 1.6) / Math.tanh(1.6);
+      }
+      ceiling.curve = lim;
+      ceiling.oversample = "4x";
+      comp.connect(ceiling);
+      ceiling.connect(AC.destination);
 
       /* master -> tremolo -> dry + effect sends -> limiter */
       FX = {};
@@ -215,9 +226,11 @@
       }
       verb.buffer = ir;
       verbGain = AC.createGain();
-      verbGain.gain.value = 0.34;
+      verbGain.gain.value = 0.3;
       verb.connect(verbGain);
-      verbGain.connect(master);
+      /* back into the limiter, never into master: master feeds the reverb send,
+         so a return to master would regenerate the room on every pass */
+      verbGain.connect(comp);
     }
     if (AC.state === "suspended") AC.resume();
     loadSamples();
@@ -357,13 +370,16 @@
       '<radialGradient id="vpDimple" cx="34%" cy="26%" r="76%">' +
         '<stop offset="0" stop-color="#fbf6ea"/><stop offset="0.55" stop-color="#ded5c3"/>' +
         '<stop offset="1" stop-color="#8d8371"/></radialGradient>';
+    defs.innerHTML += '<clipPath id="vpClip"><circle cx="300" cy="300" r="290"/></clipPath>';
     root.appendChild(defs);
     /* the instrument itself: NovaPans' own photograph of a Premium Handpan */
-    root.appendChild(el("image", {
+    var photo = el("image", {
       href: mini ? "assets/shop/premium/cut/mini-handpan.webp" : "assets/shop/premium/cut/gold-polished.webp",
       x: 6, y: 6, width: 588, height: 588, class: "vp-photo",
+      "clip-path": "url(#vpClip)",
       preserveAspectRatio: "xMidYMid meet"
-    }));
+    });
+    root.appendChild(photo);
 
     /* the ding */
     var ding = el("g", { class: "vp-field vp-ding", tabindex: "0", role: "button", "aria-label": "Ding, " + notes[0] });
@@ -372,6 +388,9 @@
     var dt = el("text", { x: pos[0][0], y: pos[0][1] + 7, class: "vp-note", "text-anchor": "middle" });
     dt.textContent = notes[0];
     ding.appendChild(dt);
+    var dn = el("text", { x: pos[0][0], y: pos[0][1] - pos[0][2] - 7, class: "vp-num", "text-anchor": "middle" });
+    dn.textContent = "1";
+    ding.appendChild(dn);
     root.appendChild(ding);
 
     /* the tone fields, all the way round */
@@ -384,6 +403,9 @@
       var t = el("text", { x: x, y: y + 6, class: "vp-note", "text-anchor": "middle" });
       t.textContent = notes[i];
       g.appendChild(t);
+      var tn = el("text", { x: x, y: y - rad - 7, class: "vp-num", "text-anchor": "middle" });
+      tn.textContent = String(i + 1);
+      g.appendChild(tn);
       g.dataset.note = notes[i];
       root.appendChild(g);
     }

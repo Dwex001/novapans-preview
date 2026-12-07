@@ -12,6 +12,197 @@ INDEX_LEAD = (
 
 # slug, card title, topic, read time, date, description, body
 POSTS = [
+
+    {
+        "slug": "the-ding",
+        "title": "The Ding: The Note Everything Is Built Around",
+        "topic": "Anatomy",
+        "read": "5 min",
+        "date": "2026-12-07",
+        "date_label": "7 December 2026",
+        "h1": "The Ding: The Note Everything Is Built Around",
+        "description": "What the ding is, why it sits in the middle of the handpan, and why the whole scale is named after it.",
+        "lead": "Every handpan has one big note in the middle and eight or eleven smaller ones around it. The one in the middle is the ding, and it decides everything else.",
+        "body": """
+<p class="answer"><b>The short answer.</b> The ding is the round dome in the centre of the handpan. It carries the root note of the scale, it is the lowest note you can play, and it is the one note every other field is tuned against.</p>
+
+<h2>Why It Is Called The Ding</h2>
+<p>Because that is roughly what it sounds like — a clean, low, bell-like strike with very little of the wobble the tone fields have. Early makers used the word and it stuck. In notation it is number 1: the ding is the first note, then the ring runs 2 to 9, which is why every lesson and every tab starts from the middle rather than the outside.</p>
+<p>The app shows this clearly: open any pattern and the handpan has all nine fields numbered, with the ding sitting in the middle as 1. <a href="learn.html#app">It is free to download</a>.</p>
+
+<h2>It Is The Root, Not A Bonus Note</h2>
+<p>On a D Kurd handpan the ding is D. The nine fields around it are the rest of the scale, and every one of them is tuned as an interval from that D. That is why the scale is named after the ding: D Kurd means the ding is D and the shape above it is Kurd. Move the ding to E and you have E Kurd — same shape, new root.</p>
+<p>It also means the ding is the note you will return to. Play a phrase and it wants to finish there. Most beginners under-use it and treat it as a drum; players who have been at it a year treat it as home.</p>
+
+<h2>Why It Sits In A Dome</h2>
+<p>Strike the middle of a flat piece of steel and you get a dull thud. Stretch the steel into a dome and it becomes a tuned resonator with a strong fundamental, a long tail and a soft attack — much softer than the tone fields, because the dome cannot be struck sharply the way a smaller field can. Hold your hand flat over the middle for a moment after a strike and you will hear the note disappear, which is a useful trick for ending a phrase cleanly.</p>
+
+<h2>How To Play It Well</h2>
+<p>Use the pad of the finger or the side of the thumb, not the nail, and let the hand bounce. The dome is big enough that you can strike slightly off-centre and lose almost nothing, which makes it a forgiving place to learn a steady rhythm. If you are playing a fast pattern, the ding can carry the pulse underneath it while the fields do the melody.</p>
+<p>One habit worth building early: when you play the ding, do not hit harder than the fields. Beginners tend to thump it because it is bigger, and the bass then swamps the melody. Same weight, softer strike, and the mix holds together.</p>
+
+<h2>Twelve Notes Change Nothing About It</h2>
+<p>A twelve-note handpan adds three low notes around the outside, not inside. The ding stays the ding, still 1, still in the middle, still the root. <a href="blog-nine-or-twelve.html">We wrote about the difference between nine and twelve here.</a></p>
+
+<p class="post-end">Next: <a href="blog-tuning-drift.html">Why Handpans Go Out Of Tune</a>, or hear a scale played <a href="videos.html">note by note in the videos</a>.</p>
+""",
+    },
+    {
+        "slug": "tuning-drift",
+        "title": "Why Handpans Go Out Of Tune, And What To Do About It",
+        "topic": "Keeping It",
+        "read": "6 min",
+        "date": "2026-12-07",
+        "date_label": "7 December 2026",
+        "h1": "Why Handpans Go Out Of Tune, And What To Do About It",
+        "description": "How a handpan drifts out of tune, the signs worth listening for, and why retuning is a tuner's job rather than a home repair.",
+        "lead": "A handpan does not slip out of tune the way a guitar does. It moves slowly, in one or two fields, and only when something has happened to the steel.",
+        "body": """
+<p class="answer"><b>The short answer.</b> Steel moves with impact, heat and time. A handpan that has been dropped, knocked, or played very hard in one spot will drift, and the fix is a tuner with the right hammers — not a home adjustment.</p>
+
+<h2>What A Drifting Note Sounds Like</h2>
+<p>The tell is rarely that a note is obviously wrong. It is that a field stops ringing as long, or develops a beat — a faint wobble or shimmer against the note beside it. Play the scale slowly and listen for the one that does not bloom. Sometimes the note has dropped a few cents; sometimes the pitch is fine and the overtone has moved, which sounds dull rather than flat.</p>
+<p>A quick check: play the field, then hum the note you expect. If the hum and the handpan fight each other, the field has moved.</p>
+
+<h2>Four Causes, In Order Of Likelihood</h2>
+<p><b>Impact.</b> A knock against a table, a dropped bag, a ring hitting a field while playing. This is the common one, and it is why we say never let anything touch a tone field.</p>
+<p><b>Heat.</b> A handpan left in a car in summer, or in direct sun for an hour at a market, moves unevenly as it warms and cools. Not usually permanent, but repeat it often enough and it stops being temporary.</p>
+<p><b>Hard play in one spot.</b> Hitting the same field with a nail, a stick or a heavy hand for months will deform it. The steel remembers.</p>
+<p><b>Time.</b> Years of ordinary playing move a handpan by a few cents. That is normal and most players never need it corrected.</p>
+
+<h2>What Not To Do</h2>
+<p>Do not hammer a field. Do not "tap it back". Do not use a rubber mallet, a screwdriver handle, or advice from a forum thread with a photo. A tone field holds its pitch through a specific shape under tension, and a home adjustment does not restore shape, it displaces it — usually into a worse position than the field was in. We have seen handpans arrive for tuning where a small drift had been hammered into three wrong notes.</p>
+
+<h2>What A Tuning Actually Involves</h2>
+<p>A tuner works the field from the outside in with a hammer and a small anvil, checking the fundamental and the first overtone together — a handpan note is tuned in two layers, and moving one moves the other. It takes an experienced tuner twenty minutes to an hour for a single field, and it is done by ear and by meter at the same time.</p>
+<p>Our handpans leave the workshop tuned and quality-checked against a five to ten cent threshold, and every one is played through its full scale before it is packed. If yours arrives wrong, that is ours to fix, not yours.</p>
+
+<h2>How To Keep It Where It Is</h2>
+<p>Wipe it dry after playing, store it in its case, keep it out of hot cars and damp rooms, and do not strike a field with anything except your hands. That is genuinely most of it. <a href="blog-care.html">The longer care guide is here</a>.</p>
+
+<p class="post-end">Next: <a href="blog-used-handpan.html">Buying A Used Handpan</a>, or see <a href="shop.html">the two models</a>.</p>
+""",
+    },
+    {
+        "slug": "used-handpan",
+        "title": "Buying A Used Handpan: Eight Things To Check",
+        "topic": "Buying",
+        "read": "7 min",
+        "date": "2026-12-06",
+        "date_label": "6 December 2026",
+        "h1": "Buying A Used Handpan: Eight Things To Check",
+        "description": "A second-hand handpan can be a bargain or an expensive lesson. Eight checks, in the order that catches the expensive problems first.",
+        "lead": "A used handpan is often the cheapest way into a real instrument, and the easiest way to buy someone else's mistake. These are the checks worth doing before money changes hands.",
+        "body": """
+<p class="answer"><b>The short answer.</b> Hear it played on a live call, check every field for a clean bloom, look for rust and dents at the rim and the ding, and ask who tuned it and when. If the seller will not play it live, walk away.</p>
+
+<h2>1. Insist On A Live Call, Not A Recording</h2>
+<p>A recording can be edited, and a good player can hide a dull field inside fast playing. Ask for a video call where they play each note slowly, one at a time, and hold it. You are listening for a clean bloom on every field and a tail that lasts. If they refuse, that is the answer.</p>
+
+<h2>2. Play Every Field, Slowly</h2>
+<p>Not the scale, the notes. Nine separate strikes, each left to ring out. Listen for one that stops early, buzzes, or fights the note beside it. Any field that sounds dull is either drifting or dented, and both cost money.</p>
+
+<h2>3. Look At The Ding</h2>
+<p>The dome in the middle should be smooth and symmetrical. A ding with a crease, a flat spot or a wobble in the circle has taken a hit, and the ding is the hardest note to put right.</p>
+
+<h2>4. Check The Rim And The Underside</h2>
+<p>Run a finger around the rolled rim — dents there throw off how the shell rings. Turn it over and look inside: rust starts in the bottom shell, where condensation sits, long before it shows on top.</p>
+
+<h2>5. Look For Rust, Not Patina</h2>
+<p>Nitrided steel develops a warm, uneven surface over time and that is fine. Orange-brown bloom, flaking, or anything that leaves a mark on a cloth is rust, and rust under a tone field means a tuning bill.</p>
+
+<h2>6. Ask Who Tuned It And When</h2>
+<p>A maker's name is worth more than a finish. Hand-tuned means a person, and a good tuner will remember the instrument. If the seller cannot say who made it or when it was last tuned, treat the price as if a tuning is needed.</p>
+
+<h2>7. Check The Scale Is What They Say It Is</h2>
+<p>People misremember. Have them play the scale from the ding upward and count the notes with them: nine fields plus the ding, or twelve. Then check the spellings against a reference — a "D Kurd" that is actually a D Hijaz is a different instrument, and the person who mislabelled it did not choose it deliberately.</p>
+
+<h2>8. Price It Against A New One</h2>
+<p>A Starter Handpan is $859 new, with a case, a stand, a stool, a microphone and the free course. A used handpan at $700 with no case is not a bargain. Used prices only make sense when the instrument is genuinely better than what the same money buys new, or when it is rare.</p>
+
+<h2>The One Thing Worth Paying For</h2>
+<p>If the seller is a player who has kept it in a case and can tell you the tuner's name, a used handpan is a good purchase — steel improves with playing, and the instrument is already settled. If the seller is vague, the photos are of the top only, and the price is suspiciously low, keep your money. <a href="blog-first-handpan.html">The guide to a first handpan is here</a>.</p>
+
+<p class="post-end">Next: <a href="blog-practice-ten-minutes.html">Ten Minutes A Day</a>, or see <a href="product.html">the Starter Handpan</a>.</p>
+""",
+    },
+    {
+        "slug": "practice-ten-minutes",
+        "title": "Ten Minutes A Day: What To Actually Practise",
+        "topic": "Playing",
+        "read": "5 min",
+        "date": "2026-12-05",
+        "date_label": "5 December 2026",
+        "h1": "Ten Minutes A Day: What To Actually Practise",
+        "description": "A simple ten-minute practice routine for a beginner handpan player, in four parts, with nothing to read and no theory first.",
+        "lead": "Most people who stop playing do not stop because the handpan is hard. They stop because nobody told them what to do on day four.",
+        "body": """
+<p class="answer"><b>The short answer.</b> Two minutes of touch, two of a single pattern, four of a song you like, two of free playing. Ten minutes, every day, beats an hour on Sunday.</p>
+
+<h2>Minute 0–2: The Touch</h2>
+<p>Play one field over and over with the pad of the finger, listening for the cleanest strike you can get. Not fast, not loud. You are teaching your hand the difference between a strike that rings and a tap that thuds. Then do the same on the ding, softer than you think.</p>
+<p>This is the whole technique, and it is the thing players skip. A clean touch on nine notes sounds better than a busy pattern played badly.</p>
+
+<h2>Minute 2–4: One Pattern, Both Hands</h2>
+<p>Pick one pattern and play it until it is boring. The first thirty in <a href="learn.html#patterns">the Patterns series</a> are built for this. Alternate hands: right, left, right, left, so the pattern becomes a rhythm rather than a sequence of notes you are remembering.</p>
+<p>If a pattern has a jump your hand does not like, practise the jump alone for thirty seconds. That is where the time goes.</p>
+
+<h2>Minute 4–8: A Song You Actually Like</h2>
+<p>Not an exercise. A piece of music you would play for someone. Take four bars at a time and stop at the end of each — stopping is part of practice, it tells your hand where the phrase ends. <a href="blog-beginner-songs.html">Five songs that work early are here</a>.</p>
+
+<h2>Minute 8–10: Play, Don't Practise</h2>
+<p>Close your eyes and play whatever comes out. No counting, no correcting. This is where the instrument stops being homework and starts being yours, and it is the part adults skip because it does not feel productive. It is the most productive two minutes in the ten.</p>
+
+<h2>Three Habits That Make It Stick</h2>
+<p><b>Leave the handpan out.</b> A handpan in a case is a handpan you do not play. On a stand, in the room you sit in, it gets picked up for thirty seconds at a time — and those thirty seconds add up faster than scheduled sessions.</p>
+<p><b>Same time, not a longer time.</b> Ten minutes after breakfast beats a promise to practise "properly later".</p>
+<p><b>Record yourself once a week.</b> Phone voice memo, thirty seconds. It is the only way to hear that you have improved, because day to day you cannot.</p>
+
+<h2>What Progress Looks Like</h2>
+<p>Week one: clean single notes. Week four: two patterns that feel automatic. Week eight: a song all the way through, slowly. That is a good pace, and it is the pace most people who stick with it actually move at. Anyone telling you otherwise is selling something.</p>
+
+<p class="post-end">Next: <a href="blog-nine-or-twelve.html">Nine Notes Or Twelve</a>, or <a href="play.html">try the virtual handpan</a> before you buy.</p>
+""",
+    },
+    {
+        "slug": "recording-the-handpan",
+        "title": "Recording A Handpan: Mics, Rooms And Effects",
+        "topic": "Playing",
+        "read": "6 min",
+        "date": "2026-12-04",
+        "date_label": "4 December 2026",
+        "h1": "Recording A Handpan: Mics, Rooms And Effects",
+        "description": "How to record a handpan with one microphone, where to put it, what the room does to the sound, and which effects are worth adding.",
+        "lead": "A handpan is one of the easier instruments to record badly and one of the harder ones to record well, because almost all of its character is in the tail.",
+        "body": """
+<p class="answer"><b>The short answer.</b> One small-diaphragm microphone, 30–50 cm above the pan and slightly off-axis, in the driest room you have, recorded at a modest level. Effects come after, not during.</p>
+
+<h2>Where To Put The Microphone</h2>
+<p>Directly above the ding, pointing down, is the safe starting point: it hears the fields evenly and the dome without boom. Move it toward the fields you play most if the piece lives on one side. Thirty to fifty centimetres is close enough to keep the room out and far enough that the strike does not overload the capsule.</p>
+<p>Aim slightly across the pan rather than straight down — off-axis softens the attack transient, which on a handpan is the least interesting part of the sound.</p>
+
+<h2>The Room Matters More Than The Microphone</h2>
+<p>A handpan tail is long, and a long tail in a live room turns into mud. Record in the room with the most soft furnishings and the fewest parallel hard surfaces: a bedroom with a bed and a curtain beats a kitchen every time. If the room rings, hang a duvet behind the microphone rather than buying anything.</p>
+
+<h2>Levels</h2>
+<p>Record peaks around −12 dBFS, not −3. You want headroom for the tail and for the fact that the strike is much louder than the sustain. If your interface has a pad, use it. Clipping a handpan does not sound like clipping a guitar — it sounds like a click, and it cannot be repaired.</p>
+
+<h2>One Mic Or Two</h2>
+<p>Two microphones — one above, one at the rim, panned wide — gives a sense of the shell and is worth trying once you know the room. But a single well-placed microphone in a quiet room will beat a stereo pair in a bad one.</p>
+
+<h2>Effects: Add Them After, Not During</h2>
+<p>Reverb and delay are the two that suit a handpan, and both are easy to overdo because the instrument already has a tail. A short room reverb at 10–15% is usually enough. Delay works at a slow tempo, long enough that the repeats fall between phrases rather than on them.</p>
+<p>If you want to hear what an effect will do before you commit, the <a href="play.html#effects">Effects section on the virtual handpan</a> runs the same rack — reverb, delay, chorus, drive and tremolo — over the instrument in your browser, and you can play your own handpan into it through the microphone to test a chain on the real thing.</p>
+
+<h2>The Busking Microphone In The Box</h2>
+<p>The piezo microphone that comes with every handpan is a contact pickup, which means it hears the shell rather than the room: perfect for a small amp on a street, less good for a recording. Use it as a second track blended under the main microphone if you want more body and less room.</p>
+
+<h2>The One Habit That Improves Everything</h2>
+<p>Record a take, listen back on headphones, and fix one thing. Then record again. Ten takes with one change each will teach you more about your own playing than any amount of reading, because the handpan is honest on tape — every uneven strike shows up.</p>
+
+<p class="post-end">Next: <a href="blog-practice-ten-minutes.html">Ten Minutes A Day</a>, or hear the <a href="videos.html">scales recorded on the real instrument</a>.</p>
+""",
+    },
     {
         "slug": "first-handpan",
         "title": "Your First Handpan: What Actually Matters",

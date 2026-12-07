@@ -366,7 +366,7 @@
   [
     "Thanks for writing — give me a moment and I'll answer properly.",
     "Which scale are you leaning towards?",
-    "Would a short film of that handpan help?",
+    "Would a short video of that handpan help?",
     "Shipping is free worldwide; production takes 2–3 weeks."
   ].forEach(function (text) {
     var b = el("button", null, text.length > 42 ? text.slice(0, 39) + "…" : text);

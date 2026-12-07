@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  /* ---------- the pans and their own films ---------- */
+  /* ---------- the pans and their own videos ---------- */
   var PANS = {
     "d-hijaz":  { label: "D Hijaz",           notes: ["D3","A3","Bb3","C#4","D4","E4","F4","G4","A4"],
                   video: "6DO9wxjF3Sk", title: "D3 Hijaz, nine notes, Premium Handpan" },
@@ -36,7 +36,7 @@
   function thumbFor(id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
   function watchFor(id) { return "https://www.youtube.com/watch?v=" + id; }
 
-  /* a poster that turns into the original film on click */
+  /* a poster that turns into the original video on click */
   function videoPoster(poster, scaleId) {
     if (!poster) return;
     var pan = PANS[scaleId];
@@ -398,7 +398,7 @@
         b.className = "media-thumb" + (i === state.media ? " on" : "");
         if (item.video) {
           b.innerHTML = '<img src="' + item.poster + '" alt=""><span class="mt-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>';
-          b.setAttribute("aria-label", "Play a film of this handpan");
+          b.setAttribute("aria-label", "Play a video of this handpan");
           b.addEventListener("click", function () { state.media = i; paintMedia(); showFilm(item); });
         } else {
           b.innerHTML = '<img src="' + item.thumb + '" alt="">';
@@ -612,12 +612,12 @@
     paintModel();
   }
 
-/* ---------- film galleries (videos page + learn page) ---------- */
+/* ---------- video galleries (videos page + learn page) ---------- */
   function playDirect(poster, id) {
     if (!poster || poster.dataset.playing) return;
     poster.innerHTML =
       '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" ' +
-      'title="A NovaPans handpan film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+      'title="A NovaPans handpan video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
       'allowfullscreen loading="lazy"></iframe>';
     poster.dataset.playing = "1";
   }
@@ -768,7 +768,13 @@
           "<time>" + when + "</time></div>" +
           '<span class="stars" aria-label="' + rv.rating + ' out of 5">' + stars + "</span>" +
           (rv.title ? "<h3>" + rv.title + "</h3>" : "") +
-          "<p>" + rv.body + "</p>";
+          "<p>" + rv.body + "</p>" +
+          (rv.product
+            ? '<div class="rev-buy">' +
+              (rv.img ? '<img src="' + rv.img + '" alt="" width="240" height="240" loading="lazy">' : "") +
+              "<span><b>" + rv.product + "</b>" +
+              (rv.variant ? "<i>" + rv.variant + "</i>" : "") + "</span></div>"
+            : "");
         list.appendChild(card);
       });
     }
@@ -1059,6 +1065,33 @@
       acctGate.hidden = false;
       acctOrders.hidden = true;
     }
+  }
+
+
+
+  /* ---------- questions page: leave a question ---------- */
+  var faqForm = document.getElementById("faqForm");
+  if (faqForm) {
+    faqForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = document.getElementById("faqQ");
+      var mail = document.getElementById("faqMail");
+      var st = document.getElementById("faqState");
+      var text = (q.value || "").trim();
+      if (text.length < 4) {
+        st.textContent = "Write a little more and we will answer it properly.";
+        q.focus();
+        return;
+      }
+      var store = [];
+      try { store = JSON.parse(localStorage.getItem("np-faq-pending") || "[]"); } catch (err) { store = []; }
+      if (!Array.isArray(store)) store = [];
+      store.push({ q: text, email: (mail.value || "").trim(), page: location.pathname, at: new Date().toISOString() });
+      try { localStorage.setItem("np-faq-pending", JSON.stringify(store)); } catch (err) {}
+      q.value = "";
+      st.textContent = "Sent. It is in our list — the chat is open too if you want an answer today.";
+      if (window.NPCHAT_OPEN) { try { window.NPCHAT_OPEN(); } catch (err) {} }
+    });
   }
 
 })();
