@@ -400,10 +400,9 @@ details.acc:last-of-type { border-bottom: 1px solid var(--line); }
   .cmp-col:last-child { border-bottom: 1px solid var(--line); }
   .foot-grid { grid-template-columns: 1fr 1fr; gap: 1.6rem; }
   .hero .pan { max-width: 460px; }
-  nav.main { display: none; }
 }
 @media (max-width: 640px) {
-  .header-cta .cart { display: none; }
+  .header-cta .cart { padding: 0.3rem 0.2rem; }
   .proof b { font-size: 1.4rem; }
   /* one line, smaller, so the CTA keeps one line */
   .lockup b, .lockup > span { font-size: 0.8rem; letter-spacing: -0.02em; }
@@ -876,6 +875,20 @@ body::after {
 }
 .header-cta .cart svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .header-cta .cart:hover { color: var(--ink); border-color: var(--line); }
+.header-cta .cart { position: relative; white-space: nowrap; }
+.cart-badge {
+  position: absolute; top: -6px; left: 8px; min-width: 17px; height: 17px; padding: 0 4px;
+  display: grid; place-items: center; border-radius: 100px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 0.64rem; font-weight: 800; line-height: 1; letter-spacing: 0;
+  box-shadow: 0 0 0 2px var(--ground);
+}
+.cart-badge[hidden] { display: none; }
+.cart.is-bumped .cart-badge { animation: cartPop 0.55s var(--ease); }
+.cart.is-bumped svg { animation: cartNudge 0.55s var(--ease); }
+@keyframes cartPop { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
+@keyframes cartNudge { 0%, 100% { transform: none; } 30% { transform: translateX(-2px) rotate(-7deg); } 62% { transform: translateX(2px) rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .cart.is-bumped .cart-badge, .cart.is-bumped svg { animation: none; } }
 
 nav.main { align-items: center; }
 nav.main .has-menu { position: relative; }
@@ -959,7 +972,11 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 .nm-node { cursor: pointer; }
 .nm-node:active circle { fill: var(--accent); }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
+  nav.main { gap: 1.05rem; font-size: 0.86rem; }
+  .header-cta { gap: 0.7rem; }
+}
+@media (max-width: 720px) {
   nav.main { display: none; }
   .menu-btn {
     display: inline-flex; align-items: center; justify-content: center;
