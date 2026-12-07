@@ -1450,7 +1450,7 @@ nav.main .has-menu > a { display: inline-flex; align-items: center; gap: 0.32rem
 /* section head whose heading and line sit together, centred as a pair */
 .section-head-pair { justify-content: center; align-items: baseline; gap: 1.1rem 1.6rem; text-align: center; }
 .section-head-pair h2 { max-width: none; }
-.section-head-pair p { max-width: 46ch; }
+.section-head-pair p { max-width: 40ch; text-align: left; }
 
 /* questions page: leave a question */
 .faq-ask { border: 1px solid var(--line); border-radius: 18px; background: var(--raised);
