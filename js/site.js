@@ -528,6 +528,11 @@
       ["b-minor", "Natural Minor"], ["fs-pygmy", "Pygmy"], ["gs-kurd", "Kurd"]
     ];
 
+    function scaleLabel() {
+      var hit = SCALE_SHAPES.filter(function (p) { return p[0] === state.scale; })[0];
+      return hit ? hit[1] : PANS[state.scale].label;
+    }
+
     function paintScales() {
       var bar = document.getElementById("scaleChips");
       if (!bar) return;
@@ -553,7 +558,7 @@
         bar.appendChild(b);
       });
       var nm = document.getElementById("scaleName");
-      if (nm) nm.textContent = (SCALE_SHAPES.filter(function (p) { return p[0] === state.scale; })[0] || ["", PANS[state.scale].label])[1];
+      if (nm) nm.textContent = scaleLabel();
     }
 
     function paintSize() {
@@ -652,7 +657,7 @@
           setTimeout(function () { g.classList.remove("lit"); }, 420);
         });
       });
-      document.getElementById("nmLabel").textContent = PANS[state.scale].label + " · " + state.key + " · " + state.notes + " notes";
+      document.getElementById("nmLabel").textContent = scaleLabel() + " · " + state.key + " · " + state.notes + " notes";
       var cap = document.getElementById("noteMapCaption");
       if (cap) {
         if (state.notes > 13) {
@@ -715,7 +720,7 @@
       if (notesList().indexOf(state.notes) === -1) state.notes = notesList()[0];
       if (!state.colour) state.colour = pretty(model().colours[0].colour);
       if (!state.key) state.key = rootOf(state.scale);
-      document.getElementById("scaleName").textContent = PANS[state.scale].label;
+      document.getElementById("scaleName").textContent = scaleLabel();
       paintColours(true);
       paintMedia();
       paintScales();
