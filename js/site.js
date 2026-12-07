@@ -687,6 +687,22 @@
       videoPoster(poster, state.scale);
     }
 
+    var LIST_PRICE = {
+      starter: { "9": 899, "12": 999 },
+      premium: { "9": 1699, "13": 1899, "15": 1999, "17": 2199, "18": 2299, "21": 2499, "25": 2799 },
+      mini: { "9": 1599, "13": 1899, "16": 2299 }
+    };
+    function listFor() {
+      var sz = sizeEntry();
+      var ladder = (state.model === "premium" && state.size === "mini") ? LIST_PRICE.mini : LIST_PRICE[state.model];
+      return ladder && ladder[String(state.notes)];
+    }
+    function wasFor(now) {
+      var was = listFor();
+      return was && was > now ? was : null;
+    }
+    function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+
     function priceFor() {
       var mdl = SD[state.model];
       var sz = sizeEntry();
@@ -702,7 +718,14 @@
       var price = priceFor();
       document.getElementById("stickyPrice").textContent = price;
       document.getElementById("btnPrice").textContent = price;
-      document.getElementById("pdpPrice").innerHTML = price + " <small>" + state.notes + " notes, free worldwide shipping</small>";
+      var ladderNow = (sizeEntry() ? (sizeEntry().prices || {}) : ((colourEntry(state.colour) || {}).prices || SD[state.model].prices || {}));
+      var now = ladderNow[String(state.notes)] || 0;
+      var was = wasFor(now);
+      document.getElementById("pdpPrice").innerHTML = price +
+        (was ? ' <s class="was">' + money(was) + '</s><b class="save">Save ' + money(was - now) + '</b>' : '') +
+        " <small>" + state.notes + " notes, free worldwide shipping</small>";
+      var steel = document.getElementById("specSteel");
+      if (steel) steel.textContent = state.model === "premium" ? "stainless steel" : "nitrided steel";
       document.getElementById("stickyMeta").textContent =
         m.crumb + " · " + PANS[state.scale].label + " · " + state.key + " · " + state.notes + " notes · " + state.tune + " Hz";
     }
@@ -754,16 +777,23 @@
     var playBtn = document.getElementById("playScale");
     if (playBtn) {
       playBtn.addEventListener("click", function () {
-        var notes = pNotes();
+        var up = pNotes();
+        var down = up.slice(0, -1).reverse();          /* up, then back down the same notes */
+        var seq = up.concat(down);
         var nodes = svg.querySelectorAll(".nm-node");
-        notes.forEach(function (n, i) {
+        var gap = 380, hold = 520;                      /* a moment on the top note before coming down */
+        var t = 0;
+        seq.forEach(function (n, i) {
+          var idx = i < up.length ? i : (up.length - 1) - (i - up.length) - 1;
           setTimeout(function () {
             playNote(n, 0);
-            if (nodes[i]) {
-              nodes[i].classList.add("lit");
-              setTimeout(function () { nodes[i].classList.remove("lit"); }, 460);
+            var el = nodes[idx];
+            if (el) {
+              el.classList.add("lit");
+              setTimeout(function () { el.classList.remove("lit"); }, 460);
             }
-          }, i * 420);
+          }, t);
+          t += (i === up.length - 1 ? hold : gap);
         });
       });
     }
@@ -776,6 +806,16 @@
     }
     document.getElementById("addToCart").addEventListener("click", added);
     document.getElementById("stickyAdd").addEventListener("click", added);
+
+    document.querySelectorAll(".addon button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.dataset.added) return;
+        b.dataset.added = "1";
+        b.classList.add("done");
+        b.textContent = "Added";
+        setTimeout(function () { b.dataset.added = ""; b.classList.remove("done"); b.textContent = "Add"; }, 2400);
+      });
+    });
 
     mountVideo(poster, function () { return state.scale; });
     paintModel();

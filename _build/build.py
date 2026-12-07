@@ -1419,6 +1419,7 @@ def shop_body():
     <p class="eyebrow">Two Models, Every Finish</p>
     <h1>All Handpans</h1>
     <p class="lede">We make two models, in every finish you see here. Tell us 432, 440, 442 or 444 Hz at checkout and we tune yours to it before it leaves the workshop, shipped free anywhere.</p>
+    <p class="lede">If the handpan that brought you here was a video, that is how almost everyone started: order one, and you are playing a pattern the same week. Nine notes is enough for your first year — take the Premium when you want the deeper voice.</p>
   </section>
 
   <section class="section wrap">
@@ -1429,7 +1430,7 @@ def shop_body():
           <h2>Starter Handpans</h2>
           <span class="sales">Part Of 5,000+ Players Since 2016</span>
         </div>
-        <p class="shop-cat-copy">From $859 in 9 notes, $949 in 12. Twenty-eight finishes, two note counts, and the handpan the free lessons are written for.</p>
+        <p class="shop-cat-copy">From $859 in 9 notes, $949 in 12. Nitrided steel, twenty-eight finishes, and the handpan the free lessons are written for — the model we hand to first-time players.</p>
         <a class="btn small" href="product.html?model=starter">Go To Product Page</a>
 
         <div class="shop-viewer" data-model="starter">
@@ -1595,8 +1596,10 @@ def cart_body():
           <li><span>Notes</span><span>9</span></li>
           <li><span>Tuning</span><span>440 Hz</span></li>
           <li><span>Shipping</span><span>Free worldwide</span></li>
+          <li><span>First Handpan Offer</span><span>&minus;$101</span></li>
         </ul>
-        <div class="cart-total"><span>Total</span><b>$1,419</b></div>
+        <div class="cart-total"><span>Total</span><b>$1,318</b></div>
+        <p class="small" style="margin:0 0 0.9rem">The $101 comes off your first handpan automatically at checkout &mdash; nothing to type in.</p>
         <a class="btn" href="product.html?model=premium" style="width:100%">Configure A Handpan</a>
       </div>
     </div>
