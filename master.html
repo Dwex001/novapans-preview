@@ -1504,7 +1504,16 @@ document.getElementById("skuSync").addEventListener("click", function () {
   function esc(t){ return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function money(v){ return "$" + (Number(v) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function num(v){ return (Number(v) || 0).toLocaleString("en-US"); }
-  function load(){ try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); return Array.isArray(v) && v.length ? v : SEED.slice(); } catch (e) { return SEED.slice(); } }
+  var STAMP = "npx-ads-stamp";
+  function load(){
+    try {
+      var fresh = window.NP_ADS && window.NP_ADS.fetched;
+      if (fresh && localStorage.getItem(STAMP) !== fresh) {
+        localStorage.removeItem(KEY); localStorage.setItem(STAMP, fresh); return SEED.slice();
+      }
+      var v = JSON.parse(localStorage.getItem(KEY) || "null"); return Array.isArray(v) && v.length ? v : SEED.slice();
+    } catch (e) { return SEED.slice(); }
+  }
   function save(rows){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
   function val(id){ var el = document.getElementById(id); return el ? el.value : ""; }
   function ctr(c){ return c.impressions ? c.clicks / c.impressions : 0; }
@@ -1560,7 +1569,7 @@ document.getElementById("skuSync").addEventListener("click", function () {
       ["Conversions", num(t.conversions)],
       ["Cost / Conv.", t.conversions ? money(t.spend / t.conversions) : "—"],
       ["Revenue", money(t.revenue)],
-      ["ROAS", t.spend ? (t.revenue / t.spend).toFixed(2) + "x" : "—"]
+      ["ROAS", (t.spend && t.revenue) ? (t.revenue / t.spend).toFixed(2) + "x" : "—"]
     ];
     document.getElementById("adsKpis").innerHTML = kpis.map(function (k) {
       return "<div class='mp-kpi'><span>" + k[0] + "</span><b>" + k[1] + "</b></div>";
@@ -1579,11 +1588,12 @@ document.getElementById("skuSync").addEventListener("click", function () {
         var h = max ? Math.round((days[d].spend / max) * 100) : 0;
         return "<div class='mp-bar' title='" + d + " · " + money(days[d].spend) + " · " + days[d].conv + " conv.'><i style='height:" + h + "%'></i><span>" + d.slice(5) + "</span></div>";
       }).join("");
+      bars.style.maxWidth = keys.length < 8 ? (keys.length * 64) + "px" : "";
       document.getElementById("adsChartNote").textContent = "spend per day, hover for conversions";
     }
 
     document.getElementById("adsCount").textContent = rows.length + " campaign" + (rows.length === 1 ? "" : "s") + (window.NP_ADS && window.NP_ADS.fetched ? " · synced " + window.NP_ADS.fetched : " · numbers imported here");
-    document.getElementById("adsFoot").textContent = "ROAS compares revenue to spend. Green is 3x and up, amber 1.2x to 3x, red anything under 1.2x — a campaign below 1.2x is buying sales at a loss.";
+    document.getElementById("adsFoot").textContent = "ROAS compares revenue to spend. Green is 3x and up, amber 1.2x to 3x, red anything under 1.2x — a campaign below 1.2x is buying sales at a loss." + (window.NP_ADS && window.NP_ADS.note ? " " + window.NP_ADS.note : "");
     var badge = document.querySelector('[data-badge="ads"]');
     if (badge) { var live = load().filter(function (c) { return c.status === "Active"; }).length; badge.textContent = String(live); badge.hidden = !live; }
   }
