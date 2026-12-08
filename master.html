@@ -191,6 +191,15 @@
   .mp-foot{margin:2.6rem 0 1rem;color:var(--muted);font-size:.78rem}
   #panel-chat #app{height:min(72vh,760px);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ground)}
   #panel-chat .npp{height:100%}
+  /* no inner scrollbars: the chat grows with its content and the page does the scrolling */
+  #panel-chat #app{height:auto;min-height:0;overflow:visible}
+  #panel-chat .npp{height:auto;min-height:0;align-items:start}
+  #panel-chat .npp-rail{height:auto;overflow:visible}
+  #panel-chat .npp-list{flex:none;max-height:none;overflow:visible;overscroll-behavior:auto}
+  #panel-chat .npp-main{min-height:0}
+  #panel-chat .npp-thread{flex:none;overflow:visible;overscroll-behavior:auto}
+  #panel-chat .npp-thread::-webkit-scrollbar{display:none}
+  #panel-chat .npp-list::-webkit-scrollbar{display:none}
   @media (max-width:820px){#panel-chat #app{height:calc(100dvh - 190px);min-height:520px}}
   @media (max-width:700px){.mp-brandline span{display:none}}
 </style>
