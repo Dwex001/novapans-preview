@@ -108,7 +108,13 @@
   .mp-bar i{display:block;width:100%;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 55%,transparent));border-radius:5px 5px 0 0;min-height:2px}
   .mp-bar span{font-size:.62rem;color:var(--muted);white-space:nowrap}
   @media (max-width:900px){ .mp-kpis{grid-template-columns:repeat(3,1fr)} }
-  .mp-sur-cell{max-width:340px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .mp-sur-cell{line-height:1.5;min-width:190px;width:30ch;white-space:normal;vertical-align:top}
+  .mp-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+  #panel-surveys .mp-table{min-width:0;table-layout:auto}
+  #panel-surveys .mp-table th,#panel-surveys .mp-table td{padding-left:.55rem;padding-right:.55rem}
+  #panel-surveys .mp-table th:nth-child(5),#panel-surveys .mp-table td:nth-child(5){min-width:88px}
+  #panel-surveys .mp-table th:nth-child(6),#panel-surveys .mp-table td:nth-child(6){min-width:130px}
+  #panel-surveys .mp-table th:nth-child(1),#panel-surveys .mp-table td:nth-child(1){white-space:nowrap}
   .mp-trk{display:inline-flex;flex-direction:column;gap:.15rem;text-decoration:none;color:inherit}
   .mp-trk-num{font-size:.7rem;color:var(--muted);letter-spacing:.04em}
   .mp-trk:hover .mp-trk-num{color:var(--accent)}
@@ -330,6 +336,7 @@
         <button class="mp-btn ghost" type="button" id="surClear">Clear filters</button>
       </div>
       <p class="mp-count" id="surCount"></p>
+      <div class="mp-tablewrap">
       <table class="mp-table">
         <thead>
           <tr>
@@ -357,6 +364,7 @@
         </thead>
         <tbody id="surRows"></tbody>
       </table>
+      </div>
     </section>
 
     <section id="panel-reviews" role="tabpanel" hidden>
@@ -364,6 +372,7 @@
       <p class="mp-lede">Every review the store has, all 212 of them, straight from the Judge.me export: 209 published on the site, three Judge.me held back as spam. Filter any column, read the whole text, and keep or hide anything.</p>
       <div class="mp-tools">
         <input id="revQ" type="search" placeholder="Search a name, a product or a word" aria-label="Search reviews">
+        <a class="mp-btn ghost" href="https://www.novapans.com/pages/reviews" target="_blank" rel="noopener" style="text-decoration:none">See the reviews page</a>
         <button class="mp-btn ghost" type="button" id="revCsv">Download CSV</button>
         <button class="mp-btn ghost" type="button" id="revClear">Clear filters</button>
       </div>
