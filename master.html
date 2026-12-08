@@ -44,6 +44,13 @@
   .lockup-brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:inherit}
   .lockup-brand .lockup{display:flex;align-items:baseline;gap:.24em;font-family:inherit}
   .lockup-brand .lockup b,.lockup-brand .lockup em{font-style:normal;font-weight:800;letter-spacing:-.03em;font-size:1.02rem}
+  .mp-groups{display:flex;gap:.15rem;flex-wrap:wrap;margin-bottom:.45rem}
+  .mp-group{font:inherit;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;cursor:pointer;background:transparent;color:var(--muted);border:0;border-bottom:2px solid transparent;padding:.25rem .55rem .3rem}
+  .mp-group[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+  .mp-tab[hidden]{display:none !important}
+  .mp-refresh{display:inline-flex;align-items:center;gap:.35rem}
+  .mp-refresh.is-busy{opacity:.6}
+  .mp-refresh svg{width:13px;height:13px}
   .mp-tabs{display:flex;gap:.3rem;flex-wrap:wrap}
   .mp-tab{font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:.42rem .9rem}
   .mp-tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
@@ -201,19 +208,28 @@
 <div id="mpApp" hidden>
   <header class="mp-head">
     <div class="mp-brandline"><img src="favicon-180.png" alt="NovaPans Handpans" width="34" height="34"><b class="lockup"><i>NovaPans</i><em>Handpans</em></b><span>Master Portal</span></div>
-    <nav class="mp-tabs" role="tablist" aria-label="Master portal sections">
-      <button class="mp-tab" type="button" role="tab" data-tab="orders" aria-selected="false">Orders</button>
-      <button class="mp-tab" type="button" role="tab" data-tab="traffic" aria-selected="false">Traffic</button>
-      <button class="mp-tab" type="button" role="tab" data-tab="marketing" aria-selected="false">Marketing</button>
-      <button class="mp-tab" type="button" role="tab" data-tab="ads" aria-selected="false">Ads<span class="mp-badge" data-badge="ads" hidden></span></button>
-      <button class="mp-tab" type="button" role="tab" data-tab="skus" aria-selected="true">Price List</button>
-      <button class="mp-tab" type="button" role="tab" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
-      <button class="mp-tab" type="button" role="tab" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
-      <button class="mp-tab" type="button" role="tab" data-tab="surveys" aria-selected="false">Surveys<span class="mp-badge" data-badge="surveys" hidden></span></button>
-      <button class="mp-tab" type="button" role="tab" data-tab="reviews" aria-selected="false">Reviews<span class="mp-badge" data-badge="reviews" hidden></span></button>
-      <button class="mp-tab" type="button" role="tab" data-tab="requests" aria-selected="false">Requests<span class="mp-badge" data-badge="requests" hidden></span></button>
+    <nav class="mp-groups" aria-label="Portal categories">
+      <button class="mp-group" type="button" data-group="sales" aria-selected="false">Sales</button>
+      <button class="mp-group" type="button" data-group="marketing" aria-selected="false">Marketing</button>
+      <button class="mp-group" type="button" data-group="customers" aria-selected="false">Customers</button>
+      <button class="mp-group" type="button" data-group="site" aria-selected="false">Site</button>
     </nav>
-    <a class="mp-btn ghost" href="https://www.novapans.com" target="_blank" rel="noopener" style="font-size:.8rem;padding:.4rem .8rem;text-decoration:none">Site</a>
+    <nav class="mp-tabs" id="mpTabs" role="tablist" aria-label="Master portal sections">
+      <button class="mp-tab" type="button" role="tab" data-group="sales" data-tab="skus" aria-selected="true">Price List</button>
+      <button class="mp-tab" type="button" role="tab" data-group="sales" data-tab="orders" aria-selected="false">Orders</button>
+      <button class="mp-tab" type="button" role="tab" data-group="marketing" data-tab="ads" aria-selected="false">Ads<span class="mp-badge" data-badge="ads" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-group="marketing" data-tab="marketing" aria-selected="false">Emails</button>
+      <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="reviews" aria-selected="false">Reviews<span class="mp-badge" data-badge="reviews" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="surveys" aria-selected="false">Surveys<span class="mp-badge" data-badge="surveys" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="requests" aria-selected="false">Requests<span class="mp-badge" data-badge="requests" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-group="site" data-tab="traffic" aria-selected="false">Traffic</button>
+      <button class="mp-tab" type="button" role="tab" data-group="site" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
+    </nav>
+    <button class="mp-btn ghost" type="button" id="mpSite" style="font-size:.8rem;padding:.4rem .8rem">Site</button>
+    <button class="mp-btn ghost mp-refresh" type="button" id="mpRefresh" style="font-size:.8rem;padding:.4rem .8rem" title="Pull the latest numbers and data">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>Refresh
+    </button>
     <button class="mp-btn ghost" type="button" id="mpOut" style="font-size:.8rem;padding:.4rem .8rem">Sign Out</button>
   </header>
 
@@ -463,7 +479,7 @@
 
 
     <section id="panel-marketing" role="tabpanel" hidden>
-      <h1>Marketing</h1>
+      <h1>Emails</h1>
       <p class="mp-lede">The words that go out on your behalf: the post-purchase survey, the review prompts and every automated email. Edit any of it here, and download the whole set to drop into whatever sends them.</p>
       <div class="mp-tools">
         <button class="mp-btn ghost" type="button" id="mktDownload">Download all</button>
@@ -619,6 +635,8 @@ document.getElementById("mpForm").addEventListener("submit", function (e) {
   if (v === MASTER_PIN) { try { sessionStorage.setItem(OK_KEY, "1"); sessionStorage.setItem("np-auth", "pin"); } catch (err) {} unlock(); }
   else document.getElementById("mpErr").textContent = "That passcode does not open the portal.";
 });
+var siteBtn = document.getElementById("mpSite");
+if (siteBtn) siteBtn.addEventListener("click", function () { window.open("https://www.novapans.com", "_blank", "noopener"); });
 document.getElementById("mpOut").addEventListener("click", function () {
   try { sessionStorage.removeItem(OK_KEY); } catch (e) {}
   document.getElementById("mpApp").hidden = true;
@@ -626,13 +644,21 @@ document.getElementById("mpOut").addEventListener("click", function () {
 });
 
 /* ---------------------------------------------------------------- tabs */
+function showGroup(group){
+  document.querySelectorAll(".mp-group").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.group === group)); });
+  document.querySelectorAll(".mp-tab").forEach(function (b) { b.hidden = b.dataset.group !== group; });
+}
 function show(name){
   if (name === "traffic" && typeof renderTraffic === "function") renderTraffic();
   if (name === "marketing" && typeof renderMarketing === "function") renderMarketing();
+  var tab = document.querySelector('.mp-tab[data-tab="' + name + '"]');
+  if (tab) showGroup(tab.dataset.group);
   document.querySelectorAll(".mp-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
   ["skus","chat","links","surveys","reviews","requests","orders","ads","traffic","marketing"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
+  try { if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name); } catch (e) {}
   markSeen(name);
 }
+window.NP_SHOW = show;
 
 /* ------------------------------------------------------------- unread badges */
 var SEEN_PREFIX = "npx-seen-";
@@ -687,7 +713,35 @@ function route(){
 document.querySelectorAll(".mp-tab").forEach(function (b) {
   b.addEventListener("click", function () { location.hash = b.dataset.tab; show(b.dataset.tab); if (b.dataset.tab === "traffic") renderTraffic(); if (b.dataset.tab === "marketing") renderMarketing(); });
 });
+/* category strip: opening a group lands on its first tab */
+document.querySelectorAll(".mp-group").forEach(function (g) {
+  g.addEventListener("click", function () {
+    var first = document.querySelector('.mp-tab[data-group="' + g.dataset.group + '"]');
+    if (first) { show(first.dataset.tab); location.hash = first.dataset.tab; }
+  });
+});
 window.addEventListener("hashchange", route);
+
+/* refresh: the Ads tab pulls fresh numbers from the API, every other tab reloads its data files */
+(function initRefresh(){
+  var b = document.getElementById("mpRefresh");
+  if (!b) return;
+  function done(){ b.classList.remove("is-busy"); b.textContent = "Refresh"; }
+  function bustReload(){
+    var u = new URL(location.href);
+    u.searchParams.set("r", Date.now());
+    location.replace(u.toString());
+  }
+  b.addEventListener("click", function () {
+    var here = (location.hash || "").replace("#", "") || "skus";
+    b.classList.add("is-busy"); b.textContent = "Refreshing";
+    if (here === "ads" && typeof window.NP_ADS_LIVE === "function") {
+      window.NP_ADS_LIVE().then(done).catch(bustReload);
+      return;
+    }
+    bustReload();
+  });
+})();
 
 /* ---------------------------------------------------------------- marketing */
 var MKT_KEY = "npmkt-v1";
@@ -1499,7 +1553,7 @@ document.getElementById("skuSync").addEventListener("click", function () {
 /* ---------------------------------------------------------------- ads */
 (function initAds(){
   var KEY = "npx-ads";
-  var SEED = (window.NP_ADS && window.NP_ADS.campaigns) ? window.NP_ADS.campaigns : [];
+  function SEED(){ return (window.NP_ADS && window.NP_ADS.campaigns) ? window.NP_ADS.campaigns : []; }
   var sort = { col: "spend", dir: -1 };
   function esc(t){ return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function money(v){ return "$" + (Number(v) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -1509,10 +1563,10 @@ document.getElementById("skuSync").addEventListener("click", function () {
     try {
       var fresh = window.NP_ADS && window.NP_ADS.fetched;
       if (fresh && localStorage.getItem(STAMP) !== fresh) {
-        localStorage.removeItem(KEY); localStorage.setItem(STAMP, fresh); return SEED.slice();
+        localStorage.removeItem(KEY); localStorage.setItem(STAMP, fresh); return SEED().slice();
       }
-      var v = JSON.parse(localStorage.getItem(KEY) || "null"); return Array.isArray(v) && v.length ? v : SEED.slice();
-    } catch (e) { return SEED.slice(); }
+      var v = JSON.parse(localStorage.getItem(KEY) || "null"); return Array.isArray(v) && v.length ? v : SEED().slice();
+    } catch (e) { return SEED().slice(); }
   }
   function save(rows){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
   function val(id){ var el = document.getElementById(id); return el ? el.value : ""; }
@@ -1670,7 +1724,34 @@ document.getElementById("skuSync").addEventListener("click", function () {
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "novapans-ads.csv"; a.click();
   });
 
-  if (document.getElementById("adsRows")) render();
+  if (document.getElementById("adsRows")) {
+    render();
+    /* live numbers: /api/ads runs the Ads API call server-side and caches it for under a minute */
+    window.NP_ADS_LIVE = function () {
+      return fetch("api/ads", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.campaigns || !d.campaigns.length) return null;
+          window.NP_ADS = d; render();
+          var n = document.getElementById("adsChartNote");
+          if (n && d.stale) n.textContent = "showing the last good numbers, the live call just failed";
+          return d;
+        });
+    };
+    (function live(){
+      fetch("api/ads", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.campaigns || !d.campaigns.length) return;
+          if (window.NP_ADS && d.fetched === window.NP_ADS.fetched) return;
+          window.NP_ADS = d; render();
+          var n = document.getElementById("adsChartNote");
+          if (n && d.stale) n.textContent = "showing the last good numbers, the live call just failed";
+        })
+        .catch(function () {});
+      setTimeout(live, 60000);
+    })();
+  }
 })();
 
 /* ---------------------------------------------------------------- requests */
@@ -1713,6 +1794,12 @@ function download(text, name, type){
 
 /* ---------------------------------------------------------------- boot */
 try { if (sessionStorage.getItem(OK_KEY) === "1") unlock(); else locked(); } catch (e) { locked(); }
+/* open the category that owns the current hash so the tab row is never a flat wall */
+try {
+  var bootTab = (location.hash || "#skus").replace("#", "");
+  if (!document.querySelector('.mp-tab[data-tab="' + bootTab + '"]')) bootTab = "skus";
+  show(bootTab);
+} catch (e) {}
 gisReady();
 if (document.getElementById("mpApp") && !document.getElementById("mpApp").hidden) refreshBadges();
 setInterval(function () { refreshBadges(); }, 45000);

@@ -1,6 +1,6 @@
 /* Written by tools/ads-sync.py — do not edit by hand. */
 window.NP_ADS = {
-  "fetched": "2026-12-08 11:55",
+  "fetched": "2026-12-08 12:00",
   "currency": "USD",
   "note": "Pulled from the Google Ads API by tools/ads-sync.py. Explorer access caps this at 2,880 operations a day, plenty for one account.",
   "campaigns": [
@@ -12,7 +12,7 @@ window.NP_ADS = {
       "budget": 12.0,
       "spend": 6.74,
       "clicks": 9,
-      "impressions": 151,
+      "impressions": 161,
       "conversions": 0.0,
       "revenue": 0.0,
       "daily": [
@@ -20,7 +20,7 @@ window.NP_ADS = {
           "date": "2026-12-07",
           "spend": 6.74,
           "clicks": 9,
-          "impressions": 151,
+          "impressions": 161,
           "conversions": 0.0
         }
       ]
