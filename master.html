@@ -115,6 +115,27 @@
   #panel-surveys .mp-table th:nth-child(5),#panel-surveys .mp-table td:nth-child(5){min-width:88px}
   #panel-surveys .mp-table th:nth-child(6),#panel-surveys .mp-table td:nth-child(6){min-width:130px}
   #panel-surveys .mp-table th:nth-child(1),#panel-surveys .mp-table td:nth-child(1){white-space:nowrap}
+  .mp-mkt-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.2rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:14px;background:var(--raised)}
+  .mp-mkt-rules label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+  .mp-mkt-rules select,.mp-mkt-rules input{width:100%;font:inherit;font-size:.88rem;padding:.45rem .55rem;border:1px solid var(--line);border-radius:9px;background:var(--ground);color:var(--ink)}
+  .mp-mkt-rules .mp-sub{grid-column:1 / -1;margin:0}
+  .mp-mkt-survey{display:grid;gap:.5rem}
+  .mp-mkt-q{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
+  .mp-mkt-q span:first-child{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .mp-mkt-q input{font:inherit;font-size:.9rem;border:0;background:none;color:var(--ink);width:100%}
+  .mp-mkt-q input:focus{outline:none;border-bottom:1px solid var(--accent)}
+  .mp-mkt-q em{font-style:normal;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .mp-mkt-list{display:grid;gap:.9rem}
+  .mp-mkt-card{border:1px solid var(--line);border-radius:14px;background:var(--raised);padding:1rem 1.1rem}
+  .mp-mkt-card header{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem}
+  .mp-mkt-card header b{font-size:.98rem}
+  .mp-mkt-card header span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .mp-mkt-card header em{margin-left:auto;font-style:normal;font-size:.74rem;color:var(--muted)}
+  .mp-mkt-card label{display:block;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:.5rem 0 .25rem}
+  .mp-mkt-card input[type=text],.mp-mkt-card textarea{width:100%;font:inherit;font-size:.88rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:9px;background:var(--ground);color:var(--ink)}
+  .mp-mkt-card textarea{min-height:9rem;resize:vertical;line-height:1.5}
+  .mp-mkt-card .mp-mkt-foot{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:.5rem}
+  .mp-mkt-card .mp-mkt-foot span{font-size:.74rem;color:var(--muted)}
   .mp-trk{display:inline-flex;flex-direction:column;gap:.15rem;text-decoration:none;color:inherit}
   .mp-trk-num{font-size:.7rem;color:var(--muted);letter-spacing:.04em}
   .mp-trk:hover .mp-trk-num{color:var(--accent)}
@@ -183,6 +204,7 @@
     <nav class="mp-tabs" role="tablist" aria-label="Master portal sections">
       <button class="mp-tab" type="button" role="tab" data-tab="orders" aria-selected="false">Orders</button>
       <button class="mp-tab" type="button" role="tab" data-tab="traffic" aria-selected="false">Traffic</button>
+      <button class="mp-tab" type="button" role="tab" data-tab="marketing" aria-selected="false">Marketing</button>
       <button class="mp-tab" type="button" role="tab" data-tab="ads" aria-selected="false">Ads<span class="mp-badge" data-badge="ads" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-tab="skus" aria-selected="true">Price List</button>
       <button class="mp-tab" type="button" role="tab" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
@@ -440,6 +462,36 @@
     </section>
 
 
+    <section id="panel-marketing" role="tabpanel" hidden>
+      <h1>Marketing</h1>
+      <p class="mp-lede">The words that go out on your behalf: the post-purchase survey, the review prompts and every automated email. Edit any of it here, and download the whole set to drop into whatever sends them.</p>
+      <div class="mp-tools">
+        <button class="mp-btn ghost" type="button" id="mktDownload">Download all</button>
+        <button class="mp-btn ghost" type="button" id="mktCopy">Copy all</button>
+        <button class="mp-btn ghost" type="button" id="mktReset">Reset to defaults</button>
+      </div>
+      <p class="mp-count" id="mktSaved"></p>
+
+      <div class="mp-mkt-rules">
+        <div>
+          <label for="mktThreshold">Ask for a public review when the survey scores</label>
+          <select id="mktThreshold"><option value="4">4 or 5 stars</option><option value="5">5 stars only</option></select>
+        </div>
+        <div>
+          <label for="mktTrust">Public review link</label>
+          <input id="mktTrust" type="url" spellcheck="false">
+        </div>
+        <p class="mp-sub" id="mktRule">4 and 5 star buyers see the review link at the end of the survey; anything lower goes to David privately, with no public ask.</p>
+      </div>
+
+      <div class="section-head" style="margin:1.8rem 0 .7rem"><h2 style="font-size:1rem">The survey</h2><p class="small">what the thank-you page asks</p></div>
+      <div id="mktSurvey" class="mp-mkt-survey"></div>
+
+      <div class="section-head" style="margin:2.2rem 0 .7rem"><h2 style="font-size:1rem">Automated emails</h2><p class="small">subject and body, {{ placeholders }} left as they are</p></div>
+      <div id="mktEmails" class="mp-mkt-list"></div>
+      <p class="mp-foot">Edits live in this browser until you download them. If a template is changed on the store's side, change it here too, or this page becomes the wrong record.</p>
+    </section>
+
     <section id="panel-traffic" role="tabpanel" hidden>
       <h1>Traffic</h1>
       <p class="mp-lede">Who came to novapans.com, where from, and what they read. Numbers come from the store's own analytics, refreshed by the sync, not from a third party.</p>
@@ -518,6 +570,7 @@
 <script src="js/tracking-data.js"></script>
 <script src="js/ads-data.js"></script>
 <script src="js/traffic-data.js"></script>
+<script src="js/marketing-data.js"></script>
 <script src="js/reviews-data.js"></script>
 <script src="js/surveys-data.js"></script>
 <script>window.NPP_EMBED = true;</script>
@@ -575,8 +628,9 @@ document.getElementById("mpOut").addEventListener("click", function () {
 /* ---------------------------------------------------------------- tabs */
 function show(name){
   if (name === "traffic" && typeof renderTraffic === "function") renderTraffic();
+  if (name === "marketing" && typeof renderMarketing === "function") renderMarketing();
   document.querySelectorAll(".mp-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
-  ["skus","chat","links","surveys","reviews","requests","orders","ads","traffic"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
+  ["skus","chat","links","surveys","reviews","requests","orders","ads","traffic","marketing"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
   markSeen(name);
 }
 
@@ -627,13 +681,151 @@ function markSeen(tab){
 }
 function route(){
   var h = (location.hash || "").replace("#","");
-  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "surveys": "surveys", "survey": "surveys", "orders": "orders", "order": "orders", "ads": "ads", "ad": "ads", "google-ads": "ads", "traffic": "traffic", "visitors": "traffic", "analytics": "traffic" };
+  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "surveys": "surveys", "survey": "surveys", "orders": "orders", "order": "orders", "ads": "ads", "ad": "ads", "google-ads": "ads", "traffic": "traffic", "visitors": "traffic", "analytics": "traffic", "marketing": "marketing", "emails": "marketing", "email": "marketing" };
   show(alias[h] || "skus");
 }
 document.querySelectorAll(".mp-tab").forEach(function (b) {
-  b.addEventListener("click", function () { location.hash = b.dataset.tab; show(b.dataset.tab); if (b.dataset.tab === "traffic") renderTraffic(); });
+  b.addEventListener("click", function () { location.hash = b.dataset.tab; show(b.dataset.tab); if (b.dataset.tab === "traffic") renderTraffic(); if (b.dataset.tab === "marketing") renderMarketing(); });
 });
 window.addEventListener("hashchange", route);
+
+/* ---------------------------------------------------------------- marketing */
+var MKT_KEY = "npmkt-v1";
+function mktDefaults() {
+  var M = window.NPMKT || { trustpilot: "", threshold: 4, survey: [], emails: [] };
+  var out = { trustpilot: M.trustpilot, threshold: M.threshold, survey: [], emails: {} };
+  (M.survey || []).forEach(function (q) { out.survey.push({ id: q.id, q: q.q, type: q.type }); });
+  (M.emails || []).forEach(function (e) {
+    out.emails[e.id] = { subject: e.subject, body: e.body, group: e.group, name: e.name, when: e.when };
+  });
+  return out;
+}
+function mktLoad() {
+  var d = mktDefaults();
+  try {
+    var saved = JSON.parse(localStorage.getItem(MKT_KEY) || "null");
+    if (saved) {
+      d.trustpilot = saved.trustpilot != null ? saved.trustpilot : d.trustpilot;
+      d.threshold = saved.threshold != null ? saved.threshold : d.threshold;
+      (saved.survey || []).forEach(function (q) {
+        var hit = d.survey.filter(function (x) { return x.id === q.id; })[0];
+        if (hit) hit.q = q.q;
+      });
+      Object.keys(saved.emails || {}).forEach(function (id) {
+        if (d.emails[id]) {
+          d.emails[id].subject = saved.emails[id].subject != null ? saved.emails[id].subject : d.emails[id].subject;
+          d.emails[id].body = saved.emails[id].body != null ? saved.emails[id].body : d.emails[id].body;
+        }
+      });
+    }
+  } catch (e) {}
+  return d;
+}
+function mktSave(d) {
+  try { localStorage.setItem(MKT_KEY, JSON.stringify(d)); } catch (e) {}
+  var note = document.getElementById("mktSaved");
+  if (note) note.textContent = "Saved in this browser · " + new Date().toLocaleTimeString();
+}
+function mktEsc(v) { return String(v == null ? "" : v).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
+function renderMarketing() {
+  var d = mktLoad();
+  var th = document.getElementById("mktThreshold");
+  var tp = document.getElementById("mktTrust");
+  if (!th.dataset.wired) {
+    th.dataset.wired = "1";
+    [th, tp].forEach(function (el) {
+      el.addEventListener(el.tagName === "SELECT" ? "change" : "input", function () {
+        var cur = mktLoad();
+        cur.threshold = Number(document.getElementById("mktThreshold").value) || 4;
+        cur.trustpilot = document.getElementById("mktTrust").value.trim();
+        mktSave(cur);
+        document.getElementById("mktRule").textContent = cur.threshold === 5
+          ? "5 star buyers see the review link at the end of the survey; everyone else goes to David privately, with no public ask."
+          : "4 and 5 star buyers see the review link at the end of the survey; anything lower goes to David privately, with no public ask.";
+      });
+    });
+  }
+  th.value = String(d.threshold || 4);
+  tp.value = d.trustpilot || "";
+  document.getElementById("mktRule").textContent = (d.threshold === 5)
+    ? "5 star buyers see the review link at the end of the survey; everyone else goes to David privately, with no public ask."
+    : "4 and 5 star buyers see the review link at the end of the survey; anything lower goes to David privately, with no public ask.";
+
+  var survey = document.getElementById("mktSurvey");
+  survey.innerHTML = (d.survey || []).map(function (q, i) {
+    return "<div class='mp-mkt-q'><span>" + (i + 1) + "</span><input type='text' data-qid='" + q.id + "' value='" + mktEsc(q.q).replace(/'/g, "&#39;") + "' aria-label='Question " + (i + 1) + "'><em>" + (q.type || "text") + "</em></div>";
+  }).join("");
+  survey.querySelectorAll("input[data-qid]").forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      var cur = mktLoad();
+      cur.survey.forEach(function (q) { if (q.id === inp.dataset.qid) q.q = inp.value; });
+      mktSave(cur);
+    });
+  });
+
+  var list = document.getElementById("mktEmails");
+  list.innerHTML = Object.keys(d.emails).map(function (id) {
+    var e = d.emails[id];
+    return "<article class='mp-mkt-card' data-id='" + id + "'>" +
+      "<header><b>" + mktEsc(e.name) + "</b><span>" + mktEsc(e.group) + "</span><em>" + mktEsc(e.when) + "</em></header>" +
+      "<label for='m-sub-" + id + "'>Subject</label><input id='m-sub-" + id + "' type='text' data-field='subject' value='" + mktEsc(e.subject).replace(/'/g, "&#39;") + "'>" +
+      "<label for='m-body-" + id + "'>Body</label><textarea id='m-body-" + id + "' data-field='body'>" + mktEsc(e.body) + "</textarea>" +
+      "<div class='mp-mkt-foot'><span>placeholders like {{ first_name }} stay as they are</span>" +
+      "<button class='mp-btn ghost' type='button' data-copy='" + id + "'>Copy this one</button></div></article>";
+  }).join("");
+
+  list.querySelectorAll("[data-field]").forEach(function (el) {
+    el.addEventListener("input", function () {
+      var cur = mktLoad();
+      var id = el.closest(".mp-mkt-card").dataset.id;
+      if (cur.emails[id]) cur.emails[id][el.dataset.field] = el.value;
+      mktSave(cur);
+    });
+  });
+  list.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var cur = mktLoad(), e = cur.emails[btn.dataset.copy];
+      if (!e) return;
+      var text = "Subject: " + e.subject + "\n\n" + e.body;
+      if (navigator.clipboard) navigator.clipboard.writeText(text);
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy this one"; }, 1500);
+    });
+  });
+
+  var dl = document.getElementById("mktDownload");
+  if (!dl.dataset.wired) {
+    dl.dataset.wired = "1";
+    dl.addEventListener("click", function () {
+      var cur = mktLoad();
+      var blob = new Blob([JSON.stringify(cur, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "novapans-marketing.json";
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    });
+    document.getElementById("mktCopy").addEventListener("click", function () {
+      var cur = mktLoad();
+      var out = ["# NovaPans marketing copy", "", "Trustpilot: " + cur.trustpilot, "Public ask from: " + cur.threshold + " stars", "", "## Survey"];
+      cur.survey.forEach(function (q, i) { out.push((i + 1) + ". " + q.q + " (" + (q.type || "text") + ")"); });
+      Object.keys(cur.emails).forEach(function (id) {
+        var e = cur.emails[id];
+        out.push("", "## " + e.name + " — " + e.when, "Subject: " + e.subject, "", e.body);
+      });
+      if (navigator.clipboard) navigator.clipboard.writeText(out.join("\n"));
+      var b = document.getElementById("mktCopy");
+      b.textContent = "Copied";
+      setTimeout(function () { b.textContent = "Copy all"; }, 1500);
+    });
+    document.getElementById("mktReset").addEventListener("click", function () {
+      if (!confirm("Drop your edits and go back to the written templates?")) return;
+      try { localStorage.removeItem(MKT_KEY); } catch (e) {}
+      renderMarketing();
+    });
+  }
+}
 
 /* ---------------------------------------------------------------- traffic */
 function trDur(sec){
