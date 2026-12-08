@@ -62,6 +62,19 @@
   .mp-vote.ok.on{background:#2e7d32;border-color:#2e7d32;color:#fff}
   .mp-vote.no:hover{border-color:#b3261e;color:#b3261e}
   .mp-vote.ok:hover{border-color:#2e7d32;color:#2e7d32}
+  .mp-faq-row.is-editing{align-items:stretch}
+  .mp-faq-edit{flex:1;display:flex;flex-direction:column;gap:.4rem;min-width:0}
+  .mp-faq-edit input,.mp-faq-edit textarea{width:100%;font:inherit;font-size:.88rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:9px;background:var(--ground);color:var(--ink)}
+  .mp-faq-edit input:focus,.mp-faq-edit textarea:focus{outline:none;border-color:var(--accent)}
+  .mp-faq-edit textarea{min-height:6rem;resize:vertical;line-height:1.45}
+  .mp-faq-edit .mp-faq-btns{display:flex;gap:.4rem}
+  .mp-faq-edit .mp-btn{padding:.3rem .8rem;font-size:.78rem}
+  .mp-faq-vids-edit{display:flex;flex-direction:column;gap:.35rem;margin-top:.15rem}
+  .mp-faq-vlab{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .mp-faq-vids{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.35rem}
+  .mp-faq-vids a{font-size:.76rem;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:100px;padding:.1rem .55rem}
+  .mp-faq-vids a:hover{border-color:var(--accent)}
+  .mp-edited{display:inline-block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:.05rem .4rem;margin-left:.4rem;vertical-align:middle}
   .mp-badge{min-width:1.15rem;height:1.15rem;padding:0 .3rem;border-radius:100px;background:#b3261e;color:#fff;font-size:.68rem;font-weight:700;line-height:1.15rem;text-align:center;letter-spacing:0}
   .mp-tab[aria-selected="true"] .mp-badge{background:#fff;color:var(--accent)}
   tr.mp-filters th{padding:.32rem .4rem;background:var(--ground)}
@@ -212,19 +225,20 @@
       <button class="mp-group" type="button" data-group="sales" aria-selected="false">Sales</button>
       <button class="mp-group" type="button" data-group="marketing" aria-selected="false">Marketing</button>
       <button class="mp-group" type="button" data-group="customers" aria-selected="false">Customers</button>
-      <button class="mp-group" type="button" data-group="site" aria-selected="false">Site</button>
+      <button class="mp-group" type="button" data-group="requests" aria-selected="false">Requests</button>
     </nav>
     <nav class="mp-tabs" id="mpTabs" role="tablist" aria-label="Master portal sections">
       <button class="mp-tab" type="button" role="tab" data-group="sales" data-tab="skus" aria-selected="true">Price List</button>
-      <button class="mp-tab" type="button" role="tab" data-group="sales" data-tab="orders" aria-selected="false">Orders</button>
+      <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="orders" aria-selected="false">Orders</button>
       <button class="mp-tab" type="button" role="tab" data-group="marketing" data-tab="ads" aria-selected="false">Ads<span class="mp-badge" data-badge="ads" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-group="marketing" data-tab="marketing" aria-selected="false">Emails</button>
       <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="reviews" aria-selected="false">Reviews<span class="mp-badge" data-badge="reviews" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="surveys" aria-selected="false">Surveys<span class="mp-badge" data-badge="surveys" hidden></span></button>
-      <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="requests" aria-selected="false">Requests<span class="mp-badge" data-badge="requests" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-group="requests" data-tab="requests" aria-selected="false">FAQs<span class="mp-badge" data-badge="requests" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-group="requests" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
-      <button class="mp-tab" type="button" role="tab" data-group="site" data-tab="traffic" aria-selected="false">Traffic</button>
-      <button class="mp-tab" type="button" role="tab" data-group="site" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-group="marketing" data-tab="traffic" aria-selected="false">Traffic</button>
+      
     </nav>
     <button class="mp-btn ghost" type="button" id="mpSite" style="font-size:.8rem;padding:.4rem .8rem">Site</button>
     <button class="mp-btn ghost mp-refresh" type="button" id="mpRefresh" style="font-size:.8rem;padding:.4rem .8rem" title="Pull the latest numbers and data">
@@ -469,10 +483,14 @@
     </section>
 
     <section id="panel-requests" role="tabpanel" hidden>
-      <h1>Requests</h1>
+      <h1>FAQs</h1>
       <p class="mp-lede">Questions left on the site, and the open asks that still need an answer before launch.</p>
       <h2 style="font-size:1.05rem;margin:1.4rem 0 .5rem">Question Requests</h2>
+      <p class="mp-sub">Rewrite any question or answer before it goes to the FAQ. Add up to three videos per answer; a row drops off the list below once it has one.</p>
       <div class="mp-list" id="reqQuestions"></div>
+      <h2 style="font-size:1.05rem;margin:1.4rem 0 .5rem">Videos Still Needed</h2>
+      <p class="mp-sub">Every Q&amp;A that has no video yet. Send the links and they go straight into that answer.</p>
+      <div class="mp-list" id="reqVideos"></div>
       <h2 style="font-size:1.05rem;margin:1.8rem 0 .5rem">Other Stored Requests</h2>
       <div class="mp-list" id="reqStored"></div>
     </section>
@@ -594,7 +612,7 @@
 <script>
 /* ---------------------------------------------------------------- data */
 var SKUS = [{"sku":"NP-AC-SHEET-MUSIC-99","cat":"Accessory","name":"All Series (Lifetime Access)","notes":0,"msrp":99.0},{"sku":"NP-AC-PIEZO-MIC-99","cat":"Accessory","name":"Handpan Busking Piezo Microphone","notes":0,"msrp":99.0},{"sku":"NP-AC-HARDCASE-200","cat":"Accessory","name":"Handpan Hardcase","notes":0,"msrp":200.0},{"sku":"NP-AC-SOFTCASE-79","cat":"Accessory","name":"Handpan Softcase","notes":0,"msrp":79.0},{"sku":"NP-AC-RAFFLE-5","cat":"Accessory","name":"Raffle entry","notes":0,"msrp":5.0},{"sku":"NP-AC-RAFFLE-9","cat":"Accessory","name":"Raffle entry","notes":0,"msrp":9.0},{"sku":"NP-AC-RAFFLE-20","cat":"Accessory","name":"Raffle entry","notes":0,"msrp":20.0},{"sku":"NP-MN-BRONZE-9","cat":"Premium \u2014 Mini","name":"BRONZE","notes":9,"msrp":1279.0},{"sku":"NP-MN-BRONZE-13","cat":"Premium \u2014 Mini","name":"BRONZE","notes":13,"msrp":1519.0},{"sku":"NP-MN-BRONZE-16","cat":"Premium \u2014 Mini","name":"BRONZE","notes":16,"msrp":1839.0},{"sku":"NP-MN-BRONZE-POLISHED-9","cat":"Premium \u2014 Mini","name":"BRONZE (POLISHED)","notes":9,"msrp":1279.0},{"sku":"NP-MN-BRONZE-POLISHED-13","cat":"Premium \u2014 Mini","name":"BRONZE (POLISHED)","notes":13,"msrp":1519.0},{"sku":"NP-MN-BRONZE-POLISHED-16","cat":"Premium \u2014 Mini","name":"BRONZE (POLISHED)","notes":16,"msrp":1839.0},{"sku":"NP-MN-CRIMSON-GOLD-9","cat":"Premium \u2014 Mini","name":"CRIMSON GOLD","notes":9,"msrp":1279.0},{"sku":"NP-MN-CRIMSON-GOLD-13","cat":"Premium \u2014 Mini","name":"CRIMSON GOLD","notes":13,"msrp":1519.0},{"sku":"NP-MN-CRIMSON-GOLD-16","cat":"Premium \u2014 Mini","name":"CRIMSON GOLD","notes":16,"msrp":1839.0},{"sku":"NP-MN-DEEP-BLUE-9","cat":"Premium \u2014 Mini","name":"DEEP BLUE","notes":9,"msrp":1279.0},{"sku":"NP-MN-DEEP-BLUE-13","cat":"Premium \u2014 Mini","name":"DEEP BLUE","notes":13,"msrp":1519.0},{"sku":"NP-MN-DEEP-BLUE-16","cat":"Premium \u2014 Mini","name":"DEEP BLUE","notes":16,"msrp":1839.0},{"sku":"NP-MN-GOLD-9","cat":"Premium \u2014 Mini","name":"GOLD","notes":9,"msrp":1279.0},{"sku":"NP-MN-GOLD-13","cat":"Premium \u2014 Mini","name":"GOLD","notes":13,"msrp":1519.0},{"sku":"NP-MN-GOLD-16","cat":"Premium \u2014 Mini","name":"GOLD","notes":16,"msrp":1839.0},{"sku":"NP-MN-GOLD-POLISHED-9","cat":"Premium \u2014 Mini","name":"GOLD (POLISHED)","notes":9,"msrp":1279.0},{"sku":"NP-MN-GOLD-POLISHED-13","cat":"Premium \u2014 Mini","name":"GOLD (POLISHED)","notes":13,"msrp":1519.0},{"sku":"NP-MN-GOLD-POLISHED-16","cat":"Premium \u2014 Mini","name":"GOLD (POLISHED)","notes":16,"msrp":1839.0},{"sku":"NP-MN-GOLD-STRIPED-9","cat":"Premium \u2014 Mini","name":"GOLD (STRIPED)","notes":9,"msrp":1279.0},{"sku":"NP-MN-GOLD-STRIPED-13","cat":"Premium \u2014 Mini","name":"GOLD (STRIPED)","notes":13,"msrp":1519.0},{"sku":"NP-MN-GOLD-STRIPED-16","cat":"Premium \u2014 Mini","name":"GOLD (STRIPED)","notes":16,"msrp":1839.0},{"sku":"NP-MN-KALEIDOSCOPE-9","cat":"Premium \u2014 Mini","name":"KALEIDOSCOPE","notes":9,"msrp":1279.0},{"sku":"NP-MN-KALEIDOSCOPE-13","cat":"Premium \u2014 Mini","name":"KALEIDOSCOPE","notes":13,"msrp":1519.0},{"sku":"NP-MN-KALEIDOSCOPE-16","cat":"Premium \u2014 Mini","name":"KALEIDOSCOPE","notes":16,"msrp":1839.0},{"sku":"NP-MN-PRISMATIC-9","cat":"Premium \u2014 Mini","name":"PRISMATIC","notes":9,"msrp":1279.0},{"sku":"NP-MN-PRISMATIC-13","cat":"Premium \u2014 Mini","name":"PRISMATIC","notes":13,"msrp":1519.0},{"sku":"NP-MN-PRISMATIC-16","cat":"Premium \u2014 Mini","name":"PRISMATIC","notes":16,"msrp":1839.0},{"sku":"NP-MN-SILVER-9","cat":"Premium \u2014 Mini","name":"SILVER","notes":9,"msrp":1279.0},{"sku":"NP-MN-SILVER-13","cat":"Premium \u2014 Mini","name":"SILVER","notes":13,"msrp":1519.0},{"sku":"NP-MN-SILVER-16","cat":"Premium \u2014 Mini","name":"SILVER","notes":16,"msrp":1839.0},{"sku":"NP-MN-SILVER-POLISHED-9","cat":"Premium \u2014 Mini","name":"SILVER (POLISHED)","notes":9,"msrp":1279.0},{"sku":"NP-MN-SILVER-POLISHED-13","cat":"Premium \u2014 Mini","name":"SILVER (POLISHED)","notes":13,"msrp":1519.0},{"sku":"NP-MN-SILVER-POLISHED-16","cat":"Premium \u2014 Mini","name":"SILVER (POLISHED)","notes":16,"msrp":1839.0},{"sku":"NP-MN-SILVER-GOLDEN-DIMP-9","cat":"Premium \u2014 Mini","name":"SILVER + GOLDEN DIMPLES","notes":9,"msrp":1279.0},{"sku":"NP-MN-SILVER-GOLDEN-DIMP-13","cat":"Premium \u2014 Mini","name":"SILVER + GOLDEN DIMPLES","notes":13,"msrp":1519.0},{"sku":"NP-MN-SILVER-GOLDEN-DIMP-16","cat":"Premium \u2014 Mini","name":"SILVER + GOLDEN DIMPLES","notes":16,"msrp":1839.0},{"sku":"NP-MN-TURQUOISE-9","cat":"Premium \u2014 Mini","name":"TURQUOISE","notes":9,"msrp":1279.0},{"sku":"NP-MN-TURQUOISE-13","cat":"Premium \u2014 Mini","name":"TURQUOISE","notes":13,"msrp":1519.0},{"sku":"NP-MN-TURQUOISE-16","cat":"Premium \u2014 Mini","name":"TURQUOISE","notes":16,"msrp":1839.0},{"sku":"NP-PR-BRONZE-9","cat":"Premium \u2014 Standard","name":"BRONZE","notes":9,"msrp":1419.0},{"sku":"NP-PR-BRONZE-13","cat":"Premium \u2014 Standard","name":"BRONZE","notes":13,"msrp":1579.0},{"sku":"NP-PR-BRONZE-15","cat":"Premium \u2014 Standard","name":"BRONZE","notes":15,"msrp":1659.0},{"sku":"NP-PR-BRONZE-17","cat":"Premium \u2014 Standard","name":"BRONZE","notes":17,"msrp":1829.0},{"sku":"NP-PR-BRONZE-18","cat":"Premium \u2014 Standard","name":"BRONZE","notes":18,"msrp":1909.0},{"sku":"NP-PR-BRONZE-21","cat":"Premium \u2014 Standard","name":"BRONZE","notes":21,"msrp":2079.0},{"sku":"NP-PR-BRONZE-25","cat":"Premium \u2014 Standard","name":"BRONZE","notes":25,"msrp":2329.0},{"sku":"NP-PR-BRONZE-POLISHED-9","cat":"Premium \u2014 Standard","name":"BRONZE (POLISHED)","notes":9,"msrp":1419.0},{"sku":"NP-PR-BRONZE-POLISHED-13","cat":"Premium \u2014 Standard","name":"BRONZE (POLISHED)","notes":13,"msrp":1579.0},{"sku":"NP-PR-BRONZE-POLISHED-15","cat":"Premium \u2014 Standard","name":"BRONZE (POLISHED)","notes":15,"msrp":1659.0},{"sku":"NP-PR-BRONZE-POLISHED-17","cat":"Premium \u2014 Standard","name":"BRONZE (POLISHED)","notes":17,"msrp":1829.0},{"sku":"NP-PR-BRONZE-POLISHED-18","cat":"Premium \u2014 Standard","name":"BRONZE (POLISHED)","notes":18,"msrp":1909.0},{"sku":"NP-PR-BRONZE-POLISHED-21","cat":"Premium \u2014 Standard","name":"BRONZE (POLISHED)","notes":21,"msrp":2079.0},{"sku":"NP-PR-BRONZE-POLISHED-25","cat":"Premium \u2014 Standard","name":"BRONZE (POLISHED)","notes":25,"msrp":2329.0},{"sku":"NP-PR-CRIMSON-GOLD-9","cat":"Premium \u2014 Standard","name":"CRIMSON GOLD","notes":9,"msrp":1419.0},{"sku":"NP-PR-CRIMSON-GOLD-13","cat":"Premium \u2014 Standard","name":"CRIMSON GOLD","notes":13,"msrp":1579.0},{"sku":"NP-PR-CRIMSON-GOLD-15","cat":"Premium \u2014 Standard","name":"CRIMSON GOLD","notes":15,"msrp":1659.0},{"sku":"NP-PR-CRIMSON-GOLD-17","cat":"Premium \u2014 Standard","name":"CRIMSON GOLD","notes":17,"msrp":1829.0},{"sku":"NP-PR-CRIMSON-GOLD-18","cat":"Premium \u2014 Standard","name":"CRIMSON GOLD","notes":18,"msrp":1909.0},{"sku":"NP-PR-CRIMSON-GOLD-21","cat":"Premium \u2014 Standard","name":"CRIMSON GOLD","notes":21,"msrp":2079.0},{"sku":"NP-PR-CRIMSON-GOLD-25","cat":"Premium \u2014 Standard","name":"CRIMSON GOLD","notes":25,"msrp":2329.0},{"sku":"NP-PR-DEEP-BLUE-9","cat":"Premium \u2014 Standard","name":"DEEP BLUE","notes":9,"msrp":1419.0},{"sku":"NP-PR-DEEP-BLUE-13","cat":"Premium \u2014 Standard","name":"DEEP BLUE","notes":13,"msrp":1579.0},{"sku":"NP-PR-DEEP-BLUE-15","cat":"Premium \u2014 Standard","name":"DEEP BLUE","notes":15,"msrp":1659.0},{"sku":"NP-PR-DEEP-BLUE-17","cat":"Premium \u2014 Standard","name":"DEEP BLUE","notes":17,"msrp":1829.0},{"sku":"NP-PR-DEEP-BLUE-18","cat":"Premium \u2014 Standard","name":"DEEP BLUE","notes":18,"msrp":1909.0},{"sku":"NP-PR-DEEP-BLUE-21","cat":"Premium \u2014 Standard","name":"DEEP BLUE","notes":21,"msrp":2079.0},{"sku":"NP-PR-DEEP-BLUE-25","cat":"Premium \u2014 Standard","name":"DEEP BLUE","notes":25,"msrp":2329.0},{"sku":"NP-PR-GOLD-9","cat":"Premium \u2014 Standard","name":"GOLD","notes":9,"msrp":1419.0},{"sku":"NP-PR-GOLD-13","cat":"Premium \u2014 Standard","name":"GOLD","notes":13,"msrp":1579.0},{"sku":"NP-PR-GOLD-15","cat":"Premium \u2014 Standard","name":"GOLD","notes":15,"msrp":1659.0},{"sku":"NP-PR-GOLD-17","cat":"Premium \u2014 Standard","name":"GOLD","notes":17,"msrp":1829.0},{"sku":"NP-PR-GOLD-18","cat":"Premium \u2014 Standard","name":"GOLD","notes":18,"msrp":1909.0},{"sku":"NP-PR-GOLD-21","cat":"Premium \u2014 Standard","name":"GOLD","notes":21,"msrp":2079.0},{"sku":"NP-PR-GOLD-25","cat":"Premium \u2014 Standard","name":"GOLD","notes":25,"msrp":2329.0},{"sku":"NP-PR-GOLD-POLISHED-9","cat":"Premium \u2014 Standard","name":"GOLD (POLISHED)","notes":9,"msrp":1419.0},{"sku":"NP-PR-GOLD-POLISHED-13","cat":"Premium \u2014 Standard","name":"GOLD (POLISHED)","notes":13,"msrp":1579.0},{"sku":"NP-PR-GOLD-POLISHED-15","cat":"Premium \u2014 Standard","name":"GOLD (POLISHED)","notes":15,"msrp":1659.0},{"sku":"NP-PR-GOLD-POLISHED-17","cat":"Premium \u2014 Standard","name":"GOLD (POLISHED)","notes":17,"msrp":1829.0},{"sku":"NP-PR-GOLD-POLISHED-18","cat":"Premium \u2014 Standard","name":"GOLD (POLISHED)","notes":18,"msrp":1909.0},{"sku":"NP-PR-GOLD-POLISHED-21","cat":"Premium \u2014 Standard","name":"GOLD (POLISHED)","notes":21,"msrp":2079.0},{"sku":"NP-PR-GOLD-POLISHED-25","cat":"Premium \u2014 Standard","name":"GOLD (POLISHED)","notes":25,"msrp":2329.0},{"sku":"NP-PR-GOLD-STRIPED-9","cat":"Premium \u2014 Standard","name":"GOLD (STRIPED)","notes":9,"msrp":1419.0},{"sku":"NP-PR-GOLD-STRIPED-13","cat":"Premium \u2014 Standard","name":"GOLD (STRIPED)","notes":13,"msrp":1579.0},{"sku":"NP-PR-GOLD-STRIPED-15","cat":"Premium \u2014 Standard","name":"GOLD (STRIPED)","notes":15,"msrp":1659.0},{"sku":"NP-PR-GOLD-STRIPED-17","cat":"Premium \u2014 Standard","name":"GOLD (STRIPED)","notes":17,"msrp":1829.0},{"sku":"NP-PR-GOLD-STRIPED-18","cat":"Premium \u2014 Standard","name":"GOLD (STRIPED)","notes":18,"msrp":1909.0},{"sku":"NP-PR-GOLD-STRIPED-21","cat":"Premium \u2014 Standard","name":"GOLD (STRIPED)","notes":21,"msrp":2079.0},{"sku":"NP-PR-GOLD-STRIPED-25","cat":"Premium \u2014 Standard","name":"GOLD (STRIPED)","notes":25,"msrp":2329.0},{"sku":"NP-PR-KALEIDOSCOPE-9","cat":"Premium \u2014 Standard","name":"KALEIDOSCOPE","notes":9,"msrp":1419.0},{"sku":"NP-PR-KALEIDOSCOPE-13","cat":"Premium \u2014 Standard","name":"KALEIDOSCOPE","notes":13,"msrp":1579.0},{"sku":"NP-PR-KALEIDOSCOPE-15","cat":"Premium \u2014 Standard","name":"KALEIDOSCOPE","notes":15,"msrp":1659.0},{"sku":"NP-PR-KALEIDOSCOPE-17","cat":"Premium \u2014 Standard","name":"KALEIDOSCOPE","notes":17,"msrp":1829.0},{"sku":"NP-PR-KALEIDOSCOPE-18","cat":"Premium \u2014 Standard","name":"KALEIDOSCOPE","notes":18,"msrp":1909.0},{"sku":"NP-PR-KALEIDOSCOPE-21","cat":"Premium \u2014 Standard","name":"KALEIDOSCOPE","notes":21,"msrp":2079.0},{"sku":"NP-PR-KALEIDOSCOPE-25","cat":"Premium \u2014 Standard","name":"KALEIDOSCOPE","notes":25,"msrp":2329.0},{"sku":"NP-PR-PRISMATIC-9","cat":"Premium \u2014 Standard","name":"PRISMATIC","notes":9,"msrp":1419.0},{"sku":"NP-PR-PRISMATIC-13","cat":"Premium \u2014 Standard","name":"PRISMATIC","notes":13,"msrp":1579.0},{"sku":"NP-PR-PRISMATIC-15","cat":"Premium \u2014 Standard","name":"PRISMATIC","notes":15,"msrp":1659.0},{"sku":"NP-PR-PRISMATIC-17","cat":"Premium \u2014 Standard","name":"PRISMATIC","notes":17,"msrp":1829.0},{"sku":"NP-PR-PRISMATIC-18","cat":"Premium \u2014 Standard","name":"PRISMATIC","notes":18,"msrp":1909.0},{"sku":"NP-PR-PRISMATIC-21","cat":"Premium \u2014 Standard","name":"PRISMATIC","notes":21,"msrp":2079.0},{"sku":"NP-PR-PRISMATIC-25","cat":"Premium \u2014 Standard","name":"PRISMATIC","notes":25,"msrp":2329.0},{"sku":"NP-PR-SILVER-9","cat":"Premium \u2014 Standard","name":"SILVER","notes":9,"msrp":1419.0},{"sku":"NP-PR-SILVER-13","cat":"Premium \u2014 Standard","name":"SILVER","notes":13,"msrp":1579.0},{"sku":"NP-PR-SILVER-15","cat":"Premium \u2014 Standard","name":"SILVER","notes":15,"msrp":1659.0},{"sku":"NP-PR-SILVER-17","cat":"Premium \u2014 Standard","name":"SILVER","notes":17,"msrp":1829.0},{"sku":"NP-PR-SILVER-18","cat":"Premium \u2014 Standard","name":"SILVER","notes":18,"msrp":1909.0},{"sku":"NP-PR-SILVER-21","cat":"Premium \u2014 Standard","name":"SILVER","notes":21,"msrp":2079.0},{"sku":"NP-PR-SILVER-25","cat":"Premium \u2014 Standard","name":"SILVER","notes":25,"msrp":2329.0},{"sku":"NP-PR-SILVER-POLISHED-9","cat":"Premium \u2014 Standard","name":"SILVER (POLISHED)","notes":9,"msrp":1419.0},{"sku":"NP-PR-SILVER-POLISHED-13","cat":"Premium \u2014 Standard","name":"SILVER (POLISHED)","notes":13,"msrp":1579.0},{"sku":"NP-PR-SILVER-POLISHED-15","cat":"Premium \u2014 Standard","name":"SILVER (POLISHED)","notes":15,"msrp":1659.0},{"sku":"NP-PR-SILVER-POLISHED-17","cat":"Premium \u2014 Standard","name":"SILVER (POLISHED)","notes":17,"msrp":1829.0},{"sku":"NP-PR-SILVER-POLISHED-18","cat":"Premium \u2014 Standard","name":"SILVER (POLISHED)","notes":18,"msrp":1909.0},{"sku":"NP-PR-SILVER-POLISHED-21","cat":"Premium \u2014 Standard","name":"SILVER (POLISHED)","notes":21,"msrp":2079.0},{"sku":"NP-PR-SILVER-POLISHED-25","cat":"Premium \u2014 Standard","name":"SILVER (POLISHED)","notes":25,"msrp":2329.0},{"sku":"NP-PR-SILVER-GOLDEN-DIMP-9","cat":"Premium \u2014 Standard","name":"SILVER + GOLDEN DIMPLES","notes":9,"msrp":1419.0},{"sku":"NP-PR-SILVER-GOLDEN-DIMP-13","cat":"Premium \u2014 Standard","name":"SILVER + GOLDEN DIMPLES","notes":13,"msrp":1579.0},{"sku":"NP-PR-SILVER-GOLDEN-DIMP-15","cat":"Premium \u2014 Standard","name":"SILVER + GOLDEN DIMPLES","notes":15,"msrp":1659.0},{"sku":"NP-PR-SILVER-GOLDEN-DIMP-17","cat":"Premium \u2014 Standard","name":"SILVER + GOLDEN DIMPLES","notes":17,"msrp":1829.0},{"sku":"NP-PR-SILVER-GOLDEN-DIMP-18","cat":"Premium \u2014 Standard","name":"SILVER + GOLDEN DIMPLES","notes":18,"msrp":1909.0},{"sku":"NP-PR-SILVER-GOLDEN-DIMP-21","cat":"Premium \u2014 Standard","name":"SILVER + GOLDEN DIMPLES","notes":21,"msrp":2079.0},{"sku":"NP-PR-SILVER-GOLDEN-DIMP-25","cat":"Premium \u2014 Standard","name":"SILVER + GOLDEN DIMPLES","notes":25,"msrp":2329.0},{"sku":"NP-PR-TURQUOISE-9","cat":"Premium \u2014 Standard","name":"TURQUOISE","notes":9,"msrp":1419.0},{"sku":"NP-PR-TURQUOISE-13","cat":"Premium \u2014 Standard","name":"TURQUOISE","notes":13,"msrp":1579.0},{"sku":"NP-PR-TURQUOISE-15","cat":"Premium \u2014 Standard","name":"TURQUOISE","notes":15,"msrp":1659.0},{"sku":"NP-PR-TURQUOISE-17","cat":"Premium \u2014 Standard","name":"TURQUOISE","notes":17,"msrp":1829.0},{"sku":"NP-PR-TURQUOISE-18","cat":"Premium \u2014 Standard","name":"TURQUOISE","notes":18,"msrp":1909.0},{"sku":"NP-PR-TURQUOISE-21","cat":"Premium \u2014 Standard","name":"TURQUOISE","notes":21,"msrp":2079.0},{"sku":"NP-PR-TURQUOISE-25","cat":"Premium \u2014 Standard","name":"TURQUOISE","notes":25,"msrp":2329.0},{"sku":"NP-ST-AZTEK-CRIMSON-9","cat":"Starter","name":"AZTEK (CRIMSON)","notes":9,"msrp":949.0},{"sku":"NP-ST-AZTEK-CRIMSON-12","cat":"Starter","name":"AZTEK (CRIMSON)","notes":12,"msrp":1049.0},{"sku":"NP-ST-BLACK-GOLDEN-DIMPL-9","cat":"Starter","name":"BLACK + GOLDEN DIMPLES","notes":9,"msrp":859.0},{"sku":"NP-ST-BLACK-GOLDEN-DIMPL-12","cat":"Starter","name":"BLACK + GOLDEN DIMPLES","notes":12,"msrp":949.0},{"sku":"NP-ST-BLACK-GOLDEN-DIMPL-9","cat":"Starter","name":"BLACK + GOLDEN DIMPLES + MANDALA","notes":9,"msrp":859.0},{"sku":"NP-ST-BLACK-GOLDEN-DIMPL-12","cat":"Starter","name":"BLACK + GOLDEN DIMPLES + MANDALA","notes":12,"msrp":949.0},{"sku":"NP-ST-BLUE-GOLDEN-DIMPLE-9","cat":"Starter","name":"BLUE + GOLDEN DIMPLES + MANDALA","notes":9,"msrp":859.0},{"sku":"NP-ST-BLUE-GOLDEN-DIMPLE-12","cat":"Starter","name":"BLUE + GOLDEN DIMPLES + MANDALA","notes":12,"msrp":949.0},{"sku":"NP-ST-BLUE-SPIRALLED-9","cat":"Starter","name":"BLUE SPIRALLED","notes":9,"msrp":949.0},{"sku":"NP-ST-BLUE-SPIRALLED-12","cat":"Starter","name":"BLUE SPIRALLED","notes":12,"msrp":1049.0},{"sku":"NP-ST-BOTANIC-BLUE-GOLDE-9","cat":"Starter","name":"BOTANIC (BLUE + GOLDEN FLORAL)","notes":9,"msrp":949.0},{"sku":"NP-ST-BOTANIC-BLUE-GOLDE-12","cat":"Starter","name":"BOTANIC (BLUE + GOLDEN FLORAL)","notes":12,"msrp":1049.0},{"sku":"NP-ST-CARAMEL-9","cat":"Starter","name":"CARAMEL","notes":9,"msrp":859.0},{"sku":"NP-ST-CARAMEL-12","cat":"Starter","name":"CARAMEL","notes":12,"msrp":949.0},{"sku":"NP-ST-CRIMSON-SILVER-LON-9","cat":"Starter","name":"CRIMSON + SILVER LONG SCALED","notes":9,"msrp":949.0},{"sku":"NP-ST-CRIMSON-SILVER-LON-12","cat":"Starter","name":"CRIMSON + SILVER LONG SCALED","notes":12,"msrp":1049.0},{"sku":"NP-ST-CRIMSON-LONG-SCALE-9","cat":"Starter","name":"CRIMSON LONG SCALED","notes":9,"msrp":949.0},{"sku":"NP-ST-CRIMSON-LONG-SCALE-12","cat":"Starter","name":"CRIMSON LONG SCALED","notes":12,"msrp":1049.0},{"sku":"NP-ST-DARK-BLUE-SPIRALLE-9","cat":"Starter","name":"DARK BLUE SPIRALLED","notes":9,"msrp":949.0},{"sku":"NP-ST-DARK-BLUE-SPIRALLE-12","cat":"Starter","name":"DARK BLUE SPIRALLED","notes":12,"msrp":1049.0},{"sku":"NP-ST-GOLD-9","cat":"Starter","name":"GOLD","notes":9,"msrp":859.0},{"sku":"NP-ST-GOLD-12","cat":"Starter","name":"GOLD","notes":12,"msrp":949.0},{"sku":"NP-ST-GOLD-SILVER-DIMPLE-9","cat":"Starter","name":"GOLD + SILVER DIMPLES + MANDALA","notes":9,"msrp":859.0},{"sku":"NP-ST-GOLD-SILVER-DIMPLE-12","cat":"Starter","name":"GOLD + SILVER DIMPLES + MANDALA","notes":12,"msrp":949.0},{"sku":"NP-ST-GOLD-GOIDELIC-9","cat":"Starter","name":"GOLD GOIDELIC","notes":9,"msrp":949.0},{"sku":"NP-ST-GOLD-GOIDELIC-12","cat":"Starter","name":"GOLD GOIDELIC","notes":12,"msrp":1049.0},{"sku":"NP-ST-GOLD-MAYAN-9","cat":"Starter","name":"GOLD MAYAN","notes":9,"msrp":949.0},{"sku":"NP-ST-GOLD-MAYAN-12","cat":"Starter","name":"GOLD MAYAN","notes":12,"msrp":1049.0},{"sku":"NP-ST-GOLD-MURMURED-9","cat":"Starter","name":"GOLD MURMURED","notes":9,"msrp":949.0},{"sku":"NP-ST-GOLD-MURMURED-12","cat":"Starter","name":"GOLD MURMURED","notes":12,"msrp":1049.0},{"sku":"NP-ST-IRIDESCENT-9","cat":"Starter","name":"IRIDESCENT","notes":9,"msrp":949.0},{"sku":"NP-ST-IRIDESCENT-12","cat":"Starter","name":"IRIDESCENT","notes":12,"msrp":1049.0},{"sku":"NP-ST-NEPTUNE-BLUE-SILVE-9","cat":"Starter","name":"NEPTUNE (BLUE + SILVER FLORAL)","notes":9,"msrp":949.0},{"sku":"NP-ST-NEPTUNE-BLUE-SILVE-12","cat":"Starter","name":"NEPTUNE (BLUE + SILVER FLORAL)","notes":12,"msrp":1049.0},{"sku":"NP-ST-PINK-9","cat":"Starter","name":"PINK","notes":9,"msrp":859.0},{"sku":"NP-ST-PINK-12","cat":"Starter","name":"PINK","notes":12,"msrp":949.0},{"sku":"NP-ST-PURPLE-9","cat":"Starter","name":"PURPLE","notes":9,"msrp":859.0},{"sku":"NP-ST-PURPLE-12","cat":"Starter","name":"PURPLE","notes":12,"msrp":949.0},{"sku":"NP-ST-PURPLE-GOLDEN-DIMP-9","cat":"Starter","name":"PURPLE + GOLDEN DIMPLES","notes":9,"msrp":859.0},{"sku":"NP-ST-PURPLE-GOLDEN-DIMP-12","cat":"Starter","name":"PURPLE + GOLDEN DIMPLES","notes":12,"msrp":949.0},{"sku":"NP-ST-RED-9","cat":"Starter","name":"RED","notes":9,"msrp":859.0},{"sku":"NP-ST-RED-12","cat":"Starter","name":"RED","notes":12,"msrp":949.0},{"sku":"NP-ST-SAPHIRE-9","cat":"Starter","name":"SAPHIRE","notes":9,"msrp":859.0},{"sku":"NP-ST-SAPHIRE-12","cat":"Starter","name":"SAPHIRE","notes":12,"msrp":949.0},{"sku":"NP-ST-SILVER-9","cat":"Starter","name":"SILVER","notes":9,"msrp":859.0},{"sku":"NP-ST-SILVER-12","cat":"Starter","name":"SILVER","notes":12,"msrp":949.0},{"sku":"NP-ST-SILVER-GOLDEN-DIMP-9","cat":"Starter","name":"SILVER + GOLDEN DIMPLES","notes":9,"msrp":859.0},{"sku":"NP-ST-SILVER-GOLDEN-DIMP-12","cat":"Starter","name":"SILVER + GOLDEN DIMPLES","notes":12,"msrp":949.0},{"sku":"NP-ST-SILVER-SILVER-SCUT-9","cat":"Starter","name":"SILVER + SILVER SCUTE SCALED","notes":9,"msrp":949.0},{"sku":"NP-ST-SILVER-SILVER-SCUT-12","cat":"Starter","name":"SILVER + SILVER SCUTE SCALED","notes":12,"msrp":1049.0},{"sku":"NP-ST-SILVER-LONG-SCALED-9","cat":"Starter","name":"SILVER LONG SCALED + GOLDEN DIMPLES","notes":9,"msrp":949.0},{"sku":"NP-ST-SILVER-LONG-SCALED-12","cat":"Starter","name":"SILVER LONG SCALED + GOLDEN DIMPLES","notes":12,"msrp":1049.0},{"sku":"NP-ST-TURQUOISE-9","cat":"Starter","name":"TURQUOISE","notes":9,"msrp":859.0},{"sku":"NP-ST-TURQUOISE-12","cat":"Starter","name":"TURQUOISE","notes":12,"msrp":949.0},{"sku":"NP-ST-WHITE-9","cat":"Starter","name":"WHITE","notes":9,"msrp":859.0},{"sku":"NP-ST-WHITE-12","cat":"Starter","name":"WHITE","notes":12,"msrp":949.0}];
-var QUESTIONS = [["Can I pay in instalments?", "Not yet on the site; it depends on the payment provider on the live store."], ["Do you ship to my country?", "Shipping is free worldwide; customs duty sits with the buyer in some countries."], ["Can I visit the workshop?", "Worth confirming with D W before this goes live."], ["Will the handpan stay in tune if I travel with it?", "Yes, if it travels in its case \u2014 a short answer linking the care post."], ["Is a hardcase worth it?", "Only if it flies as hold luggage; the softcase covers everything else."]];
+var QUESTIONS = [["Can I pay in instalments?", "Not yet on the site; it depends on the payment provider on the live store."], ["Do you ship to my country?", "Shipping is free worldwide; customs duty sits with the buyer in some countries."], ["Can I visit the workshop?", "Worth confirming with D W before this goes live."], ["Will the handpan stay in tune if I travel with it?", "Yes, if it travels in its case. Pack it in the bag with the padding under the dome, carry it on where you can, and let it come back to room temperature before you play. The videos below show how."], ["Is a hardcase worth it?", "Only if it flies as hold luggage; the softcase covers everything else."]];
 var STORED = [["Five more scales", "Names and note layouts needed before they can be built."], ["Twenty more community videos", "Chosen, not yet embedded on the videos page."], ["All-years scale videos", "Every scale, every year the channel filmed it."], ["Starter and Premium sales split", "The honest replacement for the shared 5,000+ figure."], ["Shopify theme access", "Needed for publishing, real accounts, and removing Shop from the store."], ["Judge.me export", "The full 209-review feed, not just the ten the widget shows."]];
 var MASTER_PIN = "novapans-msrp";
 var MASTER_MAIL = "sales@novapans.com";
@@ -1757,23 +1775,122 @@ document.getElementById("skuSync").addEventListener("click", function () {
 /* ---------------------------------------------------------------- requests */
 (function initRequests(){
   var KEY = "npx-faq-approved";
-  function approved(){ try { return JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) { return []; } }
-  function saveApproved(rows){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
+  var EKEY = "npx-faq-edits";
+  var editing = null;
+  function readList(k){ try { var v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function approved(){ return readList(KEY); }
+  function saveApproved(rows, quiet){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} if (!quiet) paint(); }
+  function edits(){ try { var v = JSON.parse(localStorage.getItem(EKEY) || "{}"); return (v && typeof v === "object") ? v : {}; } catch (e) { return {}; } }
+  function saveEdits(map){ try { localStorage.setItem(EKEY, JSON.stringify(map)); } catch (e) {} }
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function words(i){
+    var p = QUESTIONS[i], ed = edits()[p[0]];
+    return { k: p[0], q: (ed && ed.q) || p[0], a: (ed && ed.a) || p[1], v: (ed && ed.v) || [], edited: !!ed };
+  }
   function paint(){
     var yes = approved();
-    document.getElementById("reqQuestions").innerHTML = QUESTIONS.map(function (p, i) {
-      var done = yes.some(function (x) { return x.q === p[0]; });
-      return "<div class='mp-faq-row" + (done ? " is-approved" : "") + "'><div><b>" + p[0] + "</b><span>" + p[1] + "</span></div>" +
+    var box = document.getElementById("reqQuestions");
+    if (!box) return;
+    box.innerHTML = QUESTIONS.map(function (p, i) {
+      var w = words(i);
+      var done = yes.some(function (x) { return (x.k || x.q) === w.k; });
+      if (editing === i) {
+        return "<div class='mp-faq-row is-editing'><div class='mp-faq-edit'>" +
+          "<input type='text' class='fq-q' maxlength='140' value=\"" + esc(w.q) + "\" placeholder='Question as it will appear'>" +
+          "<textarea class='fq-a' rows='4' placeholder='The answer in your own words'>" + esc(w.a) + "</textarea>" +
+          "<div class='mp-faq-vids-edit'>" +
+          "<label class='mp-faq-vlab'>Video links, up to three (YouTube or Vimeo)</label>" +
+          [0,1,2].map(function (n) {
+            return "<input type='url' class='fq-v' spellcheck='false' value=\"" + esc(w.v[n] || "") + "\" placeholder='https://www.youtube.com/watch?v=…'>";
+          }).join("") +
+          "</div>" +
+          "<div class='mp-faq-btns'>" +
+          "<button class='mp-btn' type='button' data-save='" + i + "'>Save words</button>" +
+          "<button class='mp-btn ghost' type='button' data-cancel='" + i + "'>Cancel</button>" +
+          "<button class='mp-btn ghost' type='button' data-reset='" + i + "'>Use the draft</button>" +
+          "</div></div></div>";
+      }
+      return "<div class='mp-faq-row" + (done ? " is-approved" : "") + "'>" +
+        "<div><b>" + esc(w.q) + "</b><span>" + esc(w.a) + "</span>" +
+        (w.edited ? "<em class='mp-edited'>edited</em>" : "") +
+        (w.v.length ? "<span class='mp-faq-vids'>" + w.v.map(function (u, n) {
+          return "<a href='" + esc(u) + "' target='_blank' rel='noopener'>Video " + (n + 1) + "</a>";
+        }).join("") + "</span>" : "") + "</div>" +
         "<div class='mp-verdict'>" +
+        "<button class='mp-vote edit' type='button' data-edit='" + i + "' title='Edit the question or answer' aria-label='Edit the question or answer'>&#9998;</button>" +
         "<button class='mp-vote ok" + (done ? " on" : "") + "' type='button' data-i='" + i + "' data-vote='1' aria-label='Add to the FAQ' title='Add to the live FAQ'>&#10003;</button>" +
         "<button class='mp-vote no' type='button' data-i='" + i + "' data-vote='0' aria-label='Keep it off the FAQ' title='Keep it off the FAQ'>&#10005;</button>" +
         "</div></div>";
     }).join("");
-    document.querySelectorAll(".mp-vote").forEach(function (b) {
+
+    box.querySelectorAll("[data-edit]").forEach(function (b) {
+      b.addEventListener("click", function () { editing = +b.dataset.edit; paint(); });
+    });
+    box.querySelectorAll("[data-cancel]").forEach(function (b) {
+      b.addEventListener("click", function () { editing = null; paint(); });
+    });
+    box.querySelectorAll("[data-reset]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var p = QUESTIONS[+b.dataset.i], list = approved();
-        list = list.filter(function (x) { return x.q !== p[0]; });
-        if (b.dataset.vote === "1") list.push({ q: p[0], a: p[1] });
+        var i = +b.dataset.reset, map = edits();
+        delete map[QUESTIONS[i][0]]; saveEdits(map);
+        var list = approved().map(function (x) {
+          if ((x.k || x.q) === QUESTIONS[i][0]) { x.q = QUESTIONS[i][0]; x.a = QUESTIONS[i][1]; }
+          return x;
+        });
+        saveApproved(list, true);
+        editing = null; paint();
+      });
+    });
+    box.querySelectorAll("[data-save]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = +b.dataset.save;
+        var row = b.closest(".mp-faq-edit");
+        var q = row.querySelector(".fq-q").value.trim();
+        var a = row.querySelector(".fq-a").value.trim();
+        var k = QUESTIONS[i][0];
+        if (!q || !a) { row.querySelector(".fq-q").focus(); return; }
+        var vids = [];
+        row.querySelectorAll(".fq-v").forEach(function (el) {
+          var u = el.value.trim();
+          if (u && /^https?:\/\//i.test(u)) vids.push(u);
+        });
+        var map = edits();
+        if (q === k && a === QUESTIONS[i][1] && !vids.length) { delete map[k]; }
+        else { map[k] = { q: q, a: a, v: vids }; }
+        saveEdits(map);
+        /* if it is already on the FAQ, the edited words replace what was approved */
+        var list = approved().map(function (x) {
+          if ((x.k || x.q) === k) { x.q = q; x.a = a; x.v = vids; }
+          return x;
+        });
+        saveApproved(list, true);
+        editing = null; paint();
+      });
+    });
+    var gap = document.getElementById("reqVideos");
+    if (gap) {
+      var missing = [];
+      QUESTIONS.forEach(function (p, i) { if (!words(i).v.length) missing.push(i); });
+      gap.innerHTML = missing.length
+        ? missing.map(function (i) {
+            var w = words(i);
+            return "<div class='mp-faq-row'><div><b>" + esc(w.q) + "</b><span>No video in this answer yet.</span></div>" +
+              "<div class='mp-verdict'><button class='mp-vote edit' type='button' data-gap='" + i + "' title='Add a video to this answer' aria-label='Add a video'>&#9998;</button></div></div>";
+          }).join("")
+        : "<div><b>Nothing missing</b><span>Every question has its video.</span></div>";
+      gap.querySelectorAll("[data-gap]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          editing = +b.dataset.gap; paint();
+          var row = document.querySelector("#reqQuestions .mp-faq-row.is-editing");
+          if (row) row.scrollIntoView({ block: "center", behavior: "smooth" });
+        });
+      });
+    }
+    box.querySelectorAll("[data-vote]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = +b.dataset.i, w = words(i), list = approved();
+        list = list.filter(function (x) { return (x.k || x.q) !== w.k; });
+        if (b.dataset.vote === "1") list.push({ k: w.k, q: w.q, a: w.a, v: w.v });
         saveApproved(list); paint();
       });
     });
