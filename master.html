@@ -176,6 +176,7 @@
     <div class="mp-brandline"><img src="favicon-180.png" alt="NovaPans Handpans" width="34" height="34"><b class="lockup"><i>NovaPans</i><em>Handpans</em></b><span>Master Portal</span></div>
     <nav class="mp-tabs" role="tablist" aria-label="Master portal sections">
       <button class="mp-tab" type="button" role="tab" data-tab="orders" aria-selected="false">Orders</button>
+      <button class="mp-tab" type="button" role="tab" data-tab="traffic" aria-selected="false">Traffic</button>
       <button class="mp-tab" type="button" role="tab" data-tab="ads" aria-selected="false">Ads<span class="mp-badge" data-badge="ads" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-tab="skus" aria-selected="true">Price List</button>
       <button class="mp-tab" type="button" role="tab" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
@@ -430,6 +431,28 @@
     </section>
 
 
+    <section id="panel-traffic" role="tabpanel" hidden>
+      <h1>Traffic</h1>
+      <p class="mp-lede">Who came to novapans.com, where from, and what they read. Numbers come from the store's own analytics, refreshed by the sync, not from a third party.</p>
+      <div class="mp-kpis" id="trKpis"></div>
+      <div class="mp-chartwrap">
+        <div class="section-head" style="margin:0 0 .8rem"><h2 style="font-size:1rem">Visitors, day by day</h2><p class="small" id="trChartNote"></p></div>
+        <div class="mp-bars" id="trBars"></div>
+      </div>
+      <div class="section-head" style="margin:0 0 .6rem"><h2 style="font-size:1rem">Where they came from</h2><p class="small">referring site, biggest first</p></div>
+      <table class="mp-table">
+        <thead><tr><th>Source</th><th class="num">Visitors</th><th class="num">Sessions</th><th class="num">Share</th></tr></thead>
+        <tbody id="trSources"></tbody>
+      </table>
+      <div class="section-head" style="margin:2rem 0 .6rem"><h2 style="font-size:1rem">Pages they read</h2><p class="small" id="trPagesNote"></p></div>
+      <table class="mp-table">
+        <thead><tr><th>Page</th><th class="num">Sessions</th><th class="num">Views</th><th class="num">Time on a visit</th><th class="num">Bounce</th><th></th></tr></thead>
+        <tbody id="trPages"></tbody>
+      </table>
+      <p class="mp-sub" id="trNote"></p>
+      <p class="mp-foot" id="trFoot"></p>
+    </section>
+
     <section id="panel-ads" role="tabpanel" hidden>
       <h1>Ads</h1>
       <p class="mp-lede">What the advertising actually bought: spend, clicks, conversions, cost per conversion and return. Import the Google Ads report as a CSV into here and the numbers stay in this browser; connect the Ads API later and it fills itself.</p>
@@ -485,6 +508,7 @@
 <script src="js/orders-data.js"></script>
 <script src="js/tracking-data.js"></script>
 <script src="js/ads-data.js"></script>
+<script src="js/traffic-data.js"></script>
 <script src="js/reviews-data.js"></script>
 <script src="js/surveys-data.js"></script>
 <script>window.NPP_EMBED = true;</script>
@@ -541,8 +565,9 @@ document.getElementById("mpOut").addEventListener("click", function () {
 
 /* ---------------------------------------------------------------- tabs */
 function show(name){
+  if (name === "traffic" && typeof renderTraffic === "function") renderTraffic();
   document.querySelectorAll(".mp-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
-  ["skus","chat","links","surveys","reviews","requests","orders","ads"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
+  ["skus","chat","links","surveys","reviews","requests","orders","ads","traffic"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
   markSeen(name);
 }
 
@@ -593,13 +618,85 @@ function markSeen(tab){
 }
 function route(){
   var h = (location.hash || "").replace("#","");
-  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "surveys": "surveys", "survey": "surveys", "orders": "orders", "order": "orders", "ads": "ads", "ad": "ads", "google-ads": "ads" };
+  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "surveys": "surveys", "survey": "surveys", "orders": "orders", "order": "orders", "ads": "ads", "ad": "ads", "google-ads": "ads", "traffic": "traffic", "visitors": "traffic", "analytics": "traffic" };
   show(alias[h] || "skus");
 }
 document.querySelectorAll(".mp-tab").forEach(function (b) {
-  b.addEventListener("click", function () { location.hash = b.dataset.tab; show(b.dataset.tab); });
+  b.addEventListener("click", function () { location.hash = b.dataset.tab; show(b.dataset.tab); if (b.dataset.tab === "traffic") renderTraffic(); });
 });
 window.addEventListener("hashchange", route);
+
+/* ---------------------------------------------------------------- traffic */
+function trDur(sec){
+  sec = Math.round(Number(sec) || 0);
+  if (!sec) return "—";
+  if (sec < 60) return sec + "s";
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return m + "m" + (s ? " " + s + "s" : "");
+}
+function trNum(n){ return Number(n || 0).toLocaleString("en-US"); }
+function renderTraffic(){
+  var T = window.NPTRAFFIC;
+  var kpis = document.getElementById("trKpis");
+  var bars = document.getElementById("trBars");
+  var srcBody = document.getElementById("trSources");
+  var pgBody = document.getElementById("trPages");
+  if (!T || T.ok !== true) {
+    var why = (T && T.reason) ? T.reason : "The store's analytics are not connected yet.";
+    kpis.innerHTML = ["Visitors", "Sessions", "Page views", "Time per visit", "Bounce", "Days"]
+      .map(function (k) { return "<div class='mp-kpi'><span>" + k + "</span><b>—</b></div>"; }).join("");
+    bars.innerHTML = "<p class='mp-sub' style='margin:0'>Nothing to chart until the store opens its numbers.</p>";
+    document.getElementById("trChartNote").textContent = "";
+    srcBody.innerHTML = "<tr><td colspan='4' class='mp-sub'>No rows yet.</td></tr>";
+    pgBody.innerHTML = "<tr><td colspan='6' class='mp-sub'>No rows yet.</td></tr>";
+    document.getElementById("trPagesNote").textContent = "";
+    document.getElementById("trNote").textContent = why;
+    document.getElementById("trFoot").textContent = "Once that permission is on, this tab fills itself on the next sync: visitors, referring sites, the pages they read and how long a visit lasts.";
+    return;
+  }
+  var t = T.totals || {};
+  kpis.innerHTML = [
+    ["Visitors", trNum(t.visitors)],
+    ["Sessions", trNum(t.sessions)],
+    ["Page views", trNum(t.pageviews)],
+    ["Time per visit", trDur(t.avgSeconds)],
+    ["Bounce", (t.bounce != null ? Math.round(t.bounce * (t.bounce <= 1 ? 100 : 1)) + "%" : "—")],
+    ["Days", T.range ? String(T.range) : "—"]
+  ].map(function (k) { return "<div class='mp-kpi'><span>" + k[0] + "</span><b>" + k[1] + "</b></div>"; }).join("");
+
+  var days = (T.days || []).slice(-30);
+  var max = 0;
+  days.forEach(function (d) { max = Math.max(max, Number(d.visitors || d.sessions) || 0); });
+  if (!days.length) {
+    bars.innerHTML = "<p class='mp-sub' style='margin:0'>No days recorded yet.</p>";
+    document.getElementById("trChartNote").textContent = "";
+  } else {
+    bars.innerHTML = days.map(function (d) {
+      var v = Number(d.visitors || d.sessions) || 0;
+      var h = max ? Math.max(2, Math.round((v / max) * 100)) : 2;
+      return "<div class='mp-bar' title='" + d.date + " · " + trNum(v) + " visitors'><i style='height:" + h + "%'></i><span>" + String(d.date).slice(5) + "</span></div>";
+    }).join("");
+    document.getElementById("trChartNote").textContent = "each bar is one day, hover for the count";
+  }
+
+  var srcs = T.sources || [];
+  var totS = srcs.reduce(function (a, s) { return a + (Number(s.sessions) || 0); }, 0);
+  srcBody.innerHTML = srcs.length ? srcs.map(function (s) {
+    var share = totS ? Math.round((Number(s.sessions) || 0) / totS * 100) : 0;
+    return "<tr><td>" + (s.source || "Direct / none") + "</td><td class='num'>" + trNum(s.visitors) + "</td><td class='num'>" + trNum(s.sessions) + "</td><td class='num'>" + share + "%</td></tr>";
+  }).join("") : "<tr><td colspan='4' class='mp-sub'>No referrals yet.</td></tr>";
+
+  var pages = (T.pages || []).slice().sort(function (a, b) { return (Number(b.sessions) || 0) - (Number(a.sessions) || 0); });
+  var top = pages.length ? (pages[0].path || "") : "";
+  pgBody.innerHTML = pages.length ? pages.map(function (p) {
+    var isTop = (p.path || "") === top;
+    return "<tr><td><code>" + (p.path || "/") + "</code></td><td class='num'>" + trNum(p.sessions) + "</td><td class='num'>" + trNum(p.pageviews) + "</td><td class='num'>" + trDur(p.avgSeconds) + "</td><td class='num'>" + (p.bounce != null ? Math.round(p.bounce * (p.bounce <= 1 ? 100 : 1)) + "%" : "—") + "</td><td>" + (isTop ? "<span class='mp-st ok'>most read</span>" : "") + "</td></tr>";
+  }).join("") : "<tr><td colspan='6' class='mp-sub'>No pages recorded yet.</td></tr>";
+  document.getElementById("trPagesNote").textContent = top ? "biggest first, " + top + " leads" : "";
+
+  document.getElementById("trNote").textContent = T.fetched ? "Synced " + new Date(T.fetched).toLocaleString() + (T.window ? " · " + T.window : "") : "";
+  document.getElementById("trFoot").textContent = "Time is per visit, measured by the store across the whole session. To get seconds on a single page we need our own beacon on the theme, which I can add next if you want that finer number.";
+}
 
 /* ---------------------------------------------------------------- skus */
 function money(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
