@@ -114,7 +114,15 @@
   .mp-table th.num,.mp-table td.num{text-align:right}
   .mp-table th.mp-sort{cursor:pointer;user-select:none;white-space:nowrap}
   .mp-table th.mp-sort:hover{color:var(--ink)}
-  .mp-arrow{font-style:normal;letter-spacing:0;font-size:.6rem;color:var(--accent)}
+  .mp-table th:has(.mp-sortbtn){padding:0}
+  .mp-sortbtn{font:inherit;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:.4rem;width:100%;text-align:left;cursor:pointer;
+    background:transparent;border:0;color:var(--muted);padding:.62rem .7rem;border-radius:8px}
+  .mp-sortbtn:hover{color:var(--ink);background:var(--wash)}
+  .mp-sortbtn.is-on{color:var(--ink)}
+  .mp-arrow{font-style:normal;letter-spacing:.02em;font-size:.6rem;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:.05rem .3rem;font-weight:800}
+  .mp-sortbtn.is-on .mp-arrow{color:var(--accent-ink);background:var(--accent);border-color:transparent}
   .mp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .mp-table tr:last-child td{border-bottom:0}
   label.mp-btn{cursor:pointer;display:inline-flex;align-items:center}
@@ -348,23 +356,25 @@
 
     <section id="panel-links" role="tabpanel" hidden>
       <h1>Broken Links</h1>
-      <p class="mp-lede">Every link on novapans.com that does not open, crawled page by page. All of the 404s below are the same fault: the navigation points at page handles that were never created in the store.</p>
+      <p class="mp-lede">Live from novapans.com: the crawler finds every internal link that does not open, points a 301 at the best page on the site, and lists it here. It re-checks itself every minute, so a link that breaks today is fixed and added without anyone asking.</p>
       <div class="mp-cards">
-        <div class="mp-stat"><b id="stBroken">0</b><span>Broken links</span></div>
-        <div class="mp-stat"><b id="stPages">0</b><span>Pages they sit on</span></div>
+        <div class="mp-stat"><b id="stBroken">0</b><span>Broken right now</span></div>
+        <div class="mp-stat"><b id="stFixed">0</b><span>Resolved by 301</span></div>
         <div class="mp-stat"><b id="stClean">0</b><span>Pages checked</span></div>
-        <div class="mp-stat"><b id="stExt">0</b><span>Blocked to bots only</span></div>
+        <div class="mp-stat"><b id="stExt">0</b><span>Redirects live</span></div>
+      </div>
+      <div class="mp-tools">
+        <input id="lQ" type="search" placeholder="Search a link, a path or a target" aria-label="Search links">
+        <button class="mp-btn ghost" type="button" id="lCheck">Refresh</button>
       </div>
       <table class="mp-table">
         <thead>
-          <tr><th class="mp-sort" data-sort="label" title="Sort A to Z">Link <i class="mp-arrow" aria-hidden="true"></i></th><th class="mp-sort" data-sort="href" title="Sort A to Z">Points at <i class="mp-arrow" aria-hidden="true"></i></th><th class="mp-sort" data-sort="status" title="Sort A to Z">Status <i class="mp-arrow" aria-hidden="true"></i></th><th class="mp-sort" data-sort="page" title="Sort A to Z">Found on <i class="mp-arrow" aria-hidden="true"></i></th><th>Fix</th><th class="mp-sort" data-sort="live" title="Sort A to Z">Live <i class="mp-arrow" aria-hidden="true"></i></th></tr>
-          <tr class="mp-filters">
-            <th><input id="lLabel" type="search" placeholder="Filter" aria-label="Filter by link"></th>
-            <th><input id="lHref" type="search" placeholder="Filter" aria-label="Filter by path"></th>
-            <th><select id="lStatus" aria-label="Filter by status"><option value="">All</option><option value="fixed">Live</option><option value="broken">Still broken</option></select></th>
-            <th><input id="lPage" type="search" placeholder="Filter" aria-label="Filter by page"></th>
-            <th></th>
-            <th><button class="mp-btn ghost" type="button" id="lCheck" style="font-size:.72rem;padding:.3rem .5rem">Check all</button></th>
+          <tr>
+            <th><button class="mp-sortbtn is-on" type="button" data-sort="label" title="Sort by link">Link <i class="mp-arrow" aria-hidden="true">A-Z</i></button></th>
+            <th><button class="mp-sortbtn" type="button" data-sort="href" title="Sort by these paths">Points at <i class="mp-arrow" aria-hidden="true">A-Z</i></button></th>
+            <th><button class="mp-sortbtn" type="button" data-sort="status" title="Sort by status">Status <i class="mp-arrow" aria-hidden="true">A-Z</i></button></th>
+            <th><button class="mp-sortbtn" type="button" data-sort="target" title="Sort by destination">Goes to <i class="mp-arrow" aria-hidden="true">A-Z</i></button></th>
+            <th><button class="mp-sortbtn" type="button" data-sort="live" title="Sort by live check">Live <i class="mp-arrow" aria-hidden="true">A-Z</i></button></th>
           </tr>
         </thead>
         <tbody id="linkRows"></tbody>
@@ -607,6 +617,7 @@
 
 <div class="npp-toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>window.NP_CHAT_API = "https://novapans-accounts.vercel.app";</script>
 <script src="js/chat-data.js"></script>
 <script src="js/broken-links.js"></script>
 <script src="js/orders-data.js"></script>
@@ -1142,113 +1153,82 @@ document.getElementById("skuSync").addEventListener("click", function () {
 
 /* ---------------------------------------------------------------- links */
 (function initLinks(){
-  var B = window.NP_BROKEN || { rows: [], external: [], checked: "" };
-  var pages = {};
-  B.rows.forEach(function (r) { r.pages.forEach(function (p) { pages[p] = 1; }); });
-  document.getElementById("stBroken").textContent = B.rows.length;
-  document.getElementById("stPages").textContent = Object.keys(pages).length;
-  document.getElementById("stClean").textContent = "24";
-  document.getElementById("stExt").textContent = (B.external || []).length;
-
-  var STATE = {};   /* href -> "checking" | "fixed" | "broken" | "blocked" */
-
-  function lFilters(){
-    return {
-      label: (document.getElementById("lLabel").value || "").trim().toLowerCase(),
-      href: (document.getElementById("lHref").value || "").trim().toLowerCase(),
-      status: document.getElementById("lStatus").value,
-      page: (document.getElementById("lPage").value || "").trim().toLowerCase()
-    };
-  }
-  function lMatch(r, f){
-    if (f.label && r.label.toLowerCase().indexOf(f.label) === -1) return false;
-    if (f.href && r.href.toLowerCase().indexOf(f.href) === -1) return false;
-    if (f.page && r.pages.join(" ").toLowerCase().indexOf(f.page) === -1) return false;
-    if (f.status) {
-      var st = STATE[r.href];
-      if (f.status === "fixed" && st !== "fixed") return false;
-      if (f.status === "broken" && st !== "broken" && st !== "blocked") return false;
-    }
-    return true;
-  }
-  function liveCell(r){
-    var st = STATE[r.href];
-    if (!st) return "<span class='mp-sub'>Not checked</span>";
-    if (st === "checking") return "<span class='mp-sub'>Checking…</span>";
-    if (st === "fixed") return "<span class='mp-ok'>Live — fixed</span>";
-    if (st === "blocked") return "<span class='mp-bad'>Bot-blocked</span>";
-    return "<span class='mp-bad'>Still broken</span>";
-  }
+  var B = window.NP_BROKEN_LIVE || window.NP_BROKEN || { rows: [], stats: {} };
   var SORT = { key: "label", dir: 1 };
-  function sortVal(r){
-    if (SORT.key === "status") return STATE[r.href] === "fixed" ? "live" : r.status;
-    if (SORT.key === "page") return r.pages[0] || "";
-    if (SORT.key === "href") return r.href;
-    if (SORT.key === "live") return STATE[r.href] || "zz";
-    return r.label;
+  var QUERY = "";
+  var timer = null;
+
+  function esc(t){ return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function val(r, k){
+    if (k === "status") return r.fixed ? "fixed" : "broken";
+    if (k === "live") return r.fixed ? "live" : "broken";
+    if (k === "target") return r.target || "";
+    if (k === "href") return r.href || "";
+    return r.label || "";
   }
-  function sortRows(rows){
+  function sorted(rows){
     return rows.slice().sort(function (a, b) {
-      return sortVal(a).localeCompare(sortVal(b), undefined, { numeric: true, sensitivity: "base" }) * SORT.dir;
+      return String(val(a, SORT.key)).localeCompare(String(val(b, SORT.key)), undefined,
+        { numeric: true, sensitivity: "base" }) * SORT.dir;
     });
   }
   function paintArrows(){
-    Array.prototype.forEach.call(document.querySelectorAll("#panel-links th[data-sort]"), function (th) {
-      var i = th.querySelector(".mp-arrow");
-      if (!i) return;
-      i.textContent = th.getAttribute("data-sort") === SORT.key ? (SORT.dir === 1 ? "A–Z" : "Z–A") : "";
+    Array.prototype.forEach.call(document.querySelectorAll("#panel-links .mp-sortbtn"), function (btn) {
+      var on = btn.getAttribute("data-sort") === SORT.key;
+      btn.classList.toggle("is-on", on);
+      var i = btn.querySelector(".mp-arrow");
+      if (i) i.textContent = on ? (SORT.dir === 1 ? "A-Z" : "Z-A") : "A-Z";
     });
   }
-  function renderLinks(){
-    var f = lFilters();
-    var rows = sortRows(B.rows.filter(function (r) { return lMatch(r, f); }));
+  function render(){
+    var rows = (B.rows || []).filter(function (r) {
+      if (!QUERY) return true;
+      return (r.label + " " + r.href + " " + (r.target || "")).toLowerCase().indexOf(QUERY) > -1;
+    });
+    rows = sorted(rows);
     paintArrows();
     document.getElementById("linkRows").innerHTML = rows.map(function (r) {
-      var first = r.pages[0];
-      var more = r.pages.length > 1 ? " <span class='mp-sub'>+" + (r.pages.length - 1) + " more</span>" : "";
-      var fix = STATE[r.href] === "fixed" ? "<span class='mp-ok'>Nothing to do</span>"
-        : r.href.indexOf("#") > -1 ? "Create the page, then the section it points at" : "Create the page with this handle";
-      return "<tr><td>" + r.label + "</td><td class='mp-code'>" + r.href + "</td>" +
-        "<td class='" + (STATE[r.href] === "fixed" ? "mp-ok" : "mp-bad") + "'>" +
-        (STATE[r.href] === "fixed" ? "live" : r.status) + "</td>" +
-        "<td><span class='mp-code'>" + first + "</span>" + more + "</td><td class='mp-sub'>" + fix + "</td>" +
-        "<td>" + liveCell(r) + "</td></tr>";
-    }).join("");
+      var status = r.kind === "broken" && !r.fixed
+        ? "<span class='mp-bad'>" + (r.status === 404 ? "404" : r.status) + " broken</span>"
+        : "<span class='mp-ok'>301 &middot; fixed</span>";
+      var live = r.fixed
+        ? "<span class='mp-ok'>" + (r.kind === "redirect" ? "live" : "redirects") + "</span>"
+        : "<span class='mp-bad'>still broken</span>";
+      return "<tr><td>" + esc(r.label) + "</td><td class='mp-code'>" + esc(r.href) + "</td>" +
+        "<td>" + status + "</td><td class='mp-code'>" + esc(r.target || "—") + "</td><td>" + live + "</td></tr>";
+    }).join("") || "<tr><td colspan='5' class='mp-sub'>Nothing broken on the site right now.</td></tr>";
+    var st = B.stats || {};
+    document.getElementById("stBroken").textContent = st.broken || 0;
+    document.getElementById("stFixed").textContent = st.fixed || 0;
+    document.getElementById("stClean").textContent = st.clean || B.checked_pages || 0;
+    document.getElementById("stExt").textContent = st.redirects || 0;
+    document.getElementById("linkNote").textContent = B.generated
+      ? "Checked " + B.checked_pages + " pages and " + B.checked_links + " links at " + B.generated + "." + (B.stale ? " Showing the last good run: " + B.stale : "")
+      : "Waiting for the first crawl.";
+    document.getElementById("linkExt").textContent = st.redirects
+      ? "Every one of the " + st.redirects + " redirects in the shop is in this list, so a fix that stops working turns red on its own."
+      : "";
   }
-  function check(href){
-    STATE[href] = "checking"; renderLinks();
-    var url = href.indexOf("http") === 0 ? href : "https://www.novapans.com" + href.split("#")[0];
-    return fetch(url, { method: "GET", mode: "cors", cache: "no-store" })
-      .then(function (res) {
-        STATE[href] = res.ok || (res.status >= 200 && res.status < 400) ? "fixed" : "broken";
-      })
-      .catch(function () { STATE[href] = "broken"; })
-      .then(function () { renderLinks(); });
+  function load(fresh){
+    clearTimeout(timer);
+    document.getElementById("linkNote").textContent = "Checking novapans.com now...";
+    return fetch("/api/links" + (fresh ? "?fresh=1" : "?_=" + Date.now()), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { B = d; render(); })
+      .catch(function () { render(); })
+      .then(function () { timer = setTimeout(function () { load(false); }, 60000); });
   }
-  function checkAll(){
-    var list = B.rows.slice();
-    var i = 0;
-    (function next(){
-      if (i >= list.length) { refreshBadges(); return; }
-      var r = list[i++];
-      check(r.href).then(function () { setTimeout(next, 120); });
-    })();
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("#panel-links th[data-sort]"), function (th) {
-    th.addEventListener("click", function () {
-      var k = th.getAttribute("data-sort");
+  Array.prototype.forEach.call(document.querySelectorAll("#panel-links .mp-sortbtn"), function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.getAttribute("data-sort");
       if (SORT.key === k) { SORT.dir = -SORT.dir; } else { SORT.key = k; SORT.dir = 1; }
-      renderLinks();
+      render();
     });
   });
-  document.getElementById("lCheck").addEventListener("click", checkAll);
-  ["lLabel","lHref","lPage"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderLinks); });
-  document.getElementById("lStatus").addEventListener("change", renderLinks);
-  renderLinks();
-  setTimeout(checkAll, 600);
-  document.getElementById("linkNote").textContent = "Crawled " + B.checked + ". The preview site came back clean: no broken internal links there.";
-  var ex = (B.external || []).map(function (e) { return e.label + " (" + e.href + ") answers " + e.status + " to a crawler but opens in a browser"; });
-  document.getElementById("linkExt").textContent = ex.length ? "Not counted as broken: " + ex.join("; ") + "." : "";
+  document.getElementById("lQ").addEventListener("input", function () { QUERY = this.value.trim().toLowerCase(); render(); });
+  document.getElementById("lCheck").addEventListener("click", function () { load(true); });
+  render();
+  load(false);
 })();
 
 /* ---------------------------------------------------------------- surveys */
