@@ -254,6 +254,7 @@
       <button class="mp-tab" type="button" role="tab" data-group="requests" data-tab="requests" aria-selected="false">FAQs<span class="mp-badge" data-badge="requests" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-group="requests" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
+      <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="assistant" aria-selected="false">Assistant</button>
       <button class="mp-tab" type="button" role="tab" data-group="marketing" data-tab="traffic" aria-selected="false">Traffic</button>
       
     </nav>
@@ -352,6 +353,19 @@
     </div>
   </main>
 </div>
+    </section>
+
+    <section id="panel-assistant" role="tabpanel" hidden>
+      <h1>Assistant Results</h1>
+      <p class="mp-lede">Every result the site's chat-bubble assistant has given a visitor: questions answered from the site pages, video links read for their key and scale, and questions it could not answer. Saved automatically as they happen.</p>
+      <p class="mp-count" id="assistCount"></p>
+      <div class="mp-tablewrap">
+      <table class="mp-table">
+        <thead><tr><th>Time</th><th>Asked</th><th>Result</th><th>Type</th><th>Page</th></tr></thead>
+        <tbody id="assistRows"><tr><td colspan="5">Open this tab to load the saved results.</td></tr></tbody>
+      </table>
+      </div>
+      <p class="mp-foot">Results come from the chat bubble on novapans.com and are stored by the NovaPans accounts service. "Video" rows are links a visitor pasted for key, scale and a direct buying link.</p>
     </section>
 
     <section id="panel-links" role="tabpanel" hidden>
@@ -689,10 +703,11 @@ function showGroup(group){
 function show(name){
   if (name === "traffic" && typeof renderTraffic === "function") renderTraffic();
   if (name === "marketing" && typeof renderMarketing === "function") renderMarketing();
+  if (name === "assistant" && typeof renderAssistant === "function") renderAssistant();
   var tab = document.querySelector('.mp-tab[data-tab="' + name + '"]');
   if (tab) showGroup(tab.dataset.group);
   document.querySelectorAll(".mp-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
-  ["skus","chat","links","surveys","reviews","requests","orders","ads","traffic","marketing"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
+  ["skus","chat","links","surveys","reviews","requests","orders","ads","traffic","marketing","assistant"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
   try { if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name); } catch (e) {}
   markSeen(name);
 }
@@ -745,7 +760,7 @@ function markSeen(tab){
 }
 function route(){
   var h = (location.hash || "").replace("#","");
-  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "surveys": "surveys", "survey": "surveys", "orders": "orders", "order": "orders", "ads": "ads", "ad": "ads", "google-ads": "ads", "traffic": "traffic", "visitors": "traffic", "analytics": "traffic", "marketing": "marketing", "emails": "marketing", "email": "marketing" };
+  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "surveys": "surveys", "survey": "surveys", "orders": "orders", "order": "orders", "ads": "ads", "ad": "ads", "google-ads": "ads", "traffic": "traffic", "visitors": "traffic", "analytics": "traffic", "marketing": "marketing", "emails": "marketing", "email": "marketing", "assistant": "assistant", "assistant-results": "assistant", "chat-results": "assistant" };
   show(alias[h] || "skus");
 }
 document.querySelectorAll(".mp-tab").forEach(function (b) {
@@ -775,6 +790,10 @@ window.addEventListener("hashchange", route);
     b.classList.add("is-busy"); b.textContent = "Refreshing";
     if (here === "ads" && typeof window.NP_ADS_LIVE === "function") {
       window.NP_ADS_LIVE().then(done).catch(bustReload);
+      return;
+    }
+    if (here === "assistant" && typeof renderAssistant === "function") {
+      renderAssistant().then(done).catch(bustReload);
       return;
     }
     bustReload();
@@ -1896,6 +1915,32 @@ function download(text, name, type){
   a.href = URL.createObjectURL(blob);
   a.download = name;
   a.click();
+}
+
+/* ---------------------------------------------------------------- assistant results */
+function renderAssistant(){
+  var body = document.getElementById("assistRows");
+  if (!body) return Promise.resolve();
+  var API = window.NP_CHAT_API || "https://novapans-accounts.pages.dev";
+  function esc(x){ return String(x == null ? "" : x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  var kinds = { answer: "Answer", video: "Video link", "video-miss": "Video not found", miss: "No answer", instant: "Instant reply" };
+  body.innerHTML = '<tr><td colspan="5">Loading…</td></tr>';
+  return fetch(API + "/api/assistant/list?limit=500", { headers: { "x-np-master": "handpan" } })
+    .then(function (r) { if (!r.ok) throw new Error("bad status"); return r.json(); })
+    .then(function (j) {
+      var rows = (j && j.rows) || [];
+      var c = document.getElementById("assistCount");
+      if (c) c.textContent = rows.length + " result" + (rows.length === 1 ? "" : "s") + " saved";
+      if (!rows.length) { body.innerHTML = '<tr><td colspan="5">Nothing saved yet. Every answer and video result from the site chat bubble lands here.</td></tr>'; return; }
+      body.innerHTML = rows.map(function (x) {
+        var when = x.at ? new Date(x.at).toLocaleString() : "";
+        var link = x.link ? '<br><a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.label || "Open link") + '</a>' : "";
+        return "<tr><td>" + esc(when) + "</td><td>" + esc(x.q || "") + "</td><td>" + esc(x.a || "") + link + "</td><td>" + esc(kinds[x.kind] || x.kind || "") + "</td><td>" + esc(x.page || "") + "</td></tr>";
+      }).join("");
+    })
+    .catch(function () {
+      body.innerHTML = '<tr><td colspan="5">Could not load the assistant results — check the connection to the accounts service.</td></tr>';
+    });
 }
 
 /* ---------------------------------------------------------------- boot */
