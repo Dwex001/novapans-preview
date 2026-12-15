@@ -255,6 +255,7 @@
       <button class="mp-tab" type="button" role="tab" data-group="requests" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="assistant" aria-selected="false">Assistant</button>
+      <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="general" aria-selected="false">General Data</button>
       <button class="mp-tab" type="button" role="tab" data-group="marketing" data-tab="traffic" aria-selected="false">Traffic</button>
       
     </nav>
@@ -366,6 +367,24 @@
       </table>
       </div>
       <p class="mp-foot">Results come from the chat bubble on novapans.com and are stored by the NovaPans accounts service. "Video" rows are links a visitor pasted for key, scale and a direct buying link.</p>
+    </section>
+
+    <section id="panel-general" role="tabpanel" hidden>
+      <h1>General Data</h1>
+      <p class="mp-lede">The general answers the website's chat assistant gives every visitor: the site pages it reads from, plus the general advice taken from your replies to customers. This is the same data the assistant on novapans.com loads.</p>
+      <div class="mp-tools">
+        <input id="genQ" type="search" placeholder="Search a topic, a word or a scale" aria-label="Search the general answers">
+        <button class="mp-btn ghost" type="button" id="genClear">Clear</button>
+        <button class="mp-btn ghost" type="button" id="genCsv">Download CSV</button>
+      </div>
+      <p class="mp-count" id="genCount"></p>
+      <div class="mp-tablewrap">
+      <table class="mp-table">
+        <thead><tr><th>Topic</th><th>Answer</th><th>Page</th><th>Source</th></tr></thead>
+        <tbody id="genRows"></tbody>
+      </table>
+      </div>
+      <p class="mp-foot">From your replies: scale moods (Sabye, Pygmy, Amara, Lake, Hijaz), 432 vs 440, tuning drift and beaters, secondhand and older models, tracking times, note counts, custom scales, the app, and the corrected video labels.</p>
     </section>
 
     <section id="panel-links" role="tabpanel" hidden>
@@ -641,6 +660,7 @@
 <script src="js/marketing-data.js"></script>
 <script src="js/reviews-data.js"></script>
 <script src="js/surveys-data.js"></script>
+<script src="js/general-data.js"></script>
 <script>window.NPP_EMBED = true;</script>
 <script src="js/portal.js"></script>
 <script>
@@ -704,10 +724,11 @@ function show(name){
   if (name === "traffic" && typeof renderTraffic === "function") renderTraffic();
   if (name === "marketing" && typeof renderMarketing === "function") renderMarketing();
   if (name === "assistant" && typeof renderAssistant === "function") renderAssistant();
+  if (name === "general" && typeof renderGeneral === "function") renderGeneral();
   var tab = document.querySelector('.mp-tab[data-tab="' + name + '"]');
   if (tab) showGroup(tab.dataset.group);
   document.querySelectorAll(".mp-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
-  ["skus","chat","links","surveys","reviews","requests","orders","ads","traffic","marketing","assistant"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
+  ["skus","chat","links","surveys","reviews","requests","orders","ads","traffic","marketing","assistant","general"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
   try { if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name); } catch (e) {}
   markSeen(name);
 }
@@ -760,7 +781,7 @@ function markSeen(tab){
 }
 function route(){
   var h = (location.hash || "").replace("#","");
-  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "surveys": "surveys", "survey": "surveys", "orders": "orders", "order": "orders", "ads": "ads", "ad": "ads", "google-ads": "ads", "traffic": "traffic", "visitors": "traffic", "analytics": "traffic", "marketing": "marketing", "emails": "marketing", "email": "marketing", "assistant": "assistant", "assistant-results": "assistant", "chat-results": "assistant" };
+  var alias = { "sku": "skus", "price-list": "skus", "skus": "skus", "chat": "chat", "inbox": "chat", "links": "links", "broken": "links", "requests": "requests", "reviews": "reviews", "review": "reviews", "surveys": "surveys", "survey": "surveys", "orders": "orders", "order": "orders", "ads": "ads", "ad": "ads", "google-ads": "ads", "traffic": "traffic", "visitors": "traffic", "analytics": "traffic", "marketing": "marketing", "emails": "marketing", "email": "marketing", "assistant": "assistant", "assistant-results": "assistant", "chat-results": "assistant", "general": "general", "general-data": "general", "chat-data": "general", "bot-data": "general" };
   show(alias[h] || "skus");
 }
 document.querySelectorAll(".mp-tab").forEach(function (b) {
@@ -1941,6 +1962,43 @@ function renderAssistant(){
     .catch(function () {
       body.innerHTML = '<tr><td colspan="5">Could not load the assistant results — check the connection to the accounts service.</td></tr>';
     });
+}
+
+/* ---------------------------------------------------------------- general data */
+function renderGeneral(){
+  var body = document.getElementById("genRows");
+  if (!body) return;
+  var list = window.NP_GENERAL || [];
+  var q = document.getElementById("genQ");
+  function esc(x){ return String(x == null ? "" : x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function paint(){
+    var term = (q && q.value || "").trim().toLowerCase();
+    var rows = list.filter(function (r) {
+      if (!term) return true;
+      return (r.t + " " + r.a + " " + (r.p || "") + " " + (r.s || "")).toLowerCase().indexOf(term) > -1;
+    });
+    var c = document.getElementById("genCount");
+    if (c) c.textContent = rows.length + " general answer" + (rows.length === 1 ? "" : "s") + (list.length !== rows.length ? " of " + list.length : "");
+    body.innerHTML = rows.length ? rows.map(function (r) {
+      var url = "https://www.novapans.com" + (r.p || "/");
+      var src = r.s === "Your replies to customers" ? '<em class="mp-edited">Your replies</em>' : esc(r.s || "");
+      return "<tr><td><b>" + esc(r.t) + "</b></td><td>" + esc(r.a) + "</td><td><a href='" + esc(url) + "' target='_blank' rel='noopener'>" + esc(r.p || "/") + "</a></td><td>" + src + "</td></tr>";
+    }).join("") : '<tr><td colspan="4">No general answer matches that search.</td></tr>';
+  }
+  if (q && !q.dataset.wired) {
+    q.dataset.wired = "1";
+    q.addEventListener("input", paint);
+    var cl = document.getElementById("genClear");
+    if (cl) cl.addEventListener("click", function () { q.value = ""; paint(); q.focus(); });
+    var csv = document.getElementById("genCsv");
+    if (csv) csv.addEventListener("click", function () {
+      var lines = [["Topic","Answer","Page","Source"].join(",")].concat(list.map(function (r) {
+        return [r.t, r.a, r.p || "", r.s || ""].map(function (x) { return '"' + String(x || "").replace(/"/g, '""') + '"'; }).join(",");
+      }));
+      download(lines.join("\n"), "novapans-general-data.csv", "text/csv");
+    });
+  }
+  paint();
 }
 
 /* ---------------------------------------------------------------- boot */
