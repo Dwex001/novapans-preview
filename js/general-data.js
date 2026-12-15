@@ -24,12 +24,6 @@ window.NP_GENERAL = [
 "s": "Your replies to customers"
 },
 {
-"t": "Video of your handpan before shipping",
-"a": "If you ask, we can send a clear, unprocessed video of your finished handpan before it ships - every note, chords and faster playing - and we only ship after you confirm you are happy.",
-"p": "/pages/faq",
-"s": "Your replies to customers"
-},
-{
 "t": "Rust, oil and handpan care",
 "a": "Routinely rub a soft abrasive cloth with a little oil over the surface of the handpan to keep its finish. If rust appears, rub it with a soft abrasive cloth, then apply oil. On painted handpans the black parts are painted over a nitrided steel body; the surface is not bare metal.",
 "p": "/pages/blog-care",
@@ -84,12 +78,6 @@ window.NP_GENERAL = [
 "s": "Your replies to customers"
 },
 {
-"t": "Secondhand and older models",
-"a": "We do not list secondhand or refurbished handpans at the moment; occasionally a customer return may be offered, so ask us if you are looking for one. Older models were discontinued around 2022-23. The current range is the Starter Handpan and the Premium Generation 7 stainless steel series, with the Premium Mini as the more affordable option.",
-"p": "/pages/faq",
-"s": "Your replies to customers"
-},
-{
 "t": "Tracking and delivery time",
 "a": "Shipping is free worldwide. A handpan is made to order: production takes 2-3 weeks from purchase, and delivery usually takes another 8-10 days. Courier tracking can take about 10 days after shipping to show its first update, once the parcel has cleared customs. Track it with 17TRACK or the courier's site.",
 "p": "/pages/orders",
@@ -102,21 +90,9 @@ window.NP_GENERAL = [
 "s": "Your replies to customers"
 },
 {
-"t": "NovaPans app and lessons",
-"a": "The NovaPans Handpans app is free on iOS and Android and carries the same teaching materials as the website. If the app is not available in your region or will not load, the lessons work on the website at novapans.com/pages/learn, and the free tutorials are on YouTube.",
-"p": "/pages/learn",
-"s": "Your replies to customers"
-},
-{
 "t": "Video title and scale labels",
 "a": "Some older videos carry a misleading label. The video titled C3 Sabye, 9 Note, Gold, 440 Hz, Generation 7 is actually a C3 Pygmy handpan, and the short titled For legacies is an F2 Pygmy 17 Note handpan. If a video title and its on-screen label disagree, send us the link and the team will confirm the scale.",
 "p": "/pages/videos",
-"s": "Your replies to customers"
-},
-{
-"t": "Never played an instrument before",
-"a": "You do not need to have played an instrument before. A handpan is played with the hands, and the free lessons start from the first touch and the layout of the scale. Most people begin with a 9-note Starter Handpan in D Kurd, the scale nearly every lesson uses.",
-"p": "/pages/choose",
 "s": "Your replies to customers"
 },
 {
