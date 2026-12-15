@@ -19,7 +19,7 @@ window.NP_GENERAL = [
 },
 {
 "t": "PVA coating and sound",
-"a": "A PVA-coated finish, such as Kaleidoscope, gives a slightly more dampened sound than an uncoated handpan, because the coating also touches the tone. It is still a full handpan, and some players prefer that calmer tone. The uncoated finishes sound as played in the product videos.",
+"a": "A PVA-coated finish, such as Kaleidoscope, gives a somewhat more contained sound than an uncoated handpan, because the coating also touches the tone. It is still a full handpan, and some players prefer that more contained tone. The uncoated finishes sound as played in the product videos.",
 "p": "/pages/faq",
 "s": "Your replies to customers"
 },
@@ -31,7 +31,7 @@ window.NP_GENERAL = [
 },
 {
 "t": "Rust, oil and handpan care",
-"a": "Routinely rub a soft abrasive cloth with a little oil over the surface of the handpan to keep its finish. Phoenix Oil is the one we prefer. If rust appears, rub it with a soft abrasive cloth, then apply oil. On painted handpans the black parts are painted over a nitrided steel body; the surface is not bare metal.",
+"a": "Routinely rub a soft abrasive cloth with a little oil over the surface of the handpan to keep its finish. If rust appears, rub it with a soft abrasive cloth, then apply oil. On painted handpans the black parts are painted over a nitrided steel body; the surface is not bare metal.",
 "p": "/pages/blog-care",
 "s": "Your replies to customers"
 },
