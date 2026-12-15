@@ -1,7 +1,43 @@
 window.NP_GENERAL = [
 {
+"t": "Warranty on tuning and condition",
+"a": "Every handpan is covered if it arrives with a problem: buzzing, crosstalk, poor note isolation, unstable or weak notes, or a tuning issue. Send a short video of each note played slowly and separately and we will repair, retune or replace it at no cost - shipping in a warranty case is on us. The 30-day return policy covers custom-made handpans too.",
+"p": "/pages/faq",
+"s": "Your replies to customers"
+},
+{
+"t": "Retuning after years of playing",
+"a": "If a handpan drifts out of tune after a year or more of normal play, there is no long-term warranty, but we always help: we usually offer up to $100-200 towards a local retune, since shipping it back and forth costs more than that. Send a video of each note played slowly and separately and the team will advise.",
+"p": "/pages/faq",
+"s": "Your replies to customers"
+},
+{
+"t": "Custom note counts and layouts",
+"a": "Premium handpans can be made in any number of notes from 9 upward, not only the note counts shown on the page - for example a 17-note Mini or an 18-note. The Starter Handpan comes in 9 or 12 notes. Leave your request in the order notes at checkout or write to sales@novapans.com and the team will confirm it.",
+"p": "/products/all-premium-handpans",
+"s": "Your replies to customers"
+},
+{
+"t": "PVA coating and sound",
+"a": "A PVA-coated finish, such as Kaleidoscope, gives a slightly more dampened sound than an uncoated handpan, because the coating also touches the tone. It is still a full handpan, and some players prefer that calmer tone. The uncoated finishes sound as played in the product videos.",
+"p": "/pages/faq",
+"s": "Your replies to customers"
+},
+{
+"t": "Video of your handpan before shipping",
+"a": "If you ask, we can send a clear, unprocessed video of your finished handpan before it ships - every note, chords and faster playing - and we only ship after you confirm you are happy.",
+"p": "/pages/faq",
+"s": "Your replies to customers"
+},
+{
+"t": "Rust, oil and handpan care",
+"a": "Routinely rub a soft abrasive cloth with a little oil over the surface of the handpan to keep its finish. Phoenix Oil is the one we prefer. If rust appears, rub it with a soft abrasive cloth, then apply oil. On painted handpans the black parts are painted over a nitrided steel body; the surface is not bare metal.",
+"p": "/pages/blog-care",
+"s": "Your replies to customers"
+},
+{
 "t": "Which handpan scale sound do you want",
-"a": "Every scale has its own character. D Kurd is the safe first choice and the scale the free lessons are written in. Amara is major, ethereal and uplifting, and can be made in any key. Pygmy and Sabye have a warm, almost-nostalgic calm - Sabye especially feels nostalgic; both suit calm, meditative playing. Lake is ethereal and twinkly and is usually ordered in a higher key, from F3 up. Hijaz is ambitious and mysterious, a little more diminished. The D minor family includes Kurd, Pygmy and Hijaz. Listen to a few scales at different note counts, pick the ones whose sound you like, then choose between them. If a scale you like is not on the page, tell us - a scale can often be customised to your liking.",
+"a": "Each scale has its own character. D Kurd is the safe first choice and the scale the free lessons are written in; it is also mysterious and adventurous, a favourite for a showy piece. Amara is major, ethereal and uplifting and can be made in any key; Celtic is another bright, uplifting choice. Pygmy and Sabye have a warm, almost-nostalgic calm. Lake is ethereal and twinkly, usually ordered from F3 up. Hijaz is ambitious and mysterious, a little more diminished. Listen to a few scales, narrow to two or three, then choose.",
 "p": "/pages/choose",
 "s": "Your replies to customers"
 },
@@ -81,7 +117,7 @@ window.NP_GENERAL = [
 "t": "Never played an instrument before",
 "a": "You do not need to have played an instrument before. A handpan is played with the hands, and the free lessons start from the first touch and the layout of the scale. Most people begin with a 9-note Starter Handpan in D Kurd, the scale nearly every lesson uses.",
 "p": "/pages/choose",
-"s": "Site pages"
+"s": "Your replies to customers"
 },
 {
 "t": "Shipping and delivery",
@@ -115,7 +151,7 @@ window.NP_GENERAL = [
 },
 {
 "t": "432 Hz or 440 Hz",
-"a": "Every handpan is tuned to 440 Hz or 432 Hz, your choice at checkout. 440 Hz is the concert standard most players choose, so it matches other instruments; 432 Hz is a slightly lower reference many use for meditation and solo playing. The notes are the same, both work, and if you play alone either is fine - pick the one you like by ear.",
+"a": "Every handpan is tuned to 440 Hz or 432 Hz, your choice at checkout. 440 Hz is the concert standard most players choose, so it matches other instruments; 432 Hz is a slightly lower reference many use for meditation and solo playing - and the pitch many sound bowls are tuned to. The notes are the same, both work, and if you play alone either is fine - pick the one you like by ear.",
 "p": "/pages/faq",
 "s": "Your replies to customers"
 },
@@ -163,9 +199,9 @@ window.NP_GENERAL = [
 },
 {
 "t": "Customs charges and damage",
-"a": "If an unforeseen customs charge appears on delivery, send us the receipt and we reimburse it in full. If something arrives damaged, send a photograph of the handpan and the packaging within 48 hours of delivery and we replace or repair it.",
+"a": "If a customs or import charge is asked on delivery, send us the receipt and we reimburse it in full. Import rules changed in 2026 (the EU ended its €150 exemption in July), so a charge can be legitimate. If something arrives damaged, send a photograph of the handpan and packaging within 48 hours and we replace or repair it.",
 "p": "/pages/returns",
-"s": "Site pages"
+"s": "Your replies to customers"
 },
 {
 "t": "Cases and accessories",
