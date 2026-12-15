@@ -439,14 +439,18 @@
       var d = new Date(iso);
       return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     },
+    fmtDMY: function (iso) {
+      var d = new Date(iso), p = function (n) { return (n < 10 ? "0" : "") + n; };
+      if (isNaN(d.getTime())) return String(iso || "");
+      return p(d.getDate()) + "-" + p(d.getMonth() + 1) + "-" + d.getFullYear();
+    },
     fmtDay: function (iso) {
       var d = new Date(iso), n = new Date();
       var day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
       var diff = Math.round((day(n) - day(d)) / 86400000);
       if (diff === 0) return "Today";
       if (diff === 1) return "Yesterday";
-      if (diff < 7) return d.toLocaleDateString([], { weekday: "long" });
-      return d.toLocaleDateString([], { day: "numeric", month: "short" });
+      return this.fmtDMY(iso);
     },
     fmtWhen: function (iso) {
       var d = new Date(iso), n = Date.now() - d.getTime();
@@ -454,14 +458,13 @@
       if (n < 3600000) return Math.round(n / 60000) + "m ago";
       if (n < 86400000) return Math.round(n / 3600000) + "h ago";
       if (n < 7 * 86400000) return Math.round(n / 86400000) + "d ago";
-      return d.toLocaleDateString([], { day: "numeric", month: "short" });
+      return this.fmtDMY(iso);
     },
     fmtList: function (iso) {
       var d = new Date(iso), now = new Date();
       var sameDay = d.toDateString() === now.toDateString();
       if (sameDay) return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-      if (now - d < 6 * 86400000) return d.toLocaleDateString([], { weekday: "short" });
-      return d.toLocaleDateString([], { day: "numeric", month: "short" });
+      return this.fmtDMY(iso);
     },
     initials: function (name, id) {
       if (name && name.trim()) {

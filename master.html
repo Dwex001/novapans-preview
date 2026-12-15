@@ -673,6 +673,24 @@ var MASTER_MAIL = "sales@novapans.com";
 var GOOGLE_CLIENT_ID = "143212652231-7sh1m9lcrduv4v6l6hsl7ibvv2moger2.apps.googleusercontent.com"; /* NovaPans Portal client, origin https://dwex001.github.io */
 var OK_KEY = "np-master-ok";
 
+/* ---------------------------------------------------------------- dates (DD-MM-YYYY) */
+function fmtDMY(v){
+  if (v == null || v === "") return "";
+  var m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return m[3] + "-" + m[2] + "-" + m[1];
+  var d = new Date(v);
+  if (isNaN(d.getTime())) return String(v);
+  var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
+  return p2(d.getDate()) + "-" + p2(d.getMonth() + 1) + "-" + d.getFullYear();
+}
+function fmtDMYTime(v){
+  if (v == null || v === "") return "";
+  var d = new Date(v);
+  if (isNaN(d.getTime())) return fmtDMY(v);
+  var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
+  return p2(d.getDate()) + "-" + p2(d.getMonth() + 1) + "-" + d.getFullYear() + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
+}
+
 /* ---------------------------------------------------------------- gate */
 function unlock(){ document.getElementById("mpGate").hidden = true; document.getElementById("mpApp").hidden = false; route(); if (typeof renderSkus === "function") renderSkus(); }
 function locked(){ document.getElementById("mpGate").hidden = false; document.getElementById("mpApp").hidden = true; }
@@ -856,7 +874,7 @@ function mktLoad() {
 function mktSave(d) {
   try { localStorage.setItem(MKT_KEY, JSON.stringify(d)); } catch (e) {}
   var note = document.getElementById("mktSaved");
-  if (note) note.textContent = "Saved in this browser · " + new Date().toLocaleTimeString();
+  if (note) note.textContent = "Saved in this browser · " + fmtDMYTime(new Date());
 }
 function mktEsc(v) { return String(v == null ? "" : v).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
 
@@ -1007,7 +1025,7 @@ function renderTraffic(){
     bars.innerHTML = days.map(function (d) {
       var v = Number(d.visitors || d.sessions) || 0;
       var h = max ? Math.max(2, Math.round((v / max) * 100)) : 2;
-      return "<div class='mp-bar' title='" + d.date + " · " + trNum(v) + " visitors'><i style='height:" + h + "%'></i><span>" + String(d.date).slice(5) + "</span></div>";
+      return "<div class='mp-bar' title='" + fmtDMY(d.date) + " · " + trNum(v) + " visitors'><i style='height:" + h + "%'></i><span>" + fmtDMY(d.date).slice(0, 5) + "</span></div>";
     }).join("");
     document.getElementById("trChartNote").textContent = "each bar is one day, hover for the count";
   }
@@ -1027,7 +1045,7 @@ function renderTraffic(){
   }).join("") : "<tr><td colspan='6' class='mp-sub'>No pages recorded yet.</td></tr>";
   document.getElementById("trPagesNote").textContent = top ? "biggest first, " + top + " leads" : "";
 
-  document.getElementById("trNote").textContent = T.fetched ? "Synced " + new Date(T.fetched).toLocaleString() + (T.window ? " · " + T.window : "") : "";
+  document.getElementById("trNote").textContent = T.fetched ? "Synced " + fmtDMYTime(T.fetched) + (T.window ? " · " + T.window : "") : "";
   document.getElementById("trFoot").textContent = "Time is per visit, measured by the store across the whole session. To get seconds on a single page we need our own beacon on the theme, which I can add next if you want that finer number.";
 }
 
@@ -1323,7 +1341,7 @@ document.getElementById("skuSync").addEventListener("click", function () {
     tb.innerHTML = rows.length ? rows.map(function (r) {
       var sent = (r.sentiment || "").toLowerCase();
       return "<tr>" +
-        "<td class='num' style='text-align:left;white-space:nowrap'>" + esc(r.date) + "</td>" +
+        "<td class='num' style='text-align:left;white-space:nowrap'>" + esc(fmtDMY(r.date)) + "</td>" +
         "<td>" + esc(r.name || "A buyer") + "</td>" +
         "<td class='mp-code'>" + esc(r.order || "—") + "</td>" +
         "<td class='num'>" + money(r.total) + "</td>" +
@@ -1362,7 +1380,7 @@ document.getElementById("skuSync").addEventListener("click", function () {
     var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""').replace(/\n/g, " ") + '"'; };
     var lines = ["Date,Name,Order,Total,Country,Heard,Sentiment,Liked,Would Change,Items"];
     rowsFiltered().forEach(function (r) {
-      lines.push([r.date, r.name, r.order, r.total, r.country, channelOf(r), r.sentiment, r.liked, r.improve, r.items].map(qq).join(","));
+      lines.push([fmtDMY(r.date), r.name, r.order, r.total, r.country, channelOf(r), r.sentiment, r.liked, r.improve, r.items].map(qq).join(","));
     });
     var blob = new Blob([lines.join("\n")], { type: "text/csv" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "novapans-surveys.csv"; a.click();
@@ -1438,7 +1456,7 @@ document.getElementById("skuSync").addEventListener("click", function () {
         var short = txt.length > 190 ? txt.slice(0, 190) + "…" : txt;
         var thumb = r.img ? "<img class='mp-rev-thumb' src='" + esc(r.img) + "' alt='' loading='lazy' onerror=\"this.remove()\">" : "";
         return "<tr>" +
-          "<td class='num' style='text-align:left;white-space:nowrap'>" + esc(r.date) + "</td>" +
+          "<td class='num' style='text-align:left;white-space:nowrap'>" + esc(fmtDMY(r.date)) + "</td>" +
           "<td>" + esc(r.name || "A customer") + "</td>" +
           "<td class='mp-rev-stars' title='" + r.rating + " of 5'>" + stars(r.rating) + "</td>" +
           "<td class='mp-rev-cell'><div class='mp-rev-txt'>" + thumb + "<div>" + short + "</div></div>" +
@@ -1506,7 +1524,7 @@ document.getElementById("skuSync").addEventListener("click", function () {
     var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""').replace(/\n/g, " ") + '"'; };
     var lines = ["Date,Customer,Rating,Title,Review,Product,Verified,State,Your Call,Photo"];
     D.forEach(function (r) {
-      lines.push([r.date, r.name, r.rating, r.title, r.body, r.product, r.verified ? "Yes" : "No", r.state,
+      lines.push([fmtDMY(r.date), r.name, r.rating, r.title, r.body, r.product, r.verified ? "Yes" : "No", r.state,
         decisions[key(r)] || "", r.img].map(qq).join(","));
     });
     var blob = new Blob([lines.join("\n")], { type: "text/csv" });
@@ -1567,11 +1585,11 @@ document.getElementById("skuSync").addEventListener("click", function () {
       return (o.no + " " + o.who + " " + o.pan + " " + o.status).toLowerCase().indexOf(q) > -1;
     });
     document.getElementById("ordRows").innerHTML = rows.length ? rows.map(function (o) {
-      return "<tr><td class='mp-code'>" + o.no + "</td><td style='white-space:nowrap'>" + o.date + "</td><td>" + o.who + "</td><td>" +
+      return "<tr><td class='mp-code'>" + o.no + "</td><td style='white-space:nowrap'>" + fmtDMY(o.date) + "</td><td>" + o.who + "</td><td>" +
         o.pan + "</td><td>" + (o.items ? o.items + (o.items === 1 ? " item" : " items") : "—") + "</td><td class='num'>" +
         money(o.total) + "</td><td>" + statusPill(o.status) + "</td><td>" + trackCell(o.no) + "</td></tr>";
     }).join("") : "<tr><td colspan='8' class='mp-sub'>No orders match.</td></tr>";
-    var stamp = SYNCED ? " · last synced " + new Date(SYNCED).toLocaleString("en-GB", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" }) : "";
+    var stamp = SYNCED ? " · last synced " + fmtDMYTime(SYNCED) : "";
     document.getElementById("ordCount").textContent = source.length + " orders from the store" + (load().length ? " and " + load().length + " added here" : "") + stamp;
   }
   document.getElementById("ordQ").addEventListener("input", render);
@@ -1591,7 +1609,7 @@ document.getElementById("skuSync").addEventListener("click", function () {
   });
   document.getElementById("ordCsv").addEventListener("click", function () {
     var lines = ["Order,Date,Customer,Handpan,Items,Total,Status"];
-    all().forEach(function (o) { lines.push([o.no, o.date, '"' + o.who + '"', '"' + o.pan + '"', o.items || 1, o.total.toFixed(2), o.status].join(",")); });
+    all().forEach(function (o) { lines.push([o.no, fmtDMY(o.date), '"' + o.who + '"', '"' + o.pan + '"', o.items || 1, o.total.toFixed(2), o.status].join(",")); });
     download(lines.join("\n"), "novapans-orders.csv", "text/csv");
   });
   render();
@@ -1954,7 +1972,7 @@ function renderAssistant(){
       if (c) c.textContent = rows.length + " result" + (rows.length === 1 ? "" : "s") + " saved";
       if (!rows.length) { body.innerHTML = '<tr><td colspan="5">Nothing saved yet. Every answer and video result from the site chat bubble lands here.</td></tr>'; return; }
       body.innerHTML = rows.map(function (x) {
-        var when = x.at ? new Date(x.at).toLocaleString() : "";
+        var when = x.at ? fmtDMYTime(x.at) : "";
         var link = x.link ? '<br><a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.label || "Open link") + '</a>' : "";
         return "<tr><td>" + esc(when) + "</td><td>" + esc(x.q || "") + "</td><td>" + esc(x.a || "") + link + "</td><td>" + esc(kinds[x.kind] || x.kind || "") + "</td><td>" + esc(x.page || "") + "</td></tr>";
       }).join("");

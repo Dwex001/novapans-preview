@@ -48,7 +48,7 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
   }
   function dayKey(iso) { var d = new Date(iso); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
-  function shortDate(iso) { return new Date(iso).toLocaleDateString([], { day: "numeric", month: "short" }); }
+  function shortDate(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return String(iso || ""); var p = function (n) { return (n < 10 ? "0" : "") + n; }; return p(d.getDate()) + "-" + p(d.getMonth() + 1) + "-" + d.getFullYear(); }
 
   /* ------------------------------------------------------------ gate */
   function tryEnter(pin) {
