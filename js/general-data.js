@@ -91,13 +91,13 @@ window.NP_GENERAL = [
 },
 {
 "t": "Tracking and delivery time",
-"a": "Shipping is free worldwide. A handpan is made to order: production takes 2-3 weeks from purchase, and delivery usually takes another 8-10 days. Courier tracking can take about 10 days after shipping to show its first update, once the parcel has cleared customs. Track it with 17TRACK or the courier's site; if nothing shows after that, write to sales@novapans.com and the team will chase the shipping agent.",
+"a": "Shipping is free worldwide. A handpan is made to order: production takes 2-3 weeks from purchase, and delivery usually takes another 8-10 days. Courier tracking can take about 10 days after shipping to show its first update, once the parcel has cleared customs. Track it with 17TRACK or the courier's site.",
 "p": "/pages/orders",
 "s": "Your replies to customers"
 },
 {
-"t": "Invoice validity and lead time",
-"a": "An invoice is valid for two weeks, and the total lead time is 2-3 weeks from the date of purchase, with free shipping worldwide.",
+"t": "Lead time",
+"a": "The total lead time is 2-3 weeks from the date of purchase, with free shipping worldwide.",
 "p": "/pages/faq",
 "s": "Your replies to customers"
 },
