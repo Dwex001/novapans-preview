@@ -255,6 +255,7 @@
       <button class="mp-tab" type="button" role="tab" data-group="requests" data-tab="links" aria-selected="false">Broken Links<span class="mp-badge" data-badge="links" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="chat" aria-selected="false">Visitor Chat<span class="mp-badge" data-badge="chat" hidden></span></button>
       <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="assistant" aria-selected="false">Assistant</button>
+      <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="feedback" aria-selected="false">Feedback</button>
       <button class="mp-tab" type="button" role="tab" data-group="customers" data-tab="general" aria-selected="false">General Data</button>
       <button class="mp-tab" type="button" role="tab" data-group="marketing" data-tab="traffic" aria-selected="false">Traffic</button>
       
@@ -367,6 +368,19 @@
       </table>
       </div>
       <p class="mp-foot">Results come from the chat bubble on novapans.com and are stored by the NovaPans accounts service. "Video" rows are links a visitor pasted for key, scale and a direct buying link.</p>
+    </section>
+
+    <section id="panel-feedback" role="tabpanel" hidden>
+      <h1>Lesson Feedback</h1>
+      <p class="mp-lede">What visitors send us from the like button beside the notation on the Learn sheet. Each entry carries the lesson, the video and what they wrote.</p>
+      <p class="mp-count" id="fbCount"></p>
+      <div class="mp-tablewrap">
+      <table class="mp-table">
+        <thead><tr><th>Time</th><th>Lesson</th><th>Feedback</th><th>Page</th><th></th></tr></thead>
+        <tbody id="fbRows"><tr><td colspan="5">Open this tab to load the feedback.</td></tr></tbody>
+      </table>
+      </div>
+      <p class="mp-foot">Submitted with the like button on the virtual handpan sheet on /pages/learn and stored by the NovaPans accounts service.</p>
     </section>
 
     <section id="panel-general" role="tabpanel" hidden>
@@ -742,11 +756,12 @@ function show(name){
   if (name === "traffic" && typeof renderTraffic === "function") renderTraffic();
   if (name === "marketing" && typeof renderMarketing === "function") renderMarketing();
   if (name === "assistant" && typeof renderAssistant === "function") renderAssistant();
+  if (name === "feedback" && typeof renderFeedback === "function") renderFeedback();
   if (name === "general" && typeof renderGeneral === "function") renderGeneral();
   var tab = document.querySelector('.mp-tab[data-tab="' + name + '"]');
   if (tab) showGroup(tab.dataset.group);
   document.querySelectorAll(".mp-tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
-  ["skus","chat","links","surveys","reviews","requests","orders","ads","traffic","marketing","assistant","general"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
+  ["skus","chat","links","surveys","reviews","requests","orders","ads","traffic","marketing","assistant","feedback","general"].forEach(function (n) { document.getElementById("panel-" + n).hidden = n !== name; });
   try { if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name); } catch (e) {}
   markSeen(name);
 }
@@ -830,6 +845,9 @@ window.addEventListener("hashchange", route);
     if (here === "ads" && typeof window.NP_ADS_LIVE === "function") {
       window.NP_ADS_LIVE().then(done).catch(bustReload);
       return;
+    }
+    if (here === "feedback" && typeof renderFeedback === "function") {
+      renderFeedback().then(done).catch(bustReload);
     }
     if (here === "assistant" && typeof renderAssistant === "function") {
       renderAssistant().then(done).catch(bustReload);
@@ -1979,6 +1997,40 @@ function renderAssistant(){
     })
     .catch(function () {
       body.innerHTML = '<tr><td colspan="5">Could not load the assistant results — check the connection to the accounts service.</td></tr>';
+    });
+}
+
+function renderFeedback(){
+  var body = document.getElementById("fbRows");
+  if (!body) return Promise.resolve();
+  var API = window.NP_CHAT_API || "https://novapans-accounts.pages.dev";
+  function esc(x){ return String(x == null ? "" : x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  body.innerHTML = '<tr><td colspan="5">Loading…</td></tr>';
+  return fetch(API + "/api/feedback/list?limit=500", { headers: { "x-np-master": "handpan" } })
+    .then(function (r) { if (!r.ok) throw new Error("bad status"); return r.json(); })
+    .then(function (j) {
+      var rows = (j && j.rows) || [];
+      var c = document.getElementById("fbCount");
+      if (c) c.textContent = rows.length + " feedback entr" + (rows.length === 1 ? "y" : "ies") + " saved";
+      if (!rows.length) { body.innerHTML = '<tr><td colspan="5">No feedback yet. What visitors send from the like button on the Learn sheet lands here.</td></tr>'; return; }
+      body.innerHTML = rows.map(function (x) {
+        var when = x.at ? fmtDMYTime(x.at) : "";
+        var lesson = x.lesson || x.video || "";
+        if (x.video) lesson = '<a href="https://www.novapans.com/pages/learn?v=' + encodeURIComponent(x.video) + '" target="_blank" rel="noopener">' + esc(x.lesson || x.video) + '</a>';
+        else lesson = esc(lesson);
+        return "<tr><td>" + esc(when) + "</td><td>" + lesson + "</td><td>" + esc(x.text || "") + "</td><td>" + esc(x.page || "") + "</td>" +
+          '<td><button class="mp-btn ghost fb-del" type="button" data-key="' + esc(x.key || "") + '">Delete</button></td></tr>';
+      }).join("");
+      body.querySelectorAll(".fb-del").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (!confirm("Delete this feedback entry?")) return;
+          fetch(API + "/api/feedback/del", { method: "POST", headers: { "Content-Type": "application/json", "x-np-master": "handpan" }, body: JSON.stringify({ key: b.dataset.key }) })
+            .then(function (r) { return r.json(); }).then(function () { renderFeedback(); });
+        });
+      });
+    })
+    .catch(function () {
+      body.innerHTML = '<tr><td colspan="5">Could not load the feedback — check the connection to the accounts service.</td></tr>';
     });
 }
 
