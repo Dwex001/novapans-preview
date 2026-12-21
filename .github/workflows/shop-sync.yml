@@ -27,12 +27,16 @@ jobs:
         env:
           NP_SHOP: ${{ secrets.NP_SHOP }}
           NP_TOKEN: ${{ secrets.NP_TOKEN }}
+          NP_CLIENT_ID: ${{ secrets.NP_CLIENT_ID }}
+          NP_CLIENT_SECRET: ${{ secrets.NP_CLIENT_SECRET }}
         run: node scripts/sync-orders.mjs
       - name: Pull tracking from 17TRACK
         env:
           NP_SHOP: ${{ secrets.NP_SHOP }}
           NP_TOKEN: ${{ secrets.NP_TOKEN }}
           NP_17TRACK: ${{ secrets.NP_17TRACK }}
+          NP_CLIENT_ID: ${{ secrets.NP_CLIENT_ID }}
+          NP_CLIENT_SECRET: ${{ secrets.NP_CLIENT_SECRET }}
         run: node scripts/sync-tracking.mjs
       - name: Commit if changed
         run: |

@@ -1,10 +1,10 @@
 /* Pulls each order's tracking status from 17TRACK and writes js/tracking-data.js.
    Runs in GitHub Actions; both the Shopify token and the 17TRACK key stay in repo secrets. */
 const SHOP = process.env.NP_SHOP;
-const TOKEN = process.env.NP_TOKEN;
+const TOKEN = await (await import("./np-token.mjs")).shopifyToken(SHOP);
 const TRACK = process.env.NP_17TRACK;
 const fs = await import("node:fs");
-if (!SHOP || !TOKEN) { console.error("NP_SHOP and NP_TOKEN are required"); process.exit(1); }
+if (!SHOP) { console.error("NP_SHOP is required"); process.exit(1); }
 if (!TRACK) { console.error("NP_17TRACK is empty, nothing to sync"); process.exit(0); }
 
 const res = await fetch(`https://${SHOP}/admin/api/2024-10/orders.json?status=any&limit=250&fields=name,fulfillments`, {

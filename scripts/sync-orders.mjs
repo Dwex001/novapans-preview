@@ -1,8 +1,8 @@
 /* Pulls the store's orders into js/orders-data.js, so the portal's Orders tab
    keeps itself current. Runs in GitHub Actions; the token stays in repo secrets. */
 const SHOP = process.env.NP_SHOP;
-const TOKEN = process.env.NP_TOKEN;
-if (!SHOP || !TOKEN) { console.error("NP_SHOP and NP_TOKEN are required"); process.exit(1); }
+const TOKEN = await (await import("./np-token.mjs")).shopifyToken(SHOP);
+if (!SHOP) { console.error("NP_SHOP is required"); process.exit(1); }
 
 const url = "https://" + SHOP + "/admin/api/2024-10/orders.json?status=any&limit=250&fields=id,name,created_at,email,contact_email,current_total_price,currency,financial_status,fulfillment_status,customer,line_items";
 const res = await fetch(url, { headers: { "X-Shopify-Access-Token": TOKEN } });
